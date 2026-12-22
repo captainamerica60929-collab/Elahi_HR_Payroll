@@ -1,0 +1,74 @@
+.tfoot
+{
+    position: sticky;
+    bottom: 0px;
+    z-index: 99;
+    color: rgb(22, 22, 24);
+    background-color: #edf0f7;
+    border: 1px solid #c8c8c8;
+}
+
+.td_
+{
+    text-align: right;
+    padding-right: 20px;
+    border: 1px solid #c8c8c8;
+}
+
+.f_color
+{
+    background-color: #f4f4f4!important;
+}
+
+th[frozen="true"], td[frozen="true"] {
+    background: #f8f9fa;
+    position: sticky;
+    left: 0;
+    z-index: 2;
+}
+
+.summary-strip {
+    .summary-chip {
+        background: #f8f9fa;
+        border: 1px solid #dee2e6;
+        border-left-width: 3px;
+        border-radius: 4px;
+        padding: 4px 8px;
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+
+        .s-label {
+            font-size: 10px;
+            font-weight: 600;
+            color: #6c757d;
+            text-transform: uppercase;
+            white-space: nowrap;
+        }
+
+        .s-val {
+            font-size: 13px;
+            font-weight: 700;
+            color: #212529;
+        }
+    }
+}
+
+.action-btn-group .btn {
+    height: 34px;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+@media (max-width: 768px) {
+    .payslip-body {
+        height: auto !important;
+        min-height: 300px;
+        overflow-x: auto;
+    }
+
+    th[frozen="true"], td[frozen="true"] {
+        position: static;
+    }
+}

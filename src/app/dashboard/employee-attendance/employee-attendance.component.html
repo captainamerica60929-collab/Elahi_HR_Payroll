@@ -1,0 +1,219 @@
+<div class="row">
+  <div class="Qlayout_1">
+    <div class="Qhead" style="display: flex; justify-content: space-between; align-items: center; padding: 10px 15px;">
+      <div class="left_text" style="display: flex; align-items: center;">
+        <span (click)="appservice.back()" class="bx bx-left-arrow-alt arrow"
+          style="cursor: pointer; font-size: 24px; margin-right: 10px;" title="Back to Dashboard"></span>
+        <span style="font-weight: 700; font-size: 18px;">{{Attendance_Header}}</span>
+      </div>
+
+      <div class="right_text" style="display: flex; align-items: center; flex-wrap: wrap; gap: 8px;">
+        <!-- Branch Filter -->
+        <select class="date-search form-control form-control-sm" [(ngModel)]="appservice.branch_id" name="branch"
+          (change)="refresh_Data()" style="width: auto; min-width: 140px; height: 32px;">
+          <option value="0">All Branches</option>
+          <option *ngFor="let branch of appservice.branch_Rows" [value]="branch.value">{{branch.label}}</option>
+        </select>
+
+        <!-- Employee Type Filter -->
+        <select class="date-search form-control form-control-sm" [(ngModel)]="appservice.S_Type" name="Type"
+          (change)="refresh_Data()" style="width: auto; min-width: 130px; height: 32px;">
+          <option value="0">All Types</option>
+          <option *ngFor="let type of appservice.get_ref('Emp_Type')" [value]="type.label">{{type.label}}</option>
+        </select>
+
+        <!-- Date Filter -->
+        <input type="date" class="date-search form-control form-control-sm" [(ngModel)]="appservice.T_Date" name="From_"
+          (change)="refresh_Data()" style="width: auto; height: 32px;">
+
+        <!-- Refresh Button -->
+        <a class="refresh-link btn btn-sm btn-outline-secondary" (click)="refresh_Data()" title="Refresh"
+          style="cursor: pointer; height: 32px; display: inline-flex; align-items: center;">
+          <i class='bx bx-rotate-left' style="font-size: 18px;"></i>
+        </a>
+
+        <!-- Excel Export Button -->
+        <button type="button" class="btn btn-sm btn-success" (click)="export_excel()"
+          [disabled]="!Emp_Present_Row || Emp_Present_Row.length === 0" title="Export Excel"
+          style="height: 32px; display: inline-flex; align-items: center; gap: 4px;">
+          <i class='bx bx-download' style="font-size: 16px;"></i> Excel
+        </button>
+
+        <!-- Global Search -->
+        <input type="text" (input)="dt.filterGlobal($event.target.value, 'contains')"
+          class="G_Search form-control form-control-sm" placeholder="Search ID, Name..."
+          style="width: 160px; height: 32px;">
+      </div>
+    </div>
+
+    <div class="Qbody" style="height: calc(100vh - 160px);">
+      <p-table #dt class="table table-striped custom-table" [value]="Emp_Present_Row" [paginator]="true" [rows]="10"
+        [rowsPerPageOptions]="[10, 25, 50, 100]" [showCurrentPageReport]="true"
+        currentPageReportTemplate="Showing {first} to {last} of {totalRecords} entries"
+        [globalFilterFields]="['Code', 'Name', 'Department', 'Branch', 'Shift_Name', 'Designation']"
+        responsiveLayout="scroll" selectionMode="single">
+        <ng-template pTemplate="header">
+          <tr style="position: sticky; top: 0; z-index: 1;">
+            <th>S.No</th>
+            <th [pSortableColumn]="'Code'">Employee ID</th>
+            <th [pSortableColumn]="'Name'">Employee Name</th>
+            <th [pSortableColumn]="'Department'">Department</th>
+            <th [pSortableColumn]="'Branch'">Branch</th>
+
+            <!-- Late Comers Columns -->
+            <ng-container *ngIf="appservice.DB_Emp_Attendance === 'Late_Comers'">
+              <th [pSortableColumn]="'Shift_Name'">Shift Name</th>
+              <th [pSortableColumn]="'Shift_In_Time'">Shift In Time</th>
+              <th [pSortableColumn]="'Actual_Punch_In'">Actual Punch In</th>
+              <th [pSortableColumn]="'Late_Minutes'">Late Minutes</th>
+              <th [pSortableColumn]="'Attendance_Date'">Attendance Date</th>
+            </ng-container>
+
+            <!-- Early Going Columns -->
+            <ng-container *ngIf="appservice.DB_Emp_Attendance === 'Early_Go'">
+              <th [pSortableColumn]="'Shift_Name'">Shift Name</th>
+              <th [pSortableColumn]="'Shift_In_Time'">Shift In Time</th>
+              <th [pSortableColumn]="'Shift_Out_Time'">Shift Out Time</th>
+              <th [pSortableColumn]="'Shift_Hours'">Shift Hours</th>
+              <th [pSortableColumn]="'Actual_Punch_In'">Actual Punch In</th>
+              <th [pSortableColumn]="'Actual_Punch_Out'">Actual Punch Out</th>
+              <th [pSortableColumn]="'Early_Minutes'">Early Going</th>
+              <th [pSortableColumn]="'Attendance_Date'">Attendance Date</th>
+            </ng-container>
+
+            <!-- Overtime Columns -->
+            <ng-container *ngIf="appservice.DB_Emp_Attendance === 'Overtime'">
+              <th [pSortableColumn]="'Shift_Name'">Shift Name</th>
+              <th [pSortableColumn]="'Shift_In_Time'">Shift In Time</th>
+              <th [pSortableColumn]="'Shift_Out_Time'">Shift Out Time</th>
+              <th [pSortableColumn]="'Shift_Hours'">Shift Hours</th>
+              <th [pSortableColumn]="'Actual_Punch_In'">Actual Punch In</th>
+              <th [pSortableColumn]="'Actual_Punch_Out'">Actual Punch Out</th>
+              <th [pSortableColumn]="'OT_Minutes'">Overtime Hours</th>
+              <th [pSortableColumn]="'Attendance_Date'">Attendance Date</th>
+            </ng-container>
+
+            <!-- Other Cards Columns -->
+            <ng-container
+              *ngIf="appservice.DB_Emp_Attendance !== 'Late_Comers' && appservice.DB_Emp_Attendance !== 'Early_Go' && appservice.DB_Emp_Attendance !== 'Overtime'">
+              <th [pSortableColumn]="'Designation'">Designation</th>
+              <th [pSortableColumn]="'Shift_Name'">Shift</th>
+              <th [pSortableColumn]="'Intime'">In Time</th>
+              <th [pSortableColumn]="'Outtime'">Out Time</th>
+              <th [pSortableColumn]="'Status'">Status</th>
+              <th [pSortableColumn]="'Contact_No'">Contact</th>
+            </ng-container>
+
+            <th>Profile</th>
+          </tr>
+        </ng-template>
+
+        <ng-template pTemplate="body" let-rowData let-rowIndex="rowIndex">
+          <tr [pSelectableRow]="rowData">
+            <td>{{rowIndex + 1}}</td>
+            <td><strong>{{rowData.Code}}</strong></td>
+            <td>{{rowData.Name}}</td>
+            <td>{{rowData.Department}}</td>
+            <td>{{rowData.Branch}}</td>
+
+            <!-- Late Comers Body -->
+            <ng-container *ngIf="appservice.DB_Emp_Attendance === 'Late_Comers'">
+              <td>{{rowData.Shift_Name}}</td>
+              <td>{{rowData.Shift_In_Time}}</td>
+              <td>{{rowData.Actual_Punch_In}}</td>
+              <td>
+                <span
+                  style="background-color: #dc3545; color: white; padding: 3px 8px; border-radius: 4px; font-weight: bold; font-size: 12px;">
+                  {{rowData.Late_Minutes}} mins
+                </span>
+              </td>
+              <td>{{rowData.Attendance_Date}}</td>
+            </ng-container>
+
+            <!-- Early Going Body -->
+            <ng-container *ngIf="appservice.DB_Emp_Attendance === 'Early_Go'">
+              <td>{{rowData.Shift_Name}}</td>
+              <td>{{rowData.Shift_In_Time}}</td>
+              <td>{{rowData.Shift_Out_Time}}</td>
+              <td><strong>{{rowData.Shift_Hours || getShiftDuration(rowData.Shift_In_Time,
+                  rowData.Shift_Out_Time)}}</strong></td>
+              <td>{{rowData.Actual_Punch_In}}</td>
+              <td>{{rowData.Actual_Punch_Out}}</td>
+              <td>
+                <span
+                  style="background-color: #ffc107; color: #212529; padding: 3px 8px; border-radius: 4px; font-weight: bold; font-size: 12px;"
+                  [title]="rowData.Early_Minutes + ' mins'">
+                  {{formatHoursMins(rowData.Early_Minutes)}}
+                </span>
+              </td>
+              <td>{{rowData.Attendance_Date}}</td>
+            </ng-container>
+
+            <!-- Overtime Body -->
+            <ng-container *ngIf="appservice.DB_Emp_Attendance === 'Overtime'">
+              <td>{{rowData.Shift_Name}}</td>
+              <td>{{rowData.Shift_In_Time}}</td>
+              <td>{{rowData.Shift_Out_Time}}</td>
+              <td><strong>{{rowData.Shift_Hours || getShiftDuration(rowData.Shift_In_Time,
+                  rowData.Shift_Out_Time)}}</strong></td>
+              <td>{{rowData.Actual_Punch_In}}</td>
+              <td>{{rowData.Actual_Punch_Out}}</td>
+              <td>
+                <span
+                  style="background-color: #28a745; color: white; padding: 3px 8px; border-radius: 4px; font-weight: bold; font-size: 12px;"
+                  [title]="rowData.OT_Minutes + ' mins'">
+                  {{rowData.OT_Hours}} ({{formatHoursMins(rowData.OT_Minutes)}})
+                </span>
+              </td>
+              <td>{{rowData.Attendance_Date}}</td>
+            </ng-container>
+
+            <!-- Other Cards Body -->
+            <ng-container
+              *ngIf="appservice.DB_Emp_Attendance !== 'Late_Comers' && appservice.DB_Emp_Attendance !== 'Early_Go' && appservice.DB_Emp_Attendance !== 'Overtime'">
+              <td>{{rowData.Designation}}</td>
+              <td>{{rowData.Shift_Name}}</td>
+              <td>{{rowData.Intime}}</td>
+              <td>{{rowData.Outtime}}</td>
+              <td>
+                <span [ngClass]="appservice.getcolor(rowData.Status)"
+                  style="padding: 2px 8px; border-radius: 4px; font-weight: bold; font-size: 12px;">
+                  {{rowData.Status}}
+                </span>
+              </td>
+              <td>{{rowData.Contact_No}}</td>
+            </ng-container>
+
+            <td style="text-align: center;">
+              <button class="btn btn-sm btn-light" (click)="Veiw_Emp_Profile(rowData)" title="View Profile">
+                <i class='bx bx-user-circle' style="color: #4788ff; font-size: 18px;"></i>
+              </button>
+            </td>
+          </tr>
+        </ng-template>
+
+        <ng-template pTemplate="emptymessage">
+          <tr>
+            <td colspan="14" class="text-center py-4" style="text-align: center; color: #6c757d; font-size: 15px;">
+              No employee records found for the selected criteria.
+            </td>
+          </tr>
+        </ng-template>
+      </p-table>
+    </div>
+
+    <div class="Qfooter">
+      Total Rows: {{Emp_Present_Row ? Emp_Present_Row.length : 0}}
+    </div>
+  </div>
+</div>
+
+<div class="col-md-12 nopad">
+  <div class="spin_block" *ngIf="appservice.isload">
+    <div class="d-flex justify-content-center">
+      <div class="spinner-border text-primary" role="status">
+        <span class="sr-only">Loading...</span>
+      </div>
+    </div>
+  </div>
+</div>

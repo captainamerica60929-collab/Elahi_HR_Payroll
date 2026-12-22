@@ -1,0 +1,934 @@
+<div class="row">
+    <div class="Qlayout">
+        <div class="Qhead">
+            <div class="left_text">
+                <span (click)="appservice.back()" class="bx bx-left-arrow-alt arrow mshow"> </span>
+                <span>Add Employee</span>
+            </div>
+            <div class="right_text ">
+                <a (click)="appservice.back()" class="x mhide"> <b>X</b>
+                </a>
+            </div>
+        </div>
+
+        <div class="Qbody">
+            <div class="col-md-12 ">
+                <div class="content_body">
+
+                    <form #addForm="ngForm" (ngSubmit)="addData(addForm)" (keydown.enter)="$event.preventDefault()"
+                        novalidate>
+
+                        <div class="row">
+                            <div class="col-sm-6">
+
+                                <div class="form-table table-responsive">
+                                    <table class="table table-bordered">
+                                        <tbody>
+                                            <tr class="hidden">
+                                                <td>ID <span class="text-danger">*</span></td>
+                                                <td><input class="form-control" type="text" [(ngModel)]="add.ID"
+                                                        name="ID" #ID="ngModel"></td>
+                                            </tr>
+
+
+
+                                            <tr *ngFor="let data of appservice.get_pos_field('Employee_Details','1TL')">
+                                                <td>{{data.Name}} <span *ngIf="data.Validate=='True'"
+                                                        class="text-danger">*</span></td>
+
+                                                <td>
+                                                    <select *ngIf="(data.Type=='Select' )"
+                                                        class="select2-option form-control" aria-hidden="true"
+                                                        required="data.Validate=='True'" [(ngModel)]="add[data.Field]"
+                                                        name="{{data.Field}}" #{{data.Field}}="ngModel">
+                                                         <option *ngFor="let row of (data.Field == 'emp_shift' ? appservice.Shift_Details_Rows : appservice.get_ref(data.Options))"
+                                                            value={{row.label}}>
+                                                            {{row[data.Store_Value]}}
+                                                        </option>
+                                                    </select>
+
+
+
+
+
+
+                                                    <input *ngIf="data.Type!='Select' && data.Field!='Approver'"
+                                                        class="form-control" [readonly]="data.IsEdit=='False'"
+                                                        required="data.Validate=='True'" type="{{data.Type}}"
+                                                        [(ngModel)]="add[data.Field]" name="{{data.Field}}"
+                                                        #{{data.Field}}="ngModel">
+
+                                                    <div *ngIf='addForm.submitted && (data.Validate=="True") && (add[data.Field]=="")'
+                                                        class="invalid-feedback d-block">
+                                                        <div class="error"> {{data.Name}} Should not entry</div>
+                                                    </div>
+                                                </td>
+                                            </tr>
+
+
+
+                                        </tbody>
+                                    </table>
+
+
+
+
+                                </div>
+                            </div>
+
+
+                            <div class="col-sm-6">
+
+                                <div class="form-table table-responsive">
+                                    <table class="table table-bordered">
+                                        <tbody>
+
+                                            <tr *ngFor="let data of appservice.get_pos_field('Employee_Details','2TR')">
+                                                <td>{{data.Name}} <span *ngIf="data.Validate=='True'"
+                                                        class="text-danger">*</span></td>
+
+                                                <td>
+
+
+
+
+
+                                                    <select *ngIf="(data.Type=='Select')"
+                                                        class="select2-option form-control" aria-hidden="true"
+                                                        required="data.Validate=='True'" [(ngModel)]="add[data.Field]"
+                                                        name="{{data.Field}}" #{{data.Field}}="ngModel">
+                                                        <option *ngFor="let row of appservice.get_ref(data.Options)"
+                                                            value={{row.label}}>
+                                                            {{row[data.Store_Value]}}
+                                                        </option>
+                                                    </select>
+
+
+                                                    <input *ngIf="data.Type!='Select'" class="form-control"
+                                                        [readonly]="data.IsEdit=='False'"
+                                                        required="data.Validate=='True'" type="{{data.Type}}"
+                                                        [(ngModel)]="add[data.Field]" name="{{data.Field}}"
+                                                        #{{data.Field}}="ngModel">
+
+                                                    <div *ngIf='addForm.submitted && (data.Validate=="True") && (add[data.Field]=="")'
+                                                        class="invalid-feedback d-block">
+                                                        <div class="error"> {{data.Name}} Should not entry</div>
+                                                    </div>
+                                                </td>
+                                            </tr>
+
+
+                                            <tr>
+                                                <td> Status </td>
+                                                <td>
+                                                    <select class="select2-option form-control" aria-hidden="true"
+                                                        [(ngModel)]="add.emp_status" name="emp_status" #emp_status="ngModel">
+                                                        <option value="Active">Active</option>
+                                                        <option value="InActive">InActive</option>
+                                                    </select>
+                                                </td>
+                                            </tr>
+                                            <tr *ngIf="add.emp_status=='InActive'">
+                                                <td> Relived Date </td>
+                                                <td>
+                                                    <input class="form-control" type="date" [(ngModel)]="add.emp_relived_date"
+                                                        name="emp_relived_date" #emp_relived_date="ngModel">
+                                                </td>
+                                            </tr>
+                                            <tr *ngIf="add.emp_status=='InActive'">
+                                                <td> Relived Reason </td>
+                                                <td>
+                                                    <input class="form-control" type="text" [(ngModel)]="add.emp_relived_reason"
+                                                        name="emp_relived_reason" #emp_relived_reason="ngModel">
+                                                </td>
+                                            </tr>
+                                           
+                                        </tbody>
+                                    </table>
+
+
+
+
+                                </div>
+                            </div>
+
+
+                            <div class="col-md-12">
+
+
+                                <div class="tab_Card">
+                                    <div class="tabs-header border-bottom">
+
+                                        <ul class="tab_nav">
+                                            <li> <a (click)="load_tab(1)"
+                                                    class="tab_nav-item tab==1 ?'active':''">Salary </a></li>
+                                            <li> <a (click)="load_tab(2)"
+                                                    class="tab_nav-item tab==2 ?'active':''">Address</a> </li>
+                                            <li> <a (click)="load_tab(3)"
+                                                    class="tab_nav-item tab==3 ?'active':''">Account </a></li>
+                                             <li> <a (click)="load_tab(4)"
+                                                    class="tab_nav-item tab==4 ?'active':''">Personal Details</a></li>
+                                           <li> <a (click)="load_tab(5)"
+                                                    class="tab_nav-item tab==5 ?'active':''">Photos</a></li>
+                                        </ul>
+                                    </div>
+                                    <div  *ngIf="((tab==1) &&  (HR_Edit))" class="row nopad tab-card-body">
+
+                                        <div class="col-sm-6 ">
+
+                                            <div class="form-table table-responsive">
+                                                <table class="table table-bordered">
+                                                    <tbody>
+
+
+                                                        <tr>
+                                                            <td> Fixed Salary </td>
+                                                            <td><input class="form-control" type="text" [(ngModel)]="add.emp_fixed_salary"
+                                                                name="emp_fixed_salary" #emp_fixed_salary="ngModel"(keydown.enter)="get_Cal_HR_Details(add.emp_fixed_salary)"></td>
+                                                        </tr>
+
+                                                        <tr
+                                                            *ngFor="let data of appservice.get_pos_field('Employee_Details','SL')">
+                                                            <td>{{data.Name}} <span *ngIf="data.Validate=='True'"
+                                                                    class="text-danger">*</span></td>
+
+                                                            <td>
+
+
+
+                                                                <input *ngIf="data.Type!='Select'" class="form-control"
+                                                                    [readonly]="data.IsEdit=='False'"
+                                                                    required="data.Validate=='True'"
+                                                                    (ngModelChange)="GetCalculate_salaryDetails($event, data.Field)"
+                                                                   
+                                                                    type="{{data.Type}}" [(ngModel)]="add[data.Field]"
+                                                                    name="{{data.Field}}" #{{data.Field}}="ngModel">
+
+                                                                <select *ngIf="(data.Type=='Select')"
+                                                                    class="select2-option form-control"
+                                                                    aria-hidden="true" required="data.Validate=='True'"
+                                                                    [(ngModel)]="add[data.Field]" name="{{data.Field}}"
+                                                                    #{{data.Field}}="ngModel">
+                                                                    <option
+                                                                        *ngFor="let row of appservice.get_ref(data.Options)"
+                                                                        value={{row.label}}>
+                                                                        {{row[data.Store_Value]}}
+                                                                    </option>
+                                                                </select>
+
+                                                                <div *ngIf='addForm.submitted && (data.Validate=="True") && (add[data.Field]=="")'
+                                                                    class="invalid-feedback d-block">
+                                                                    <div class="error"> {{data.Name}} Should not entry
+                                                                    </div>
+                                                                </div>
+                                                            </td>
+                                                        </tr>
+
+
+
+                                                    </tbody>
+                                                </table>
+
+
+
+
+                                            </div>
+                                        </div>
+
+                                        <div class="col-sm-6 nopad">
+
+                                            <div class="form-table table-responsive">
+                                                <table class="table table-bordered">
+                                                    <tbody >
+
+
+
+
+                                                        <tr 
+                                                            *ngFor="let data of appservice.get_pos_field('Employee_Details','SR')">
+                                                            <td>{{data.Name}} <span *ngIf="data.Validate=='True'"
+                                                                    class="text-danger">*</span></td>
+
+                                                            <td>
+
+
+                                                                <input *ngIf="data.Type!='Select'" class="form-control"
+                                                                    [readonly]="data.IsEdit=='False'"
+                                                                    required="data.Validate=='True'"
+                                                                    (ngModelChange)="GetCalculate_salaryDetails($event, data.Field)"
+                                                                    type="{{data.Type}}" [(ngModel)]="add[data.Field]"
+                                                                    name="{{data.Field}}" #{{data.Field}}="ngModel">
+
+                                                                <select *ngIf="(data.Type=='Select')"
+                                                                    class="select2-option form-control"
+                                                                    aria-hidden="true" required="data.Validate=='True'"
+                                                                    [(ngModel)]="add[data.Field]" name="{{data.Field}}"
+                                                                    #{{data.Field}}="ngModel">
+                                                                    <option
+                                                                        *ngFor="let row of appservice.get_ref(data.Options)"
+                                                                        value={{row.label}}>
+                                                                        {{row[data.Store_Value]}}
+                                                                    </option>
+                                                                </select>
+
+                                                                <div *ngIf='addForm.submitted && (data.Validate=="True") && (add[data.Field]=="")'
+                                                                    class="invalid-feedback d-block">
+                                                                    <div class="error"> {{data.Name}} Should not entry
+                                                                    </div>
+                                                                </div>
+                                                            </td>
+                                                        </tr>
+
+
+
+                                                    </tbody>
+                                                </table>
+
+
+
+
+                                            </div>
+                                        </div>
+
+                                        <br><br><br><br>
+                                    </div>
+                                    <div *ngIf="tab==2" class="row nopad tab-card-body">
+
+                                        <div class="col-sm-6 ">
+
+                                            <div class="form-table table-responsive">
+                                                <table class="table table-bordered">
+                                                    <tbody>
+
+
+
+
+                                                        <tr
+                                                            *ngFor="let data of appservice.get_pos_field('Employee_Details','ADL')">
+                                                            <td>{{data.Name}} <span *ngIf="data.Validate=='True'"
+                                                                    class="text-danger">*</span></td>
+
+                                                            <td>
+
+
+
+                                                                <input *ngIf="data.Type!='Select'" class="form-control"
+                                                                    [readonly]="data.IsEdit=='False'"
+                                                                    required="data.Validate=='True'"
+                                                                    type="{{data.Type}}" [(ngModel)]="add[data.Field]"
+                                                                    name="{{data.Field}}" #{{data.Field}}="ngModel">
+
+                                                                <select *ngIf="(data.Type=='Select')"
+                                                                    class="select2-option form-control"
+                                                                    aria-hidden="true" required="data.Validate=='True'"
+                                                                    [(ngModel)]="add[data.Field]" name="{{data.Field}}"
+                                                                    #{{data.Field}}="ngModel">
+                                                                    <option
+                                                                        *ngFor="let row of appservice.get_ref(data.Options)"
+                                                                        value={{row.label}}>
+                                                                        {{row[data.Store_Value]}}
+                                                                    </option>
+                                                                </select>
+
+                                                                <div *ngIf='addForm.submitted && (data.Validate=="True") && (add[data.Field]=="")'
+                                                                    class="invalid-feedback d-block">
+                                                                    <div class="error"> {{data.Name}} Should not entry
+                                                                    </div>
+                                                                </div>
+                                                            </td>
+                                                        </tr>
+
+
+
+                                                    </tbody>
+                                                </table>
+
+
+
+
+                                            </div>
+                                        </div>
+
+                                        <div class="col-sm-6 nopad">
+
+                                            <div class="form-table table-responsive">
+                                                <table class="table table-bordered">
+                                                    <tbody>
+
+
+
+
+                                                        <tr
+                                                            *ngFor="let data of appservice.get_pos_field('Employee_Details','ADR')">
+                                                            <td>{{data.Name}} <span *ngIf="data.Validate=='True'"
+                                                                    class="text-danger">*</span></td>
+
+                                                            <td>
+
+
+                                                                <input *ngIf="data.Type!='Select'" class="form-control"
+                                                                    [readonly]="data.IsEdit=='False'"
+                                                                    required="data.Validate=='True'"
+                                                                    type="{{data.Type}}" [(ngModel)]="add[data.Field]"
+                                                                    name="{{data.Field}}" #{{data.Field}}="ngModel">
+
+                                                                <select *ngIf="(data.Type=='Select')"
+                                                                    class="select2-option form-control"
+                                                                    aria-hidden="true" required="data.Validate=='True'"
+                                                                    [(ngModel)]="add[data.Field]" name="{{data.Field}}"
+                                                                    #{{data.Field}}="ngModel">
+                                                                    <option
+                                                                        *ngFor="let row of appservice.get_ref(data.Options)"
+                                                                        value={{row.label}}>
+                                                                        {{row[data.Store_Value]}}
+                                                                    </option>
+                                                                </select>
+
+                                                                <div *ngIf='addForm.submitted && (data.Validate=="True") && (add[data.Field]=="")'
+                                                                    class="invalid-feedback d-block">
+                                                                    <div class="error"> {{data.Name}} Should not entry
+                                                                    </div>
+                                                                </div>
+                                                            </td>
+                                                        </tr>
+
+
+
+                                                    </tbody>
+                                                </table>
+
+
+
+
+                                            </div>
+                                        </div>
+
+                                        <br><br><br><br>
+                                    </div>
+                                    <div *ngIf="tab==3" class="row nopad tab-card-body">
+
+                                        <div class="col-sm-6 ">
+
+                                            <div class="form-table table-responsive">
+                                                <table class="table table-bordered">
+                                                    <tbody>
+
+
+
+
+                                                        <tr
+                                                            *ngFor="let data of appservice.get_pos_field('Employee_Details','ACL')">
+                                                            <td>{{data.Name}} <span *ngIf="data.Validate=='True'"
+                                                                    class="text-danger">*</span></td>
+
+                                                            <td>
+
+
+
+                                                                <input *ngIf="data.Type!='Select'" class="form-control"
+                                                                    [readonly]="data.IsEdit=='False'"
+                                                                    required="data.Validate=='True'"
+                                                                    type="{{data.Type}}" [(ngModel)]="add[data.Field]"
+                                                                    name="{{data.Field}}" #{{data.Field}}="ngModel">
+
+                                                                <select *ngIf="(data.Type=='Select')"
+                                                                    class="select2-option form-control"
+                                                                    aria-hidden="true" required="data.Validate=='True'"
+                                                                    [(ngModel)]="add[data.Field]" name="{{data.Field}}"
+                                                                    #{{data.Field}}="ngModel">
+                                                                    <option
+                                                                        *ngFor="let row of appservice.get_ref(data.Options)"
+                                                                        value={{row.label}}>
+                                                                        {{row[data.Store_Value]}}
+                                                                    </option>
+                                                                </select>
+
+                                                                <div *ngIf='addForm.submitted && (data.Validate=="True") && (add[data.Field]=="")'
+                                                                    class="invalid-feedback d-block">
+                                                                    <div class="error"> {{data.Name}} Should not entry
+                                                                    </div>
+                                                                </div>
+                                                            </td>
+                                                        </tr>
+
+
+
+                                                    </tbody>
+                                                </table>
+
+
+
+
+                                            </div>
+                                        </div>
+
+                                        <div class="col-sm-6 nopad">
+
+                                            <div class="form-table table-responsive">
+                                                <table class="table table-bordered">
+                                                    <tbody>
+
+
+
+
+                                                        <tr
+                                                            *ngFor="let data of appservice.get_pos_field('Employee_Details','ACR')">
+                                                            <td>{{data.Name}} <span *ngIf="data.Validate=='True'"
+                                                                    class="text-danger">*</span></td>
+
+                                                            <td>
+
+
+                                                                <input *ngIf="data.Type!='Select'" class="form-control"
+                                                                    [readonly]="data.IsEdit=='False'"
+                                                                    required="data.Validate=='True'"
+                                                                    type="{{data.Type}}" [(ngModel)]="add[data.Field]"
+                                                                    name="{{data.Field}}" #{{data.Field}}="ngModel">
+
+                                                                <select *ngIf="(data.Type=='Select')"
+                                                                    class="select2-option form-control"
+                                                                    aria-hidden="true" required="data.Validate=='True'"
+                                                                    [(ngModel)]="add[data.Field]" name="{{data.Field}}"
+                                                                    #{{data.Field}}="ngModel">
+                                                                    <option
+                                                                        *ngFor="let row of appservice.get_ref(data.Options)"
+                                                                        value={{row.label}}>
+                                                                        {{row[data.Store_Value]}}
+                                                                    </option>
+                                                                </select>
+
+                                                                <div *ngIf='addForm.submitted && (data.Validate=="True") && (add[data.Field]=="")'
+                                                                    class="invalid-feedback d-block">
+                                                                    <div class="error"> {{data.Name}} Should not entry
+                                                                    </div>
+                                                                </div>
+                                                            </td>
+                                                        </tr>
+
+
+
+                                                    </tbody>
+                                                </table>
+
+
+
+
+                                            </div>
+                                        </div>
+
+                                        <br><br><br><br>
+                                    </div>
+                                    <div *ngIf="tab==4" class="row nopad tab-card-body">
+
+                                        <div class="col-sm-6 ">
+
+                                            <div class="form-table table-responsive">
+                                                <table class="table table-bordered">
+                                                    <tbody>
+
+
+
+
+                                                        <tr
+                                                            *ngFor="let data of appservice.get_pos_field('PersonalData','ER')">
+                                                            <td>{{data.Name}} <span *ngIf="data.Validate=='True'"
+                                                                    class="text-danger">*</span></td>
+
+                                                            <td>
+
+
+
+                                                                <input *ngIf="data.Type!='Select'" class="form-control"
+                                                                    [readonly]="data.IsEdit=='False'"
+                                                                    required="data.Validate=='True'"
+                                                                    type="{{data.Type}}" [(ngModel)]="add[data.Field]"
+                                                                    name="{{data.Field}}" #{{data.Field}}="ngModel">
+
+                                                                <select *ngIf="(data.Type=='Select')"
+                                                                    class="select2-option form-control"
+                                                                    aria-hidden="true" required="data.Validate=='True'"
+                                                                    [(ngModel)]="add[data.Field]" name="{{data.Field}}"
+                                                                    #{{data.Field}}="ngModel">
+                                                                    <option
+                                                                        *ngFor="let row of appservice.get_ref(data.Options)"
+                                                                        value={{row.label}}>
+                                                                        {{row[data.Store_Value]}}
+                                                                    </option>
+                                                                </select>
+
+                                                                <div *ngIf='addForm.submitted && (data.Validate=="True") && (add[data.Field]=="")'
+                                                                    class="invalid-feedback d-block">
+                                                                    <div class="error"> {{data.Name}} Should not entry
+                                                                    </div>
+                                                                </div>
+                                                            </td>
+                                                        </tr>
+
+
+
+                                                    </tbody>
+                                                </table>
+
+
+
+
+                                            </div>
+                                        </div>
+
+                                        <div class="col-sm-6 nopad">
+
+                                            <div class="form-table table-responsive">
+                                                <table class="table table-bordered">
+                                                    <tbody>
+
+
+
+
+                                                        <tr
+                                                            *ngFor="let data of appservice.get_pos_field('PersonalData','EL')">
+                                                            <td>{{data.Name}} <span *ngIf="data.Validate=='True'"
+                                                                    class="text-danger">*</span></td>
+
+                                                            <td>
+
+
+                                                                <input *ngIf="data.Type!='Select'" class="form-control"
+                                                                    [readonly]="data.IsEdit=='False'"
+                                                                    required="data.Validate=='True'"
+                                                                    type="{{data.Type}}" [(ngModel)]="add[data.Field]"
+                                                                    name="{{data.Field}}" #{{data.Field}}="ngModel">
+
+                                                                <select *ngIf="(data.Type=='Select')"
+                                                                    class="select2-option form-control"
+                                                                    aria-hidden="true" required="data.Validate=='True'"
+                                                                    [(ngModel)]="add[data.Field]" name="{{data.Field}}"
+                                                                    #{{data.Field}}="ngModel">
+                                                                    <option
+                                                                        *ngFor="let row of appservice.get_ref(data.Options)"
+                                                                        value={{row.label}}>
+                                                                        {{row[data.Store_Value]}}
+                                                                    </option>
+                                                                </select>
+
+                                                                <div *ngIf='addForm.submitted && (data.Validate=="True") && (add[data.Field]=="")'
+                                                                    class="invalid-feedback d-block">
+                                                                    <div class="error"> {{data.Name}} Should not entry
+                                                                    </div>
+                                                                </div>
+                                                            </td>
+                                                        </tr>
+
+
+
+                                                    </tbody>
+                                                </table>
+
+
+
+
+                                            </div>
+                                        </div>
+
+                                        <br><br><br><br>
+                                    </div>
+                                    <!-- <div *ngIf="tab==4" class="row nopad tab-card-body">
+
+                                        <div class="col-sm-6 ">
+
+                                            <div class="form-table table-responsive">
+                                                <table class="table table-bordered">
+                                                    <tbody>
+
+
+
+
+                                                        <tr
+                                                            *ngFor="let data of appservice.get_pos_field('Employee_Details','EL')">
+                                                            <td>{{data.Name}} <span *ngIf="data.Validate=='True'"
+                                                                    class="text-danger">*</span></td>
+
+                                                            <td>
+
+
+
+                                                                <input *ngIf="data.Type!='Select'" class="form-control"
+                                                                    [readonly]="data.IsEdit=='False'"
+                                                                    required="data.Validate=='True'"
+                                                                    type="{{data.Type}}" [(ngModel)]="add[data.Field]"
+                                                                    name="{{data.Field}}" #{{data.Field}}="ngModel">
+
+                                                                <select *ngIf="(data.Type=='Select')"
+                                                                    class="select2-option form-control"
+                                                                    aria-hidden="true" required="data.Validate=='True'"
+                                                                    [(ngModel)]="add[data.Field]" name="{{data.Field}}"
+                                                                    #{{data.Field}}="ngModel">
+                                                                    <option
+                                                                        *ngFor="let row of appservice.get_ref(data.Options)"
+                                                                        value={{row.label}}>
+                                                                        {{row[data.Store_Value]}}
+                                                                    </option>
+                                                                </select>
+
+                                                                <div *ngIf='addForm.submitted && (data.Validate=="True") && (add[data.Field]=="")'
+                                                                    class="invalid-feedback d-block">
+                                                                    <div class="error"> {{data.Name}} Should not entry
+                                                                    </div>
+                                                                </div>
+                                                            </td>
+                                                        </tr>
+
+
+
+                                                    </tbody>
+                                                </table>
+
+
+
+
+                                            </div>
+                                        </div>
+
+                                        <div class="col-sm-6 nopad">
+
+                                            <div class="form-table table-responsive">
+                                                <table class="table table-bordered">
+                                                    <tbody>
+
+
+
+
+                                                        <tr
+                                                            *ngFor="let data of appservice.get_pos_field('Employee_Details','ER')">
+                                                            <td>{{data.Name}} <span *ngIf="data.Validate=='True'"
+                                                                    class="text-danger">*</span></td>
+
+                                                            <td>
+
+
+                                                                <input *ngIf="data.Type!='Select'" class="form-control"
+                                                                    [readonly]="data.IsEdit=='False'"
+                                                                    required="data.Validate=='True'"
+                                                                    type="{{data.Type}}" [(ngModel)]="add[data.Field]"
+                                                                    name="{{data.Field}}" #{{data.Field}}="ngModel">
+
+                                                                <select *ngIf="(data.Type=='Select')"
+                                                                    class="select2-option form-control"
+                                                                    aria-hidden="true" required="data.Validate=='True'"
+                                                                    [(ngModel)]="add[data.Field]" name="{{data.Field}}"
+                                                                    #{{data.Field}}="ngModel">
+                                                                    <option
+                                                                        *ngFor="let row of appservice.get_ref(data.Options)"
+                                                                        value={{row.label}}>
+                                                                        {{row[data.Store_Value]}}
+                                                                    </option>
+                                                                </select>
+
+                                                                <div *ngIf='addForm.submitted && (data.Validate=="True") && (add[data.Field]=="")'
+                                                                    class="invalid-feedback d-block">
+                                                                    <div class="error"> {{data.Name}} Should not entry
+                                                                    </div>
+                                                                </div>
+                                                            </td>
+                                                        </tr>
+
+
+
+                                                    </tbody>
+                                                </table>
+
+
+
+
+                                            </div>
+                                        </div>
+
+                                        <br><br><br><br>
+                                    </div> -->
+                                    <div *ngIf="tab==5" class="row nopad tab-card-body">
+
+                                        <!-- <div class="col-sm-6 ">
+
+                                            <div class="form-table table-responsive">
+                                                <table class="table table-bordered">
+                                                    <tbody>
+
+
+
+
+                                                        <tr
+                                                            *ngFor="let data of appservice.get_pos_field('Employee_Details','DL')">
+                                                            <td>{{data.Name}} <span *ngIf="data.Validate=='True'"
+                                                                    class="text-danger">*</span></td>
+
+                                                            <td>
+
+
+
+                                                                <input *ngIf="data.Type!='Select'" class="form-control"
+                                                                    [readonly]="data.IsEdit=='False'"
+                                                                    required="data.Validate=='True'"
+                                                                    type="{{data.Type}}" [(ngModel)]="add[data.Field]"
+                                                                    name="{{data.Field}}" #{{data.Field}}="ngModel">
+
+                                                                <select *ngIf="(data.Type=='Select')"
+                                                                    class="select2-option form-control"
+                                                                    aria-hidden="true" required="data.Validate=='True'"
+                                                                    [(ngModel)]="add[data.Field]" name="{{data.Field}}"
+                                                                    #{{data.Field}}="ngModel">
+                                                                    <option
+                                                                        *ngFor="let row of appservice.get_ref(data.Options)"
+                                                                        value={{row.label}}>
+                                                                        {{row[data.Store_Value]}}
+                                                                    </option>
+                                                                </select>
+
+                                                                <div *ngIf='addForm.submitted && (data.Validate=="True") && (add[data.Field]=="")'
+                                                                    class="invalid-feedback d-block">
+                                                                    <div class="error"> {{data.Name}} Should not entry
+                                                                    </div>
+                                                                </div>
+                                                            </td>
+                                                        </tr>
+
+
+
+                                                    </tbody>
+                                                </table>
+
+
+
+
+                                            </div>
+                                        </div>
+
+                                        <div class="col-sm-6 nopad">
+
+                                            <div class="form-table table-responsive">
+                                                <table class="table table-bordered">
+                                                    <tbody>
+
+
+
+
+                                                        <tr
+                                                            *ngFor="let data of appservice.get_pos_field('Employee_Details','DR')">
+                                                            <td>{{data.Name}} <span *ngIf="data.Validate=='True'"
+                                                                    class="text-danger">*</span></td>
+
+                                                            <td>
+
+
+                                                                <input *ngIf="data.Type!='Select'" class="form-control"
+                                                                    [readonly]="data.IsEdit=='False'"
+                                                                    required="data.Validate=='True'"
+                                                                    type="{{data.Type}}" [(ngModel)]="add[data.Field]"
+                                                                    name="{{data.Field}}" #{{data.Field}}="ngModel">
+
+                                                                <select *ngIf="(data.Type=='Select')"
+                                                                    class="select2-option form-control"
+                                                                    aria-hidden="true" required="data.Validate=='True'"
+                                                                    [(ngModel)]="add[data.Field]" name="{{data.Field}}"
+                                                                    #{{data.Field}}="ngModel">
+                                                                    <option
+                                                                        *ngFor="let row of appservice.get_ref(data.Options)"
+                                                                        value={{row.label}}>
+                                                                        {{row[data.Store_Value]}}
+                                                                    </option>
+                                                                </select>
+
+                                                                <div *ngIf='addForm.submitted && (data.Validate=="True") && (add[data.Field]=="")'
+                                                                    class="invalid-feedback d-block">
+                                                                    <div class="error"> {{data.Name}} Should not entry
+                                                                    </div>
+                                                                </div>
+                                                            </td>
+                                                        </tr>
+
+
+
+                                                    </tbody>
+                                                </table>
+
+
+
+
+                                            </div>
+                                        </div> -->
+                                                 <div class="col-sm-6 nopad">
+
+                                            <div class="form-table table-responsive">
+                                                <table class="table table-bordered">
+                                                    <tbody>
+<tr>
+    <td>Image</td>
+
+    <td>
+
+        <input type="file"
+               class="form-control"
+               accept="image/*"
+               (change)="onFileSelected($event)">
+
+        <br>
+
+        <img *ngIf="imagePreview"
+             [src]="imagePreview"
+             width="120"
+             height="120"
+             style="border:1px solid #ccc;padding:5px;border-radius:5px;">
+
+    </td>
+</tr>
+ </tbody>
+                                                </table>
+
+
+
+
+                                            </div>
+                                        </div> 
+                                        <br><br><br><br>
+                                    </div>
+                                </div>
+                            </div>
+
+
+                            <div class="col-sm-12">
+
+                                <div class="invoice-btn-box text-right " style="padding-bottom:20px">
+
+                                    <button class="btn btn-info rounded-pil" [disabled]="btndisable" type="submit">
+
+
+                                        <span *ngIf="btndisable==true" class="spinner-border spinner-border-sm"
+                                            role="status" aria-hidden="true"></span>
+                                        <i *ngIf="btndisable==false" class='bx bx-paper-plane'></i>
+                                        Save </button> &nbsp;&nbsp;
+                                    <button class="btn btn-secondary rounded-pil " type="button"
+                                        (click)="appservice.back()">Cancel</button> &nbsp;&nbsp;
+                                </div>
+
+                            </div>
+
+                        </div>
+                    </form>
+                </div>
+
+
+
+
+
+            </div>
+
+
+
+
+
+        </div>
+
+
+
+    </div>
+
+
+</div>

@@ -1,0 +1,114 @@
+<div class="row">
+    <div class="Qlayout_1">
+      <div class="Qhead">
+        <div class="left_text">
+          <span (click)="appservice.back()" class="bx bx-left-arrow-alt arrow mshow"> </span>
+          <span>Shift Details</span>
+        </div>
+        <div class="right_text ">
+          <div class="dropdown" style="display: inline-flex;">
+            <input type="text" (input)="dt.filterGlobal($event.target.value, 'contains')" class="G_Search"
+              placeholder="Search...">
+            <button class="dropdown-toggle mhide abutton" type="button" (click)="addReset()" title="Add New"
+              style="margin-top: 0px !important;">
+              <i style="font-size: 19px;" class='bx bx-list-plus'></i>
+              <span>Add New</span>
+            </button>
+            <a class="dropdown-toggle  mshow addbtn1" (click)="addReset()" data-toggle="tooltip" data-placement="bottom"
+              title="Add New">
+  
+              <i class='bx bx-list-plus'></i>
+            </a>
+            <button class="dropdown-toggle" type="button" data-toggle="dropdown" title="more" aria-haspopup="true"
+              aria-expanded="false">
+              <i class='bx bx-filter m_white'></i>
+            </button>
+            <div class="dropdown-menu Search_Panel " style="width: 325px;">
+              <div class="Filter_Bar">
+                &nbsp;&nbsp;Search</div>
+              <table>
+                <tr>
+                  <td style="width: 80px;">Status </td>
+                  <td>
+                    <select class="area form-control form-control-sm" [(ngModel)]="appservice.Shift_Status"
+                      name="Shift_Status" #Shift_Status="ngModel" style="width:100%" aria-hidden="true">
+                      <option value="All">All</option>
+                      <option value="A">Active</option>
+                      <option value="D">InActive</option>
+                    </select>
+                  </td>
+                </tr>
+                <tr>
+                  <td> </td>
+                  <td><button type="button" (click)="appservice.get_Shift_Details()"
+                      class="btn btn-info btn-sm">Search</button>&nbsp;
+                    <button type="button" (click)="export_excel()" class="btn btn-info btn-sm">Excel</button>
+                  </td>
+                </tr>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="Qbody" style="height: calc(100vh - 160px);">
+        <p-table #dt class="table table-striped custom-table" scrollHeight="calc(100vh - 160px)"
+          [value]="appservice.Shift_Details_Rows" [globalFilterFields]="appservice.Shift_Details_GF"
+          selectionMode="single">
+          <ng-template pTemplate="header">
+            <tr style="position: sticky;top: 0; ">
+              <th>#</th>
+              <th *ngFor="let col of appservice.get_grid_fields_of('Shift_Master')"
+                [ngStyle]="{'text-align': col.Align}" [pSortableColumn]="col.field" [style]="col.Style"
+                class="{{col.Class}}" style="white-space: pre">
+                {{col.Name}}
+  
+              </th>
+              <th></th>
+            </tr>
+  
+  
+          </ng-template>
+          <ng-template pTemplate="body" let-rowData let-car let-rowIndex="rowIndex">
+            <tr [pSelectableRow]="rowData">
+  
+              <td>{{rowIndex+1}}</td>
+              <td *ngFor="let col of appservice.get_grid_fields_of('Shift_Master')"
+                [ngStyle]="{'text-align': col.Align}" [pSortableColumn]="col.field" [style]="col.Style"
+                class="{{col.Class}}">
+                {{car[col.Field]}}
+                <span class="mshow text-muted" *ngFor="let l of appservice.get_Array(col.Mobile_Field)">
+                  {{car[l]}}</span>
+  
+              </td>
+              <td style="text-align: center;">
+  
+                <div class="dropdown">
+                  <button class="dropdown-toggle" type="button" data-toggle="dropdown" title="more" aria-haspopup="true"
+                    aria-expanded="false">
+                    <i class='bx bxs-badge-check' style="color: #4788ff;"></i>
+                  </button>
+                  <div class="dropdown-menu">
+                    <a class="dropdown-item d-flex align-items-center" (click)="onEdit(rowData)">
+                      <i class='bx bx-edit-alt'></i> Edit
+                    </a>                               
+                  </div>
+                </div>
+              </td>
+            </tr>
+          </ng-template>
+        </p-table>
+      </div>
+      <div class="Qfooter">
+        Total Rows : {{appservice.length_of(dt)}}
+      </div>
+    </div>
+  </div>
+  <div class="col-md-12 nopad">
+    <div class="spin_block" *ngIf="appservice.isload">
+      <div class="d-flex justify-content-center">
+        <div class="spinner-border text-primary" role="status">
+          <span class="sr-only">Loading...</span>
+        </div>
+      </div>
+    </div>
+  </div>

@@ -1,0 +1,172 @@
+
+<div class="row">
+    <div class="Qlayout_1">
+        <div class="Qhead">
+            <div class="left_text">
+                <span (click)="appservice.back()" class="bx bx-left-arrow-alt arrow mshow"> </span>
+                <span>Monthly Attendance Detils</span>
+            </div>
+            <div class="right_text ">
+                <div class="dropdown" style="display: inline-flex;">
+                    <input type="text" (input)="dt.filterGlobal($event.target.value, 'contains')" class="G_Search"
+                        placeholder="Search...">
+
+                    <button class="dropdown-toggle" type="button" data-toggle="dropdown" title="more"
+                        aria-haspopup="true" aria-expanded="false">
+                        <i class='bx bx-filter m_white'></i>
+                    </button>
+                    <div class="dropdown-menu Search_Panel " style="width: 325px;">
+                        <div class="Filter_Bar">
+                            &nbsp;&nbsp;Search</div>
+                        <table>
+
+                            <tr>
+                                <td style="width: 80px;">From Date </td>
+                                <td>
+                                    <input type="date" class="form-control form-control-sm"
+                                        [(ngModel)]="appservice.S_From" name="From_Date" #From_Date="ngModel">
+                                </td>
+                            </tr>
+                            <tr>
+                                <td style="width: 80px;">To Date </td>
+                                <td>
+                                    <input type="date" class="form-control form-control-sm"
+                                        [(ngModel)]="appservice.S_To" name="To_Date" #To_Date="ngModel">
+                                </td>
+                            </tr>
+                              <tr>
+                                <td style="width: 80px;">Branch</td>
+                                <td>
+                                    <select type="date" class="area form-control form-control-sm"
+                                        [(ngModel)]="appservice.filter_branch" name="filter_branch" #filter_branch="ngModel">
+                                        <option value="0">All</option>
+                                        <option *ngFor="let data of appservice.branch_Rows"
+                                            [value]="data.value">
+                                            {{data.label}}</option>
+                                    </select>
+                                </td>
+                            </tr>
+
+
+                            <tr>
+                                <td style="width: 80px;">Emp Type</td>
+                                <td>
+                                    <select class="area form-control form-control-sm"
+                                        [(ngModel)]="appservice.S_Type" name="Type" #Type="ngModel">
+                                        <option value="0">All</option>
+                                        <option *ngFor="let data of appservice.get_ref('Emp_Type')" [value]="data.label">
+                                            {{data.label}}</option>
+                                    </select>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td> </td>
+                                <td><button type="button" (click)="get_Monthly_Attendance_Details()"
+                                        class="btn btn-info btn-sm">Search</button>&nbsp;
+                                    <button type="button" (click)="export_excel()"
+                                        class="btn btn-info btn-sm">Excel</button>
+                                </td>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    
+        <div class="Qbody"style="height: calc(100vh - 160px);">
+
+            <div class="spin_block" *ngIf="appservice.isload">
+                <div class="d-flex justify-content-center">
+                    <div class="spinner-border text-primary" role="status">
+                        <span class="sr-only">Loading...</span>
+                    </div>
+                </div>
+            </div>
+
+            <p-table #dt class="table table-striped custom-table" scrollHeight="calc(92vh - 150px)"  [value]="Monthly_Attendance_Rows"
+                style="white-space: pre;" selectionMode="single" [globalFilterFields]="Monthly_Attendence_GF">
+                <ng-template pTemplate="header">
+                    <tr style="position: sticky; top: 0px;white-space: pre;">
+                        <th  frozen="true">#</th>
+                        <th [pSortableColumn]="'Code'"frozen="true">Code</th>
+                        <th  [pSortableColumn]="'Name'"frozen="true">Name</th>
+                        <th >Designation</th>
+                        
+                        <th >T</th>
+                        <th >P</th>
+                        <th >A</th>
+                        <th >CL</th>
+                        <th >EL</th>
+                       <th>C Off</th>
+                        <th >OD</th>
+                        <th >W Off</th>
+                        <th >PH</th>
+                        <th >LOP</th>
+
+                        <th *ngFor="let col of attendanceColumns" class="text-center" style="min-width: 68px; width: 68px; white-space: normal;">
+                            <div>{{col.day}}</div>
+                            <div style="font-size: 10px; font-weight: normal;">{{col.month}}</div>
+                        </th>
+
+                  
+                        
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="body" let-rowData let-rowIndex="rowIndex">
+                    <tr >
+                        <td  style="background-color: aliceblue;"  frozen="true">{{rowIndex+1}}</td>
+                        <td style="background-color: aliceblue;">
+                            <div class="dropdown">
+                  <button class="dropdown-toggle" type="button" data-toggle="dropdown" title="more" aria-haspopup="true"
+                    aria-expanded="false">
+                    {{rowData.Code}}
+                  </button>
+                  <div class="dropdown-menu">
+                    <a class="dropdown-item d-flex align-items-center" (click)="onEdit(rowData.Code1)">
+                      <i class='bx bx-edit-alt'></i> Edit
+                    </a>                               
+                  </div>
+                </div>
+                        </td>
+                        <td style="background-color: aliceblue;"  frozen="true">{{rowData.Name}}</td>
+                        <td >{{rowData.Designation}}</td>
+
+                        <td >{{rowData.T}}</td>
+                        <td >{{rowData.P}}</td>
+                        <td >{{rowData.A}}</td>
+                        <td >{{rowData.CL}}</td>
+                        <td >{{rowData.EL}}</td>
+                        <td>{{rowData.COFF}}</td>
+                        <td >{{rowData.OD}}</td>
+                        <td >{{rowData.W_off}}</td>
+                        <td >{{rowData.PHD}}</td>
+                        <td >{{rowData.L}}</td>
+
+                        <td *ngFor="let col of attendanceColumns" [ngClass]="appservice.getcolor(rowData[col.field])" style="min-width: 68px; width: 68px; padding: 2px 4px;">
+                            <input type="text" style="width: 100%; text-align: center;" class="in" [disabled]="appservice.Textdisable"
+                                [(ngModel)]="rowData[col.field]"
+                                [name]="'D_' + rowIndex + '_' + col.date"
+                                (focusout)="Update_Attendance(rowData.Code1, col.date, rowData[col.field])">
+                        </td>
+                       
+
+                        
+                    </tr>
+                </ng-template>
+            </p-table>
+        </div>
+        <div class="Qfooter">
+            Total Items : {{appservice.length_of(dt)}}
+            <div style="position: absolute;
+            right: 10px;
+            top: 8px;">
+
+                <td  style="padding-left: 10px; padding-right: 10px;" >
+                    <span > <p-inputSwitch [disabled]="Reminder_Req_disable" [(ngModel)]="Reminder_Req"
+                         name="Reminder_Req_" (onChange)="appservice.Text_Edit(Reminder_Req)"
+                        #Reminder_Req_="ngModel" ></p-inputSwitch></span>                </td>
+            </div>
+         
+        </div>
+    </div>
+</div>

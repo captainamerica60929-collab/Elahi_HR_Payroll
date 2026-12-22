@@ -1,0 +1,165 @@
+<div class="row">
+    <div class="col-md-12">Dashboard</div>
+
+</div>
+
+<div class="row">
+    <div class="col-md-9 mnopad">
+        <div class="qdb_Box">
+
+            <div class="row">
+                <div class="col-md-4 pr-0 ">
+                    <div class="qbox purple_box">
+
+                        <div class="b_knob">
+                            <p-knob [(ngModel)]="value" valueColor="purple" rangeColor="white"
+                                valueTemplate="{value}%"></p-knob>
+                        </div>
+
+                        <div class="box-head">
+                            <label>Total Present</label>
+                        </div>
+
+                        <div class="box-value">
+                            <label>30</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4 pr-0">
+                    <div class="qbox blue_box">
+
+                        <div class="b_knob">
+                            <p-knob [(ngModel)]="value" valueColor="skyblue" rangeColor="white"
+                                valueTemplate="{value}%"></p-knob>
+                        </div>
+
+                        <div class="box-head">
+                            <label>Total Absent</label>
+                        </div>
+
+                        <div class="box-value">
+                            <label>30</label>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 ">
+                    <div class="qbox orange_box">
+
+                        <div style="position: absolute; right: 20px; margin-top: 10px;">
+                            <p-knob [(ngModel)]="value" valueColor="orange" rangeColor="white"
+                                valueTemplate="{value}%"></p-knob>
+                        </div>
+
+                        <div class="box-head">
+                            <label>Total Leave</label>
+                        </div>
+
+                        <div class="box-value">
+                            <label>30</label>
+                        </div>
+                    </div>
+                </div>
+
+
+            </div>
+        </div>
+
+        <div class="row nomargin">
+            <div class="col-md-8 qdb_Box">
+                <div class="qbox">
+                    <img src="../../../assets/img/chart.png" style="width: 100%;">
+                </div>
+            </div>
+
+
+            <div class="col-md-4 pr-0  ">
+
+                <div class="qbox_dark">
+                    <div class="qhead_text">Birthdays Today</div>
+
+                    <div class="qbox_cell">
+                        <div class="birth_box">
+
+                            <img class="img" src="../../../assets/img/user3.jpg">
+                            <div class="B_name">Vinoth</div>
+                            <div class="B_desgnation">Develoler</div>
+                            <div class="B_text">TODAY BIRTHDAY</div>
+                            <div class="B_age">34<sup>th</sup></div>
+                        </div>
+                    </div>
+
+                    <div class="qbox_cell">
+                        <div class="birth_box">
+
+                            <img class="img" src="../../../assets/img/user3.jpg">
+                            <div class="B_name">Vinoth</div>
+                            <div class="B_desgnation">Develoler</div>
+                            <div class="B_text">TODAY BIRTHDAY</div>
+                            <div class="B_age">TODAY BIRTHDAY</div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+
+        </div>
+
+
+        <div class="row nomargin">
+            <div class="col-md-12 qtable_Panel">
+                <div class="qt_head">
+                    Recent vacancy 
+                </div>
+
+                <div class="qt_body">
+                    
+                    <table class="table table-sm">
+                        <tr>
+                            <th>#</th>
+                            <th>Job Titel</th>
+                            <th>Application</th>
+                            <th>Required Date</th>
+                        </tr>
+
+                        <tr>
+                            <td>34</td>
+                            <td>34</td>
+                            <td>34</td>
+                            <td>34</td>
+                        </tr>
+                        
+                    </table>
+                </div>
+            </div>
+          
+
+
+        </div>
+
+    </div>
+    <div class="col-md-3 qdb_Box">
+
+        <!-- <p-calendar class="max-w-full" [style]="{'width':'100%'}" [inputStyle]="{'width':'100%'}" [(ngModel)]="date"
+            [inline]="true" [showWeek]="true"></p-calendar> -->
+
+
+            <div class="qpanel">
+                <div class="qhead">New Joinee</div>
+                <div class="qp_body">
+
+                    <div class="left_text">02-Jan</div>
+                    <div class="right_text">
+                        <div class="vertical-line"></div>
+
+                    <div class="txt_head">Vinoth</div>
+                    <div class="txt_Mute">Developer</div>
+
+                    </div>
+                </div>
+
+            </div>
+    </div>
+
+</div>

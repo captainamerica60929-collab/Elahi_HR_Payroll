@@ -1,0 +1,151 @@
+<div class="row">
+    <div class="Qlayout">
+        <div class="Qhead">
+            <div class="left_text ml-3">
+                <span (click)="appservice.back()" class="bx bx-left-arrow-alt arrow mshow"> </span>
+                <span>Add Question</span>
+            </div>
+            <div class="right_text ">
+                <a (click)="appservice.back()" class="x mhide"> <b>X</b>
+                </a>
+            </div>
+        </div>
+        <div class="Qbody">
+            <div class="col-md-12 ">
+                <div class="content_body">
+                    <form #addForm="ngForm" (ngSubmit)="addData(addForm)" (keydown.enter)="$event.preventDefault()"
+                        novalidate>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <div class="d-flex test my-2">
+                                    <div class="col-6">
+                                        <h6 class="d-block">Form Name<span class="text-danger">*</span></h6>
+                                        <select class="form-control" type="text" [(ngModel)]="add.Form_Name"
+                                            name="Form_Name" #Form_Name="ngModel" required>
+                                            <option *ngFor="let data of appservice.get_ref('Form_Name')"
+                                                value="{{data.label}}">{{data.label}}</option>
+                                        </select>
+                                        <div *ngIf="addForm.submitted && Form_Name.invalid"
+                                            class="invalid-feedback d-block">
+                                            <div class="error">Form Name Should Not Be Empty</div>
+                                        </div>
+                                    </div>
+                                    <div class="col-6">
+                                        <h6 class="d-block">Q No<span class="text-danger">*</span></h6>
+                                        <input class="form-control" type="text" [(ngModel)]="add.Q_No" name="Q_No"
+                                            #Q_No="ngModel" required readonly>
+                                        <div *ngIf="addForm.submitted && Q_No.invalid" class="invalid-feedback d-block">
+                                            <div class="error">Q No Should Not Be Empty</div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-12">
+                                    <h6>Question Name<span class="text-danger">*</span></h6>
+                                    <textarea class="form-control" type="text" [(ngModel)]="add.Question_Name"
+                                        name="Question_Name" #Question_Name="ngModel" required autofocus></textarea>
+                                    <div *ngIf="addForm.submitted && Question_Name.invalid"
+                                        class="invalid-feedback d-block">
+                                        <div class="error">Question Name Should Not Be Empty</div>
+                                    </div>
+                                </div>
+
+                                <div class="d-flex test my-2">
+                                    <div class="col-6">
+                                        <h6 class="d-block">Answer Type<span class="text-danger">*</span></h6>
+                                        <select class="form-control" type="text" [(ngModel)]="add.Answer_Type"
+                                            name="Answer_Type" #Answer_Type="ngModel" required (change)="get_Data()">
+                                            <option *ngFor="let data of appservice.get_ref('Answer_Type')"
+                                                value={{data.label}}>{{data.label}}</option>
+                                        </select>
+                                        <div *ngIf="addForm.submitted && Answer_Type.invalid"
+                                            class="invalid-feedback d-block">
+                                            <div class="error">Answer Type Should Not Be Empty</div>
+                                        </div>
+                                    </div>
+                                    <div *ngIf="add.Answer_Type=='Yes / No' || add.Answer_Type=='Radio' || add.Answer_Type=='OK / Not OK'"
+                                        class="col-6">
+                                        <h6 class="d-block">Option A<span class="text-danger"></span></h6>
+                                        <input [disabled]="btn" class="form-control" type="text"
+                                            [(ngModel)]="add.Option1" name="Option1" #Option1="ngModel" required>
+                                        <!-- <div *ngIf="addForm.submitted && Option1.invalid"
+                                            class="invalid-feedback d-block">
+                                            <div class="error">Option A Should Not Be Empty</div> 
+                                        </div>-->
+                                    </div>
+                                </div>
+                                <div class="d-flex test my-2">
+                                    <div *ngIf="add.Answer_Type=='Yes / No' || add.Answer_Type=='Radio' || add.Answer_Type=='OK / Not OK'"
+                                        class="col-6">
+                                        <h6 class="d-block">Option B<span class="text-danger"></span></h6>
+                                        <input [disabled]="btn" class="form-control" type="text"
+                                            [(ngModel)]="add.Option2" name="Option2" #Option2="ngModel" required>
+                                        <!-- <div *ngIf="addForm.submitted && Option2.invalid"
+                                            class="invalid-feedback d-block">
+                                            <div class="error">Option B Should Not Be Empty</div> 
+                                        </div>-->
+                                    </div>
+                                    <div *ngIf="add.Answer_Type=='Radio'" class="col-6">
+                                        <h6 class="d-block">Option C<span class="text-danger"></span></h6>
+                                        <input class="form-control" type="text" [(ngModel)]="add.Option3" name="Option3"
+                                            #Option3="ngModel" required>
+                                        <!-- <div *ngIf="addForm.submitted && Option3.invalid"
+                                            class="invalid-feedback d-block">
+                                            <div class="error">Option C Should Not Be Empty</div> 
+                                        </div>-->
+                                    </div>
+                                </div>
+                                <div class="d-flex test my-2">
+                                    <div *ngIf="add.Answer_Type=='Radio'" class="col-6">
+                                        <h6 class="d-block">Option D<span class="text-danger"></span></h6>
+                                        <input class="form-control" type="text" [(ngModel)]="add.Option4" name="Option4"
+                                            #Option4="ngModel">
+                                        <!-- <div *ngIf="addForm.submitted && Option4.invalid"
+                                            class="invalid-feedback d-block">
+                                            <div class="error">Option D Should Not Be Empty</div> 
+                                        </div>-->
+                                    </div>
+                                    <div class="col-6">
+                                        <h6 class="d-block">Select Answer</h6>
+                                        <select class="form-control" type="text" [(ngModel)]="add.Select_Answer"
+                                            name="Select_Answer" #Select_Answer="ngModel" (change)="get_Answer()">
+                                            <option value=add.Option1>A</option>
+                                            <option value=add.Option2>B</option>
+                                            <option value=add.Option3>C</option>
+                                            <option value=add.Option4>D</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="d-flex test my-2">
+                                    <div class="col-6">
+                                        <h6 class="d-block">Answer</h6>
+                                        <input class="form-control" type="text" [(ngModel)]="add.Answer" name="Answer"
+                                            #Answer="ngModel" readonly>
+                                    </div>
+                                    <div class="col-6">
+                                        <h6 class="d-block">Active Status</h6>
+                                        <select class="form-control" type="text" [(ngModel)]="add.Question_Status"
+                                            name="Question_Status" #Question_Status="ngModel">
+                                            <option value="Active" selected>Active</option>
+                                            <option value="In Active">In Active</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="col-6">
+                                    <p></p>
+                                    <div class="invoice-btn-box text-right " style="padding-bottom:20px">
+                                        <button class="btn btn-info rounded-pil" [disabled]="btndisable" type="submit">
+                                            <span *ngIf="btndisable==true" class="spinner-border spinner-border-sm"
+                                                role="status" aria-hidden="true"></span>
+                                            <i *ngIf="btndisable==false" class='bx bx-paper-plane'></i>
+                                            Save </button> &nbsp;&nbsp;
+                                        <button class="btn btn-secondary rounded-pil " type="button"
+                                            (click)="appservice.back()">Cancel</button> &nbsp;&nbsp;
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>

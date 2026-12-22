@@ -1,0 +1,91 @@
+<div class="row" style="background-color: white;">
+    <div class="Qlayout_1">
+        <div class="Qhead" style="padding: 0px;">
+            <div class="tabs-header border-bottom" style="margin-top: 10px;">
+                <ul>
+                    <li *ngFor="let data of appservice.ESI_Records_Menu"
+                        [className]="appservice.URL_Location == data.Link ? 'active' : ''" class="">
+                        <a (click)="appservice.load_page(data.Link)">{{data.Menu}}</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="content_body">
+            <div class="row" style="padding: 5px;">
+                <div class="col-sm-6">
+                    <tr>
+                        <td>
+                            Search
+                            <input type="text" (input)="dt.filterGlobal($event.target.value, 'contains')"
+                                class="form-control" placeholder="Search...">
+                        </td>&nbsp;
+                        <td>
+                            <div>From Month </div>
+                            <input type="month" class="form-control" [(ngModel)]="fromMonth" name="FromMonth">
+                        </td>&nbsp;
+                        <td>
+                            <div>To Month </div>
+                            <input type="month" class="form-control" [(ngModel)]="toMonth" name="ToMonth">
+                        </td>&nbsp;
+                        <td>
+                            <div>.</div>
+                            <button type="button" (click)="getAccidentReportDetails()" class="btn btn-info">Search</button>
+                        </td>&nbsp;
+                        <td>
+                            <div>.</div>
+                            <button type="button" (click)="exportExcel()" class="btn btn-success">Excel</button>
+                        </td>
+                    </tr>
+                </div>
+            </div>
+        </div>
+
+        <div class="Qbody" style="height: calc(100vh - 230px);">
+            <p-table #dt class="table table-striped custom-table" [value]="accidentReportDetails" sortMode="multiple"
+            scrollHeight="calc(100vh - 230px)" [scrollable]="true" style="white-space: pre;"
+            [globalFilterFields]="accidentReportFields">
+     
+     <ng-template pTemplate="header">
+       <tr style="position: sticky; top: 0px; white-space: pre;">
+         <th>#</th>
+         <th [pSortableColumn]="'Emp_Code'">Employee Code</th>
+         <th [pSortableColumn]="'Emp_Name'">Employee Name</th>
+         <th [pSortableColumn]="'Emp_Department'">Department</th>
+         <th [pSortableColumn]="'Emp_Designation'">Designation</th>
+         <th [pSortableColumn]="'Accident_Date'">Accident Date</th>
+         <th [pSortableColumn]="'Nature_Injury'">Nature of Injury</th>
+         <th [pSortableColumn]="'Place_Accident'">Place of Accident</th>
+         <th [pSortableColumn]="'Reported_To_ESI'">Reported to ESI On</th>
+         <th [pSortableColumn]="'Doctor_Diagnosis'">Doctor's Diagnosis</th>
+       </tr>
+     </ng-template>
+     
+     <ng-template pTemplate="body" let-rowData let-rowIndex="rowIndex">
+       <tr>
+         <td>{{rowIndex + 1}}</td>
+         <td>{{rowData.Emp_Code}}</td>
+         <td>{{rowData.Emp_Name}}</td>
+         <td>{{rowData.Emp_Department}}</td>
+         <td>{{rowData.Emp_Designation}}</td>
+         <td>{{rowData.Accident_Date | date:'dd/MM/yyyy'}}</td>
+         <td>{{rowData.Nature_Injury}}</td>
+         <td>{{rowData.Place_Accident}}</td>
+         <td>{{rowData.Reported_To_ESI | date:'dd/MM/yyyy'}}</td>
+         <td>{{rowData.Doctor_Diagnosis}}</td>
+       </tr>
+     </ng-template>
+     
+     <ng-template pTemplate="footer">
+       <tr class="tfoot" style="font-weight: bold;">
+         <td colspan="5" style="text-align: right;">Total Reports</td>
+         <td colspan="5" class="text-right">{{accidentReportDetails.length}}</td>
+       </tr>
+     </ng-template>
+   </p-table>
+   
+   
+        
+        </div>
+    </div>
+</div>

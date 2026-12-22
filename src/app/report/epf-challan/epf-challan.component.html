@@ -1,0 +1,98 @@
+<div class="row" style="background-color: white;">
+    <div class="Qlayout_1">
+        <div class="Qhead" style="padding: 0px;">
+            <div class="tabs-header border-bottom" style="margin-top: 10px;">
+                <ul>
+                    <li *ngFor="let data of appservice.EPF_Records_Menu"
+                        [className]="appservice.URL_Location == data.Link ? 'active' : ''" class="">
+                        <a (click)="appservice.load_page(data.Link)">{{data.Menu}}</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="content_body">
+            <div class="row" style="padding: 5px;">
+                <div class="col-sm-6">
+                    <table>
+                        <tr>
+                            <td>
+                                Search
+                                <input type="text" (input)="dt.filterGlobal($event.target.value, 'contains')"
+                                    class="form-control" placeholder="Search...">
+                            </td>&nbsp;
+                            <td>
+                                <div>From Month</div>
+                                <input type="month" class="form-control" [(ngModel)]="FromMonth"
+                                    name="FromMonth_" #FromMonth_="ngModel">
+                            </td>&nbsp;
+                            <td>
+                                <div>To Month</div>
+                                <input type="month" class="form-control" [(ngModel)]="ToMonth"
+                                    name="ToMonth_" #ToMonth_="ngModel">
+                            </td>&nbsp;
+                            <td>
+                                <div>.</div>
+                                <button type="button" (click)="getMonthlySalaryDetails()"
+                                    class="btn btn-info">Search</button>
+                            </td>&nbsp;
+                            <td>
+                                <div>.</div>
+                                <button type="button" (click)="exportExcel()" class="btn btn-success">Excel</button>
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div class="Qbody" style="height: calc(100vh - 230px);">
+            <p-table #dt class="table table-striped custom-table" [value]="monthlySalaryDetails" sortMode="multiple"
+                scrollHeight="calc(100vh - 230px)" [scrollable]="true" style="white-space: pre;"
+                [globalFilterFields]="epfChallanFields">
+                <ng-template pTemplate="header">
+                    <tr style="position: sticky; top: 0px;white-space: pre;">
+                        <th>#</th>
+                        <th [pSortableColumn]="'EmployeeCode'">Employee Code</th>
+                        <th [pSortableColumn]="'EmployeeName'">Employee Name</th>
+                        <th [pSortableColumn]="'PFNumber'">PF Number</th>
+                        <th [pSortableColumn]="'EmployerPFContribution'">Employer PF Contribution</th>
+                        <th [pSortableColumn]="'EmployeePFContribution'">Employee PF Contribution</th>
+                        <th [pSortableColumn]="'TotalPFContribution'">Total PF Contribution</th>
+                        <th [pSortableColumn]="'EmployerESICContribution'">Employer ESIC Contribution</th>
+                        <th [pSortableColumn]="'EmployeeESICContribution'">Employee ESIC Contribution</th>
+                        <th [pSortableColumn]="'TotalESICContribution'">Total ESIC Contribution</th>
+                        <th [pSortableColumn]="'WageMonth'">Wage Month</th>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="body" let-rowData let-rowIndex="rowIndex">
+                    <tr>
+                        <td>{{rowIndex + 1}}</td>
+                        <td>{{rowData.EmployeeCode}}</td>
+                        <td>{{rowData.EmployeeName}}</td>
+                        <td>{{rowData.PFNumber}}</td>
+                        <td class="text-right">{{rowData.EmployerPFContribution | number:'1.2-2'}}</td>
+                        <td class="text-right">{{rowData.EmployeePFContribution | number:'1.2-2'}}</td>
+                        <td class="text-right">{{rowData.TotalPFContribution | number:'1.2-2'}}</td>
+                        <td class="text-right">{{rowData.EmployerESICContribution | number:'1.2-2'}}</td>
+                        <td class="text-right">{{rowData.EmployeeESICContribution | number:'1.2-2'}}</td>
+                        <td class="text-right">{{rowData.TotalESICContribution | number:'1.2-2'}}</td>
+                        <td>{{rowData.WageMonth}}</td>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="footer">
+                    <tr class="tfoot" style="font-weight: bold;">
+                        <td colspan="4" style="text-align: right;">Total</td>
+                        <td class="text-right">{{totals.EmployerPFContribution | number:'1.2-2'}}</td>
+                        <td class="text-right">{{totals.EmployeePFContribution | number:'1.2-2'}}</td>
+                        <td class="text-right">{{totals.TotalPFContribution | number:'1.2-2'}}</td>
+                        <td class="text-right">{{totals.EmployerESICContribution | number:'1.2-2'}}</td>
+                        <td class="text-right">{{totals.EmployeeESICContribution | number:'1.2-2'}}</td>
+                        <td class="text-right">{{totals.TotalESICContribution | number:'1.2-2'}}</td>
+                        <td colspan="1"></td>
+                    </tr>
+                </ng-template>
+            </p-table>
+        </div>
+    </div>
+</div>

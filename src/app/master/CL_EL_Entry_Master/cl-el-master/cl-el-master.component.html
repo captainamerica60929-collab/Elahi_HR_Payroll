@@ -1,0 +1,176 @@
+<div class="row">
+    <div class="Qlayout">
+        <div class="Qhead">
+            <div class="left_text">
+                <span (click)="appservice.back()" class="bx bx-left-arrow-alt arrow mshow"> </span>
+                <span>Holiday Details</span>
+            </div>
+            
+            <div class="right_text">
+                
+                <a (click)="appservice.back()" class="x mhide"> <b>X</b>
+                </a>
+            </div>
+        </div>
+
+        <div class="Qbody">
+            <div class="col-md-12 ">
+                <div class="content_body">
+
+                    <form #addForm="ngForm" (ngSubmit)="addData(addForm)" (keydown.enter)="$event.preventDefault()"
+                        novalidate>
+
+                        <div class="row">
+                            <div class="col-sm-6">
+
+                                <div class="form-table table-responsive">
+                                    <table class="table table-bordered">
+                                        <tbody>
+                                            <tr class="hidden">
+                                                <td>ID <span class="text-danger">*</span></td>
+                                                <td><input class="form-control" type="text" [(ngModel)]="add.ID"
+                                                        name="ID" #ID="ngModel"></td>
+                                            </tr>
+ <tr>
+                                            <td class="mhide">Employee Name<span class="text-danger">*</span></td>
+                                            <td><span class="mshow">Employee Name</span>
+                                                <p-dropdown [options]="Employee_Details_Rows" [(ngModel)]="add.Emp_Code"
+                                                    [style]="{'width':'100%'}" name="Emp_Code" #Emp_Code="ngModel"
+                                                    filter="true" placeholder="Choose Employee Name"
+                                                    >
+                                                    <ng-template let-item pTemplate="selectedItem">
+                                                        <span>{{item.label}}</span>
+                                                    </ng-template>
+                                                    <ng-template let-car pTemplate="item">
+                                                        <div class="ui-helper-clearfix"
+                                                            style="position: relative;height: 25px;">
+                                                            <div>{{car.label}}</div>
+                                                        </div>
+                                                    </ng-template>
+                                                </p-dropdown>
+                                                <div *ngIf="addForm.submitted && (this.add.Emp_Code=='' || this.add.Emp_Code==undefined)"
+                                                    class="invalid-feedback d-block">
+                                                    <div class="error">Employee Name Should Not Empty</div>
+                                                </div>
+                                            </td>
+                                        </tr>   
+                                            <tr >
+                                                <td>Year <span class="text-danger">*</span></td>
+                                                <td><input class="form-control" type="number" [(ngModel)]="add.Date"
+                                                        name="Date" #Date="ngModel" placeholder="YYYY" min="1900" max="2099"></td>
+                                            </tr>  
+                                            
+                                            <tr>
+                                                <td>Leave Type <span class="text-danger">*</span></td>
+                                                <td>
+                                                    <p-dropdown [options]="leaveTypeOptions" [(ngModel)]="add.Leave_Type"
+                                                        [style]="{'width':'100%'}" name="Leave_Type" #Leave_Type="ngModel"
+                                                        placeholder="Select Leave Type">
+                                                        <ng-template let-item pTemplate="selectedItem">
+                                                            <span>{{item.label}}</span>
+                                                        </ng-template>
+                                                        <ng-template let-option pTemplate="item">
+                                                            <div class="ui-helper-clearfix"
+                                                                style="position: relative;height: 25px;">
+                                                                <div>{{option.label}}</div>
+                                                            </div>
+                                                        </ng-template>
+                                                    </p-dropdown>
+                                                    <div *ngIf="addForm.submitted && (this.add.Leave_Type=='' || this.add.Leave_Type==undefined)"
+                                                        class="invalid-feedback d-block">
+                                                        <div class="error">Leave Type Should Not Empty</div>
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td>No of Days <span class="text-danger">*</span></td>
+                                                <td><input class="form-control" type="number" [(ngModel)]="add.No_Of_Days"
+                                                        name="No_Of_Days" #No_Of_Days="ngModel" placeholder="Enter number of days" min="0"></td>
+                                            </tr>
+                                        
+
+
+
+                                        </tbody>
+                                    </table>
+
+
+                                    <div class="invoice-btn-box text-right " style="padding-bottom:20px">
+
+                                        <button class="btn btn-info rounded-pil" [disabled]="btndisable" type="submit">
+        
+        
+                                            <span *ngIf="btndisable==true" class="spinner-border spinner-border-sm"
+                                                role="status" aria-hidden="true"></span>
+                                            <i *ngIf="btndisable==false" class='bx bx-paper-plane'></i>
+                                            Save </button> &nbsp;&nbsp;
+                                        <button class="btn btn-secondary rounded-pil " type="button"
+                                            (click)="appservice.back()">Cancel</button> &nbsp;&nbsp;
+                                    </div>
+
+
+                                </div>
+                            </div>
+
+
+                            <p-table #dt class="table " [value]="Holoday_Details_Rows" scrollHeight="calc(100vh - 260px)" 
+                            style="white-space: pre;" selectionMode="single">
+                            <ng-template pTemplate="header">
+                                <tr style="position: sticky !important;; ">
+                                    <th>#</th>
+                                    <th [pSortableColumn]="'Date'">Year</th>
+                                    <th [pSortableColumn]="'Leave_Type'">Leave Type</th>
+                                    <th [pSortableColumn]="'No_Of_Days'">No of Days</th>
+                                    <th></th>
+            
+                                </tr>
+                            </ng-template>
+                            <ng-template pTemplate="body" let-rowData let-rowIndex="rowIndex">
+                                <tr>
+                                    <td>{{rowIndex+1}}</td>
+                                    <td>{{rowData.Date}}</td>
+                                    <td>{{rowData.Leave_Type}}</td>
+                                    <td>{{rowData.No_Of_Days}}</td>
+
+                                    <td class="text-right" style="white-space: pre">
+                                        
+                               
+                                        <a href="javascript:" style="font-size: 18px;padding: 5px" title="Edit"
+                                            (click)="onEdit(rowData)"><i class="bx bxs-pencil m-r-5"></i>
+            
+                                        </a>
+                                        <a title="Delete" style="font-size: 18px;padding: 5px;color: firebrick"
+                                            (click)="onDelete(rowData.ID)"><i class="bx bxs-trash m-r-5"></i>
+                                        </a>
+                                        <!-- <a title="PDF" style="font-size: 18px;padding: 5px;color: rgb(96, 34, 178)"
+                                        (click)="Print_Holiday_Slip(rowData)"><i class="bx bx-printer"></i>
+                                    </a> -->
+                                    </td>
+                                
+            
+                                </tr>
+                            </ng-template>
+                        </p-table>
+
+                        </div>
+                    </form>
+                </div>
+
+
+
+
+
+            </div>
+
+
+
+
+
+        </div>
+
+
+
+    </div>
+
+
+</div>

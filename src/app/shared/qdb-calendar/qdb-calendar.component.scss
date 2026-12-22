@@ -1,0 +1,123 @@
+.qb-container {
+    width: 100%;
+    max-width: 100%;
+    background: #ffffff;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    padding: 10px;
+    box-sizing: border-box;
+    overflow: hidden;
+}
+
+.qb-header {
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.qb-header h1 {
+    margin: 0;
+    font-size: 18px;
+    color: #333;
+}
+
+.qb-calendar {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 2px;
+}
+
+.qb-day-header {
+    background: #003366;
+    color: #ffffff;
+    padding: 8px;
+    text-align: center;
+    font-weight: bold;
+}
+
+.qb-day {
+    background: #ffffff;
+    border: 1px solid #ddd;
+    padding: 4px;
+    text-align: center;
+    border-radius: 4px;
+    font-size: 14px;
+    position: relative;
+}
+
+.qb-status.qb-present,
+.qb-status.qb-absent {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    position: absolute;
+    top: 4px;
+    left: 4px;
+}
+
+.qb-status.qb-present {
+    background-color: green;
+}
+
+.qb-status.qb-absent {
+    background-color: red;
+}
+
+.qb-footer {
+    margin-top: 10px;
+    padding: 10px;
+    background-color: #f7f7f7;
+    text-align: center;
+    border-top: 1px solid #ddd;
+}
+
+.qb-summary {
+    display: flex;
+    justify-content: space-around;
+}
+
+.qb-summary span {
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.qb-present-count {
+    color: green;
+}
+
+.qb-absent-count {
+    color: red;
+}
+
+.legend {
+    margin-top: 10px; /* Margin from the calendar */
+    padding: 10px;
+    background: #f9f9f9;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    font-size: 14px; /* Adjusted font size */
+    display: flex;
+    flex-wrap: wrap; /* Allows items to wrap to the next line if needed */
+    gap: 10px; /* Space between legend items */
+    align-items: center;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 6px; /* Space between dot and label */
+}
+
+.legend-item .status {
+    width: 16px; /* Size for legend */
+    height: 16px; /* Size for legend */
+    //border-radius: 50%;
+}
+
+.qb-present {
+    background-color: #28a745;;
+}
+
+.qb-absent {
+    background-color: #dc3545;
+}
+

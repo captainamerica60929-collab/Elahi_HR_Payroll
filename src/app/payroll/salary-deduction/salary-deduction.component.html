@@ -1,0 +1,256 @@
+<div class="row">
+    <div class="Qlayout_1">
+        <div class="Qhead">
+            <div class="left_text">
+                <span (click)="appservice.back()" class="bx bx-left-arrow-alt arrow mshow"> </span>
+                <span> Salary Deduction</span>
+            </div>
+            <div class="right_text ">
+                <div class="dropdown" style="display: inline-flex;">
+                    <input type="text" (input)="dt.filterGlobal($event.target.value, 'contains')" class="G_Search"
+                        placeholder="Search...">
+
+                    <button class="dropdown-toggle" type="button" data-toggle="dropdown" title="more"
+                        aria-haspopup="true" aria-expanded="false">
+                        <i class='bx bx-filter m_white'></i>
+                    </button>
+                    <div class="dropdown-menu Search_Panel " style="width: 325px;">
+                        <div class="Filter_Bar">
+                            &nbsp;&nbsp;Search</div>
+                        <table>
+
+                            <tr>
+                                <td style="width: 80px;">Date </td>
+                                <td>
+                                    <input type="date" class="form-control form-control-sm"
+                                        [(ngModel)]="appservice.T_Date" name="From_" #From_="ngModel">
+                                </td>
+                            </tr>
+                            <tr>
+                                <td style="width: 80px;">Branch</td>
+                                <td>
+                                    <select type="date" class="area form-control form-control-sm"
+                                        [(ngModel)]="appservice.filter_branch" name="filter_branch"
+                                        #filter_branch="ngModel">
+                                        <option value="0">All</option>
+                                        <option *ngFor="let data of appservice.branch_Rows" [value]="data.value">
+                                            {{data.label}}</option>
+                                    </select>
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td style="width: 80px;">Emp Type</td>
+                                <td>
+                                    <select type="text" class="area form-control form-control-sm" [(ngModel)]="Type"
+                                        name="Type" #Type_="ngModel">
+                                        <option value="0">All</option>
+                                        <option *ngFor="let data of Typelist" [value]="data.label">
+                                            {{data.label}}</option>
+                                    </select>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td style="width: 80px;">Department</td>
+                                <td>
+                                    <select type="date" class="area form-control form-control-sm"
+                                        [(ngModel)]="appservice.S_Department" name="Department" #Department="ngModel">
+                                        <option value="All">All</option>
+                                        <option *ngFor="let data of appservice.get_ref('Department') "
+                                            value="data.value">
+                                            {{data.label}}</option>
+                                    </select>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td style="width: 80px;">Shift</td>
+                                <td>
+                                    <select type="date" class="area form-control form-control-sm"
+                                        [(ngModel)]="appservice.Shift" name="Shift" #Shift="ngModel">
+                                        <option value="All">All</option>
+                                        <option *ngFor="let data of appservice.get_ref('Shift') " value="data.value">
+                                            {{data.label}}</option>
+                                    </select>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td style="width: 80px;">Type</td>
+                                <td>
+                                    <select type="date" class="area form-control form-control-sm"
+                                        [(ngModel)]="appservice.Attedance_Type" name="Attedance_Type" #Shift="ngModel">
+                                        <option value="All">All</option>
+                                        <option *ngFor="let data of appservice.get_ref('Attedance_Type') "
+                                            value="data.value">
+                                            {{data.label}}</option>
+                                    </select>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td> </td>
+                                <td><button type="button" (click)="get_Salary_Deduction_Details()"
+                                        class="btn btn-info btn-sm">Search</button>&nbsp;
+                                    <button type="button" class="btn btn-success btn-sm">Excel</button>
+                                </td>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="Qbody">
+
+            <div class="spin_block" *ngIf="appservice.isload">
+                <div class="d-flex justify-content-center">
+                    <div class="spinner-border text-primary" role="status">
+                        <span class="sr-only">Loading...</span>
+                    </div>
+                </div>
+            </div>
+
+            <p-table #dt class="table table-striped custom-table" [value]="Salary_Deduction_Rows"
+                style="white-space: pre;" selectionMode="single" [globalFilterFields]="Salary_Deduction_GF">
+                <ng-template pTemplate="header">
+                    <tr style="position: sticky; top: 0px;white-space: pre;">
+                        <th>#</th>
+                        <th [pSortableColumn]="'Code'">Code</th>
+                        <th [pSortableColumn]="'Name'">Name</th>
+                        <th [pSortableColumn]="'Department'">Department</th>
+                        <th style="text-align: right;" [pSortableColumn]="'D_Pro_Tax'">Pro Tax</th>
+                        <th style="text-align: right;" [pSortableColumn]="'D_Income_Tax'">Income Tax</th>
+                        <th style="text-align: right;" [pSortableColumn]="'D_TDS'">TDS</th>
+                        <th style="text-align: right;" [pSortableColumn]="'D_Welfare'">Welfare Fun</th>
+                        <th style="text-align: right;" [pSortableColumn]="'D_Advance'">Advance</th>
+                        <th style="text-align: right;" [pSortableColumn]="'D_Loan'">Loan</th>
+                        <th style="text-align: right;" [pSortableColumn]="'D_Others'">Others</th>
+                        <th style="text-align: right;" [pSortableColumn]="'F_Deduct'">F Deduction</th>
+                        <th style="text-align: right;" [pSortableColumn]="'D_Late_Min'">LOP</th>
+                        <th style="text-align: right; min-width: 110px; width: 110px;" [pSortableColumn]="'D_ESI'">ESI
+                        </th>
+                        <th style="text-align: right; min-width: 110px; width: 110px;" [pSortableColumn]="'D_PF'">EPF
+                        </th>
+                        <th style="text-align: right; min-width: 130px; width: 130px;"
+                            [pSortableColumn]="'Total_Deduction'">Total Deduction</th>
+
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="body" let-rowData let-rowIndex="rowIndex">
+                    <tr>
+                        <td>{{rowIndex+1}}</td>
+                        <td>{{rowData.Code}}</td>
+                        <td>{{rowData.Name}}</td>
+                        <td>{{rowData.Department}}</td>
+
+
+                        <td style="text-align: right;">
+                            <input type="number" style="width: 100%;text-align: right;" class="in"
+                                [disabled]="appservice.Textdisable" [(ngModel)]="rowData.D_Pro_Tax"
+                                name="D_Pro_Tax_{{rowIndex}}" #D_Pro_Tax="ngModel"
+                                (ngModelChange)="calculateTotalDeduction(rowData)"
+                                (change)="Update_Addon(rowData.Code,rowData.ID,'D_Pro_Tax',rowData.D_Pro_Tax)"
+                                (focusout)="Update_Addon(rowData.Code,rowData.ID,'D_Pro_Tax',rowData.D_Pro_Tax)">
+                        </td>
+                        <td style="text-align: right;">
+                            <input type="number" style="width: 100%;text-align: right;" class="in"
+                                [disabled]="appservice.Textdisable" [(ngModel)]="rowData.D_Income_Tax"
+                                name="D_Income_Tax_{{rowIndex}}" #D_Income_Tax="ngModel"
+                                (ngModelChange)="calculateTotalDeduction(rowData)"
+                                (change)="Update_Addon(rowData.Code,rowData.ID,'D_Income_Tax',rowData.D_Income_Tax)"
+                                (focusout)="Update_Addon(rowData.Code,rowData.ID,'D_Income_Tax',rowData.D_Income_Tax)">
+                        </td>
+                        <td style="text-align: right;">
+                            <input type="number" style="width: 100%;text-align: right;" class="in"
+                                [disabled]="appservice.Textdisable" [(ngModel)]="rowData.D_TDS"
+                                name="D_TDS_{{rowIndex}}" #D_TDS="ngModel"
+                                (ngModelChange)="calculateTotalDeduction(rowData)"
+                                (change)="Update_Addon(rowData.Code,rowData.ID,'D_TDS',rowData.D_TDS)"
+                                (focusout)="Update_Addon(rowData.Code,rowData.ID,'D_TDS',rowData.D_TDS)">
+                        </td>
+                        <td style="text-align: right;">
+                            <input type="number" style="width: 100%;text-align: right;" class="in"
+                                [disabled]="appservice.Textdisable" [(ngModel)]="rowData.D_Welfare"
+                                name="D_Welfare_{{rowIndex}}" #D_Welfare="ngModel"
+                                (ngModelChange)="calculateTotalDeduction(rowData)"
+                                (change)="Update_Addon(rowData.Code,rowData.ID,'D_Welfare',rowData.D_Welfare)"
+                                (focusout)="Update_Addon(rowData.Code,rowData.ID,'D_Welfare',rowData.D_Welfare)">
+                        </td>
+                        <td style="text-align: right;">
+                            <input type="number" style="width: 100%;text-align: right;" class="in"
+                                [disabled]="appservice.Textdisable" [(ngModel)]="rowData.D_Advance"
+                                name="D_Advance_{{rowIndex}}" #D_Advance="ngModel"
+                                (ngModelChange)="calculateTotalDeduction(rowData)"
+                                (change)="Update_Addon(rowData.Code,rowData.ID,'D_Advance',rowData.D_Advance)"
+                                (focusout)="Update_Addon(rowData.Code,rowData.ID,'D_Advance',rowData.D_Advance)">
+                        </td>
+                        <td style="text-align: right;">
+                            <input type="number" style="width: 100%;text-align: right;" class="in"
+                                [disabled]="appservice.Textdisable" [(ngModel)]="rowData.D_Loan"
+                                name="D_Loan_{{rowIndex}}" #D_Loan="ngModel"
+                                (ngModelChange)="calculateTotalDeduction(rowData)"
+                                (change)="Update_Addon(rowData.Code,rowData.ID,'D_Loan',rowData.D_Loan)"
+                                (focusout)="Update_Addon(rowData.Code,rowData.ID,'D_Loan',rowData.D_Loan)">
+                        </td>
+                        <td style="text-align: right;">
+                            <input type="number" style="width: 100%;text-align: right;" class="in"
+                                [disabled]="appservice.Textdisable" [(ngModel)]="rowData.D_Others"
+                                name="D_Others_{{rowIndex}}" #D_Others="ngModel"
+                                (ngModelChange)="calculateTotalDeduction(rowData)"
+                                (change)="Update_Addon(rowData.Code,rowData.ID,'D_Others',rowData.D_Others)"
+                                (focusout)="Update_Addon(rowData.Code,rowData.ID,'D_Others',rowData.D_Others)">
+                        </td>
+                        <td style="text-align: right;">
+                            <input type="number" style="width: 100%;text-align: right;" class="in"
+                                [disabled]="appservice.Textdisable" [(ngModel)]="rowData.F_Deduct"
+                                name="F_Deduct_{{rowIndex}}" #F_Deduct="ngModel"
+                                (ngModelChange)="calculateTotalDeduction(rowData)"
+                                (change)="Update_Addon(rowData.Code,rowData.ID,'F_Deduct',rowData.F_Deduct)"
+                                (focusout)="Update_Addon(rowData.Code,rowData.ID,'F_Deduct',rowData.F_Deduct)">
+                        </td>
+                        <td style="text-align: right;">
+                            <input type="number" style="width: 100%;text-align: right;" class="in"
+                                [disabled]="appservice.Textdisable" [(ngModel)]="rowData.D_Late_Min"
+                                name="D_Late_Min_{{rowIndex}}" #D_Late_Min="ngModel"
+                                (ngModelChange)="calculateTotalDeduction(rowData)"
+                                (change)="Update_Addon(rowData.Code,rowData.ID,'D_Late_Min',rowData.D_Late_Min)"
+                                (focusout)="Update_Addon(rowData.Code,rowData.ID,'D_Late_Min',rowData.D_Late_Min)">
+                        </td>
+                        <td style="text-align: right; min-width: 110px; width: 110px;">
+                            <input type="number" style="width: 100%; min-width: 90px; text-align: right;" class="in"
+                                [disabled]="appservice.Textdisable" [(ngModel)]="rowData.D_ESI"
+                                name="D_ESI_{{rowIndex}}" #D_ESI="ngModel"
+                                (ngModelChange)="calculateTotalDeduction(rowData)"
+                                (change)="Update_Addon(rowData.Code,rowData.ID,'D_ESI',rowData.D_ESI)"
+                                (focusout)="Update_Addon(rowData.Code,rowData.ID,'D_ESI',rowData.D_ESI)">
+                        </td>
+                        <td style="text-align: right; min-width: 110px; width: 110px;">
+                            <input type="number" style="width: 100%; min-width: 90px; text-align: right;" class="in"
+                                [disabled]="appservice.Textdisable" [(ngModel)]="rowData.D_PF" name="D_PF_{{rowIndex}}"
+                                #D_PF="ngModel" (ngModelChange)="calculateTotalDeduction(rowData)"
+                                (change)="Update_Addon(rowData.Code,rowData.ID,'D_PF',rowData.D_PF)"
+                                (focusout)="Update_Addon(rowData.Code,rowData.ID,'D_PF',rowData.D_PF)">
+                        </td>
+                        <td style="text-align: right; min-width: 130px; width: 130px;">
+                            <input type="text"
+                                style="width: 100%; min-width: 100px; text-align: right; font-weight: bold; background-color: #f8f9fa;"
+                                class="in" readonly [value]="rowData.Total_Deduction">
+                        </td>
+
+                    </tr>
+                </ng-template>
+            </p-table>
+        </div>
+        <div class="Qfooter">
+            Total Items : {{appservice.length_of(dt)}}
+            <div style="position: absolute;
+            right: 10px;
+            top: 8px;">
+
+                <td style="padding-left: 10px; padding-right: 10px;">
+                    <span> <p-inputSwitch [disabled]="Reminder_Req_disable" [(ngModel)]="Reminder_Req"
+                            name="Reminder_Req_" (onChange)="appservice.Text_Edit(Reminder_Req)"
+                            #Reminder_Req_="ngModel"></p-inputSwitch></span>
+                </td>
+            </div>
+        </div>
+    </div>
+</div>

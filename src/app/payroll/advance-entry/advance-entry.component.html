@@ -1,0 +1,283 @@
+<div class="row">
+    <div class="col-md-12 nopad">
+        <div class="card content ">
+            <div class=" Head ">
+                <div class="card-header  d-flex justify-content-between align-items-center">
+                    <h3>Advance Entry</h3>
+                    <div class="dropdown">
+                        <a (click)="appservice.back()" class="x">
+                            <b>X</b>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="content_body">
+                <form #addForm="ngForm" (ngSubmit)="addData(addForm)" (keydown.enter)="$event.preventDefault()"
+                    novalidate>
+                    <div class="row">
+                        <div class="col-sm-6">
+                            <div class="form-table table-responsive">
+                                <table class="table table-bordered">
+                                    <tbody>
+                                        <tr>
+                                            <td class="mhide">Employee Name<span class="text-danger">*</span></td>
+                                            <td><span class="mshow">Employee Name</span>
+                                                <p-dropdown [options]="Employee_Details_Rows" [(ngModel)]="add.Emp_Code"
+                                                    [style]="{'width':'100%'}" name="Emp_Code" #Emp_Code="ngModel"
+                                                    filter="true" placeholder="Choose Employee Name"
+                                                    (onChange)="get_Advance_Details()">
+                                                    <ng-template let-item pTemplate="selectedItem">
+                                                        <span>{{item.label}}</span>
+                                                    </ng-template>
+                                                    <ng-template let-car pTemplate="item">
+                                                        <div class="ui-helper-clearfix"
+                                                            style="position: relative;height: 25px;">
+                                                            <div>{{car.label}}</div>
+                                                        </div>
+                                                    </ng-template>
+                                                </p-dropdown>
+                                                <div *ngIf="addForm.submitted && (this.add.Emp_Code=='' || this.add.Emp_Code==undefined)"
+                                                    class="invalid-feedback d-block">
+                                                    <div class="error">Employee Name Should Not Empty</div>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td>Loan Issued Date<span class="text-danger">*</span></td>
+                                            <td><input class="form-control" type="date" [(ngModel)]="add.Date"
+                                                    name="Date" #Date="ngModel" required>
+                                                <div *ngIf="addForm.submitted && Date.invalid"
+                                                    class="invalid-feedback d-block">
+                                                    <div class="error"> Date Should Not Empty</div>
+                                                </div>
+                                            </td>
+                                        </tr>
+
+                                        <tr>
+                                            <td>Amount<span class="text-danger">*</span></td>
+                                            <td><input class="form-control" type="number" [(ngModel)]="add.Amount"
+                                                    name="Amount" #Amount="ngModel" required>
+                                                <div *ngIf="addForm.submitted && Amount.invalid"
+                                                    class="invalid-feedback d-block">
+                                                    <div class="error">Amount Should Not Empty</div>
+                                                </div>
+                                            </td>
+                                        </tr>
+
+                                        <tr>
+                                            <td>Category<span class="text-danger">*</span></td>
+                                            <td><select class="form-control" name="Category" id="Category"
+                                                    [(ngModel)]="add.Category" #Category="ngModel" required>
+                                                    <option value="">Select Category</option>
+                                                    <option value="Short Term Loan">Short Term Loan</option>
+                                                    <option value="Advance Salary">Advance Salary</option>
+                                                    <option value="Long Term Loan">Long Term Loan</option>
+                                                </select>
+                                                <div *ngIf="addForm.submitted && Category.invalid"
+                                                    class="invalid-feedback d-block">
+                                                    <div class="error">Category Should Not Empty</div>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td>No of Month<span class="text-danger">*</span></td>
+                                            <td><input class="form-control" type="number" [(ngModel)]="add.NoOfMonth"
+                                                    name="NoOfMonth" #NoOfMonth="ngModel" required>
+                                                <div *ngIf="addForm.submitted && NoOfMonth.invalid"
+                                                    class="invalid-feedback d-block">
+                                                    <div class="error">No of Month Should Not Empty</div>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td>Remarks<span class="text-danger">*</span></td>
+                                            <td><input class="form-control" type="text" [(ngModel)]="add.Remark"
+                                                    name="Remark" #Remark="ngModel" required>
+                                                <div *ngIf="addForm.submitted && Remark.invalid"
+                                                    class="invalid-feedback d-block">
+                                                    <div class="error">Remark Should Not Empty</div>
+                                                </div>
+                                            </td>
+                                        </tr>
+
+                                    </tbody>
+                                </table>
+                                <div class="invoice-btn-box text-right" style="padding-bottom:20px">
+                                    <button class="btn btn-info rounded-pil" [disabled]="btndisable" type="submit">
+                                        <span *ngIf="btndisable==true" class="spinner-border spinner-border-sm"
+                                            role="status" aria-hidden="true"></span>
+                                        <i *ngIf="btndisable==false" class='bx bx-paper-plane'></i>
+                                        Save </button> &nbsp;&nbsp;
+                                    <button class="btn btn-secondary rounded-pil " type="button"
+                                        (click)="appservice.back()">Cancel</button> &nbsp;&nbsp;
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </form>
+            </div>
+        </div>
+        <div style="width:100%;overflow:auto; max-height: calc(100vh - 385px)">
+            <p-table #dt class="table table-striped custom-table" [value]="Advance_Details_Rows" selectionMode="single">
+                <ng-template pTemplate="header">
+                    <tr style="position: sticky; top:330;">
+                        <th>#</th>
+                        <th>Date</th>
+                        <th>Code</th>
+                        <th>Name</th>
+                        <th>Amount</th>
+                        <th>Category</th>
+                        <th>No Of Installments</th>
+                        <th>Remaining Months</th>
+                        <th>Remarks</th>
+                        <th></th>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="body" let-rowData let-car let-rowIndex="rowIndex">
+                    <tr [pSelectableRow]="rowData">
+                        <td>{{rowIndex+1}}</td>
+                        <td>{{rowData.Date}}</td>
+                        <td>{{rowData.Emp_Code}}</td>
+                        <td>{{rowData.Name}}</td>
+                        <td>{{rowData.Amount}}</td>
+                        <td>{{rowData.Category}}</td>
+                        <td>{{rowData.NoOfMonth}}</td>
+                        <td>{{rowData.RemainingMonths}}</td>
+                        <td>{{rowData.Remark}}</td>
+                        <td class="text-right">
+                            <a title="View" style="font-size: 18px;padding: 5px;color: steelblue"
+                                (click)="onView(rowData.ID)" title="View"><i class="bx bxs-show"></i>
+                            </a>
+                            <a title="edit" style="font-size: 18px;padding: 5px" (click)="onEdit(rowData)"
+                                title="Edit"><i class="bx bxs-pencil m-r-5"></i>
+                            </a>
+                            <a title="Delete" style="font-size: 18px;padding: 5px;color: firebrick"
+                                (click)="onDelete(rowData.ID)"><i class="bx bxs-trash"></i>
+                            </a>
+                        </td>
+                    </tr>
+                </ng-template>
+            </p-table>
+        </div>
+        <div class="Qfooter">
+            Total Rows : {{appservice.length_of(dt)}}
+        </div>
+    </div>
+</div>
+
+<!-- View Details Modal -->
+<!-- <p-dialog [(visible)]="viewDialogVisible" [header]="'Advance Entry Details'" [modal]="true" [width]="'600px'" 
+    [style]="{'overflow-y': 'auto'}" [maximizable]="true" (onHide)="viewDialogVisible = false">
+    <div class="row">
+        <div class="col-md-12">
+            <div class="form-table table-responsive">
+                <table class="table table-bordered">
+                    <tbody>
+                        <tr>
+                            <td><strong>Employee Code</strong></td>
+                            <td>{{viewData.Emp_Code}}</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Date</strong></td>
+                            <td>{{viewData.Created_Date}}</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Installement</strong></td>
+                            <td>{{viewData.NoOfMonth}}</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Category</strong></td>
+                            <td>{{viewData.Category}}</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Pending Installement</strong></td>
+                            <td>{{viewData.No_of_InstallmentPayment}}</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    <ng-template pTemplate="footer">
+        <button pButton type="button" label="Close" (click)="viewDialogVisible = false" class="p-button-secondary"></button>
+    </ng-template>
+</p-dialog> -->
+<div class="modal fade basicModalLG" id="Customer_Module" style="    z-index: 9999999;" data-bs-backdrop="static"
+    data-bs-keyboard="false" role="dialog" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered  modal-xl" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Advance EntryDetails</h5>
+                <button type="button" class="close" (click)="Close_Customer_Module()">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+
+            </div>
+
+
+            <div>
+                <div style=" padding-left: 15px; padding-top: 10px; padding-bottom: 10px;">Employee Name:
+                    <span style="font-size: 12px;">{{Employee_Details.emp_name}}</span>
+
+                    <span style=" padding-left: 35px; color: black;font-size: 15px;">Amount Deducted: </span>
+                    <span style="font-size: 12px;">{{Employee_Details.Total_AmountPaid}}</span>
+                    <!-- <span style=" padding-left: 55px">Pending Due: </span>
+          <span style="font-size: 12px;">{{Employee_Details.Pending_Due}}</span> -->
+
+                </div>
+                <div class="modal-body" style="padding-top: 0px;
+            padding-bottom: 0px;min-height: 500px;">
+
+
+                    <p-table responsiveLayout="scroll" #dt1 class="table table-striped custom-table" [value]="viewData"
+                        selectionMode="single" [globalFilterFields]="Filter">
+                        <ng-template pTemplate="header">
+                            <tr class="fsize">
+                                <th>#</th>
+                                <th [pSortableColumn]="'Emp_Code'">Emp Code</th>
+                                <th [pSortableColumn]="'Created_Date'" style="text-align: right;">Date</th>
+                                <th [pSortableColumn]="'NoOfMonth'" style="text-align: right;">Installments</th>
+                                <th style="text-align: right;">Amount</th>
+
+
+                            </tr>
+                        </ng-template>
+                        <ng-template pTemplate="body" let-rowData let-rowIndex="rowIndex">
+                            <tr class="fsize">
+                                <td>{{rowIndex+1}}</td>
+
+                                <td>{{rowData.Emp_Code}}</td>
+
+                                <td style="text-align: right;">{{rowData.Created_Date|date}}</td>
+                                <td style="text-align: right;">{{rowData.AE_NoOfMonth}}</td>
+                                <td style="text-align: right;">{{rowData.AE_Amount}}</td>
+
+
+
+                            </tr>
+
+                        </ng-template>
+
+                    </p-table>
+
+                    <table style="width: 100%;">
+                        <tr>
+                            <td style="color: darkslategray;">Total Items : {{appservice.length_of(dt1)}} </td>
+
+                            <td style="text-align: right;     color: crimson;"> Amount :
+                                {{appservice.sum_of(dt1,'AE_Amount')| number:'1.0-0'}}</td>
+
+                        </tr>
+                    </table>
+
+
+                </div>
+
+                <div class="modal-footer ">
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,200 @@
+.d_header{
+    box-shadow: 0 .2rem .3rem #00000026 !important;
+    padding: 15px;
+    margin: 15px;
+    background-color: white;
+    width: 100%;
+    margin-top: 5px;
+    
+    .d_head_text
+    {
+        font-weight: 600!important;
+        font-size: 17px;
+    }
+}
+
+.m_top-15
+{
+    margin-top: 15px;
+}
+
+.qcard
+{
+
+    cursor: pointer;
+
+    .lable_txt{
+        text-transform: uppercase !important;
+        color: #878a99 !important;
+        font-weight: 500 !important;
+    }
+.Nos_txt{
+    font-size: 22px !important;
+    font-weight: 600 !important;
+    line-height: 3;
+    color: #495057;
+}
+.btn_icon{
+
+    display: flex;
+    font-weight: 500;
+    height: 100%;
+    padding: 13px;
+    -webkit-box-pack: center;
+    -webkit-box-align: center;
+    -ms-flex-align: center;
+    align-items: center;
+    border-radius:0.25rem;
+   
+    font-size: calc(1.2671875rem + .20625vw) !important;
+    height: 3rem;
+    width: 3rem;
+    position: absolute;
+    right: 15px;
+    bottom: 15px;
+}
+
+
+.View_txt{
+
+    text-decoration: underline !important;
+    color: rgb(64,81,137);
+}
+
+    .bx
+    {
+        font-family: boxicons !important;
+        font-weight: 400;
+        font-style: normal;
+        font-variant: normal;
+        line-height: 1;
+        text-rendering: auto;
+        display: inline-block;
+        text-transform: none;
+        speak: none;
+        -webkit-font-smoothing: antialiased;
+    }
+
+    .green_IC
+    {
+        background-color: #daf4f0;
+        color: #07493f
+    }
+
+
+    .red_IC
+    {
+        background-color: #fef4e4;
+        color: rgb(247,184,75);
+    }
+
+    .blue_IC
+    {
+        background-color: #e2e5ed;
+        color: #051d5f
+    }
+
+    .cyan_IC
+    {
+        background-color: #dff0fa;
+        color: #066094
+    }
+    
+.card{
+    transition: all 0.4s;
+
+    &:hover{
+        transform: translateY(5px);
+       
+    }
+}
+}
+.d_header {
+    display: flex;
+    justify-content: space-between; /* Space out the two sections */
+    align-items: center; /* Center the content vertically */
+    padding: 15px;
+    background-color: white; /* Light navy blue theme */
+    color: black; /* White font color */
+    font-weight: bold; /* Increased font weight */
+}
+
+.d_head_text {
+    font-size: 24px; /* Adjust font size as needed */
+}
+
+.Right_Area {
+    display: flex;
+    align-items: center; /* Align date search and button in the center */
+}
+
+.date-search {
+    padding: 5px 10px;
+    border-radius: 4px;
+    border: 1px solid #ccc;
+    font-size: 16px;
+    margin-right: 10px; /* Add space between date input and refresh link */
+}
+
+.refresh-link {
+    padding: 10px;
+    background-color: #007bff;
+    border-radius: 50%;
+    color: white;
+    font-size: 24px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+}
+
+.refresh-link:hover {
+    color: white; /* Change icon color on hover */
+}
+
+.bx-rotate-left {
+    vertical-align: middle; /* Align icon vertically */
+}
+
+@media (max-width: 768px) {
+    .d_header {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+        margin: 5px 0 15px 0;
+        padding: 12px;
+        box-sizing: border-box;
+    }
+
+    .d_head_text {
+        font-size: 20px;
+    }
+
+    .Right_Area {
+        flex-wrap: wrap;
+        gap: 8px;
+        width: 100%;
+    }
+
+    .date-search {
+        flex: 1 1 130px;
+        width: 100%;
+        min-width: 0;
+        margin-right: 0 !important;
+        font-size: 14px;
+        height: 36px;
+    }
+
+    .refresh-link {
+        width: 36px;
+        height: 36px;
+        padding: 0;
+        font-size: 20px;
+        flex: 0 0 auto;
+    }
+
+    .qcard {
+        margin-bottom: 12px;
+    }
+}
+

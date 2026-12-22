@@ -1,0 +1,169 @@
+.m_top-15 {
+    margin-top: 15px;
+}
+
+.px-15 {
+    padding-left: 15px;
+    padding-right: 15px;
+}
+
+.qcard {
+    cursor: pointer;
+
+    .lable_txt {
+        text-transform: uppercase !important;
+        color: #878a99 !important;
+        font-weight: 500 !important;
+    }
+
+    .Nos_txt {
+        font-size: 22px !important;
+        font-weight: 600 !important;
+        line-height: 3;
+        color: #495057;
+    }
+
+    .btn_icon {
+        display: flex;
+        font-weight: 500;
+        height: 100%;
+        padding: 13px;
+        -webkit-box-pack: center;
+        -webkit-box-align: center;
+        -ms-flex-align: center;
+        align-items: center;
+        border-radius: 0.25rem;
+        font-size: calc(1.2671875rem + .20625vw) !important;
+        height: 3rem;
+        width: 3rem;
+        position: absolute;
+        right: 15px;
+        bottom: 15px;
+    }
+
+    .View_txt {
+        text-decoration: underline !important;
+        color: rgb(64, 81, 137);
+    }
+
+    .bx {
+        font-family: boxicons !important;
+        font-weight: 400;
+        font-style: normal;
+        font-variant: normal;
+        line-height: 1;
+        text-rendering: auto;
+        display: inline-block;
+        text-transform: none;
+        speak: none;
+        -webkit-font-smoothing: antialiased;
+    }
+
+    .green_IC {
+        background-color: #daf4f0;
+        color: #07493f;
+    }
+
+    .red_IC {
+        background-color: #fef4e4;
+        color: rgb(247, 184, 75);
+    }
+
+    .blue_IC {
+        background-color: #e2e5ed;
+        color: #051d5f;
+    }
+
+    .cyan_IC {
+        background-color: #dff0fa;
+        color: #066094;
+    }
+
+    .card {
+        transition: all 0.4s;
+        padding: 15px;
+        position: relative;
+        background-color: #fff;
+        border: 1px solid rgba(0, 0, 0, 0.125);
+        border-radius: 0.25rem;
+        margin-bottom: 15px;
+        box-shadow: 0 1px 2px rgba(56, 65, 74, 0.15);
+
+        &:hover {
+            transform: translateY(5px);
+        }
+    }
+}
+
+@media (max-width: 576px) {
+    .qcard {
+        .card {
+            padding: 10px;
+            margin-bottom: 10px;
+        }
+
+        .Nos_txt {
+            font-size: 16px !important;
+            line-height: 2 !important;
+        }
+
+        .btn_icon {
+            height: 2.2rem;
+            width: 2.2rem;
+            padding: 6px;
+            right: 10px;
+            bottom: 10px;
+        }
+    }
+
+    .Qfooter {
+        font-size: 13px;
+        padding: 6px 10px !important;
+    }
+
+    #Manual {
+        .modal-dialog {
+            margin: 0.5rem;
+        }
+
+        .modal-body {
+            padding: 12px;
+        }
+
+        .form-table table {
+            margin-bottom: 10px;
+
+            tr {
+                display: flex;
+                flex-direction: column;
+                border-bottom: 1px solid #dee2e6;
+                padding-bottom: 6px;
+                margin-bottom: 6px;
+
+                &:last-child {
+                    border-bottom: none;
+                }
+            }
+
+            td {
+                display: block;
+                width: 100% !important;
+                border: none !important;
+                padding: 4px 0 !important;
+
+                &:first-child {
+                    font-weight: 600;
+                    padding-top: 4px !important;
+                    color: #333;
+                }
+            }
+        }
+
+        .invoice-btn-box {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            padding-bottom: 10px !important;
+        }
+    }
+}

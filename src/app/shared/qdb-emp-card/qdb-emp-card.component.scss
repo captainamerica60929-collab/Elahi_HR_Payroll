@@ -1,0 +1,115 @@
+.profile-card {
+    background-color: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+    width: 100%;
+    height: auto;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    padding: 15px;
+    transform: scale(0.98);
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+  
+  .profile-card:hover {
+    transform: scale(1);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.2);
+  }
+  
+  .photo {
+    margin-right: 15px;
+  }
+  
+  .photo img {
+    border-radius: 50%;
+    width: 70px;
+    height: 70px;
+    object-fit: cover;
+    transition: transform 0.3s;
+  }
+  
+  .photo img:hover {
+    transform: scale(1.05);
+  }
+  
+  .profile-info {
+    flex: 1;
+    text-align: left;
+  }
+  
+  .name {
+    font-size: 24px;
+    font-weight: 700;
+    color: #333;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+  }
+  
+  .name i {
+    margin-right: 10px; /* Space between icon and name */
+    color: #007bff; /* Icon color */
+  }
+  
+  .info-item {
+    display: flex;
+    align-items: center;
+    margin-bottom: 8px;
+    font-size: 15px;
+    color: #555;
+  }
+  
+  .info-item i {
+    font-size: 18px;
+    color: #007bff;
+    margin-right: 10px;
+    transition: color 0.3s;
+  }
+  
+  .info-item:hover i {
+    color: #0056b3;
+  }
+  
+  .info-item a, .info-item p {
+    margin: 0;
+    text-decoration: none;
+    color: inherit;
+  }
+  
+  .info-item a {
+    color: #007bff;
+    font-weight: 500;
+  }
+  
+  .info-item a:hover {
+    text-decoration: underline;
+  }
+  
+  @media (max-width: 480px) {
+    .profile-card {
+      padding: 10px;
+      flex-direction: column;
+      align-items: center;
+    }
+  
+    .photo {
+      margin-right: 0;
+      margin-bottom: 10px;
+
+    }
+  
+    .photo img {
+      width: 60px;
+      height: 60px;
+    }
+  
+    .name {
+      font-size: 20px;
+    }
+  
+    .info-item {
+      font-size: 14px;
+    }
+  }
+  

@@ -1,0 +1,294 @@
+<div class="row">
+    <div class="Qlayout_1">
+        <div class="Qhead">
+            <div class="left_text">
+                <span (click)="appservice.back()" class="bx bx-left-arrow-alt arrow mshow"> </span>
+                <span>Manual Attendance Details</span>
+            </div>
+            <div class="right_text ">
+                <div class="dropdown" style="display: inline-flex;">
+                    <input type="text" (input)="dt.filterGlobal($event.target.value, 'contains')" class="G_Search"
+                        placeholder="Search...">
+                    <button class="dropdown-toggle" type="button" data-toggle="dropdown" title="more"
+                        aria-haspopup="true" aria-expanded="false">
+                        <i class='bx bx-filter m_white'></i>
+                    </button>
+                    <div class="dropdown-menu Search_Panel " style="width: 325px;">
+                        <div class="Filter_Bar">
+                            &nbsp;&nbsp;Search</div>
+                        <table>
+                            <tr>
+                                <td style="width: 80px;">Date </td>
+                                <td>
+                                    <input type="date" class="form-control form-control-sm"
+                                        [(ngModel)]="appservice.T_Date" name="From_" #From_="ngModel">
+                                </td>
+                            </tr>
+                            <tr>
+                                <td style="width: 80px;">Branch</td>
+                                <td>
+                                    <select type="date" class="area form-control form-control-sm"
+                                        [(ngModel)]="appservice.filter_branch" name="filter_branch"
+                                        #filter_branch="ngModel">
+                                        <option value="0">All</option>
+                                        <option *ngFor="let data of appservice.branch_Rows" [value]="data.value">
+                                            {{data.label}}</option>
+                                    </select>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td style="width: 80px;">Department</td>
+                                <td>
+                                    <select type="date" class="area form-control form-control-sm"
+                                        [(ngModel)]="appservice.S_Department" name="Department" #Department="ngModel">
+                                        <option value="All">All</option>
+                                        <option *ngFor="let data of appservice.get_ref('Department') "
+                                            value="{{data.label}}">
+                                            {{data.label}}</option>
+                                    </select>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td style="width: 80px;">Emp Type</td>
+                                <td>
+                                    <select class="area form-control form-control-sm" [(ngModel)]="appservice.S_Type"
+                                        name="Type" #Type="ngModel">
+                                        <option value="0">All</option>
+                                        <option *ngFor="let data of appservice.get_ref('Emp_Type')"
+                                            [value]="data.label">
+                                            {{data.label}}</option>
+                                    </select>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td style="width: 80px;">Punch Filter</td>
+                                <td>
+                                    <select class="area form-control form-control-sm" [(ngModel)]="Punch_Filter"
+                                        name="Punch_Filter" (change)="applyPunchFilter()">
+                                        <option value="All">All</option>
+                                        <option value="Single_Punch">Single Punch (In/Out)</option>
+                                        <option value="In_Only">In Punch Only</option>
+                                        <option value="Out_Only">Out Punch Only</option>
+                                    </select>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td> </td>
+                                <td><button type="button" (click)="get_Daily_Attedance_Details()"
+                                        class="btn btn-info btn-sm">Search</button>&nbsp;
+                                    <button type="button" (click)="export_excel_()"
+                                        class="btn btn-info btn-sm">Excel</button>
+                                </td>
+                            </tr>
+                        </table>
+                        <div class="search_Footer border-top" style="color: green;">
+                            <div (click)="export_excel(dt)" class="buttons">
+                                <span>
+                                    <li class="bx bx-download"></li>
+                                </span>
+                                <span> Export Excel</span>
+
+                            </div>
+
+
+                            <div (click)="export_pdf(dt)" class="buttons " style="color: red;">
+                                <span>
+                                    <li class="bx bx-download"></li>
+                                </span>
+                                <span> Export PDF</span>
+
+                            </div>
+
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row m_top-15 px-15">
+            <div class="col-6 col-md qcard">
+                <div class="card card-animate">
+                    <div class="lable_txt">Present</div>
+                    <div class="Nos_txt">{{summaryCards.Present}} Nos</div>
+                    <div class="btn_icon green_IC"><span class="bx bx-user-circle"></span></div>
+                </div>
+            </div>
+
+            <div class="col-6 col-md qcard">
+                <div class="card card-animate">
+                    <div class="lable_txt">Absent</div>
+                    <div class="Nos_txt">{{summaryCards.Absent}} Nos</div>
+                    <div class="btn_icon red_IC"><span class="bx bx-user-circle"></span></div>
+                </div>
+            </div>
+
+            <div class="col-6 col-md qcard">
+                <div class="card card-animate">
+                    <div class="lable_txt">Week Off</div>
+                    <div class="Nos_txt">{{summaryCards.WeekOff}} Nos</div>
+                    <div class="btn_icon cyan_IC"><span class="bx bx-user-circle"></span></div>
+                </div>
+            </div>
+
+            <div class="col-6 col-md qcard">
+                <div class="card card-animate">
+                    <div class="lable_txt">Leave</div>
+                    <div class="Nos_txt">{{summaryCards.Leave}} Nos</div>
+                    <div class="btn_icon blue_IC"><span class="bx bx-user-circle"></span></div>
+                </div>
+            </div>
+
+            <div class="col-6 col-md qcard" (click)="setPunchFilter('Single_Punch')" style="cursor: pointer;" title="Click to filter Single Punch">
+                <div class="card card-animate" [ngStyle]="{'border': Punch_Filter === 'Single_Punch' ? '2px solid rgb(247,184,75)' : '', 'box-shadow': Punch_Filter === 'Single_Punch' ? '0 0 10px rgba(247,184,75,0.7)' : ''}">
+                    <div class="lable_txt">Single Punch</div>
+                    <div class="Nos_txt">{{summaryCards.SinglePunch}} Nos</div>
+                    <div class="btn_icon red_IC"><span class="bx bx-user-circle"></span></div>
+                </div>
+            </div>
+        </div>
+        <div class="Qbody" style="height: calc(100vh - 280px);">
+            <div class="spin_block" *ngIf="appservice.isload">
+                <div class="d-flex justify-content-center">
+                    <div class="spinner-border text-primary" role="status">
+                        <span class="sr-only">Loading...</span>
+                    </div>
+                </div>
+            </div>
+            <p-table #dt class="table table-striped custom-table" [value]="Daily_Attedance_Details_Rows"
+                style="white-space: pre;" selectionMode="single" [globalFilterFields]="Daily_Attedance_Details_GF">
+                <ng-template pTemplate="header">
+                    <tr>
+                        <th>#</th>
+                        <!-- <th class="hidden" [pSortableColumn]="'MC_Code'">MC Code</th> -->
+                        <th [pSortableColumn]="'emp_code'">Code</th>
+                        <th [pSortableColumn]="'emp_name'">Name</th>
+                        <th [pSortableColumn]="'Designation'">Designation</th>
+                        <th [pSortableColumn]="'Department'">Department</th>
+                        <th [pSortableColumn]="'Sh_shift'">Shift</th>
+                        <th [pSortableColumn]="'Status'">Status</th>
+                        <th [pSortableColumn]="'am_punches'">Punches</th>
+                        <th [pSortableColumn]="'am_intime'">In Punch</th>
+                        <th [pSortableColumn]="'am_outtime'">Out Punch</th>
+                        <th [pSortableColumn]="'Hours'">Work Hours</th>
+                        <th [pSortableColumn]="'OverTime'">OT Hours</th>
+
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="body" let-rowData let-rowIndex="rowIndex">
+                    <tr>
+                        <td>{{rowIndex+1}}</td>
+                        <!-- <td  class="hidden" >{{rowData.emp_mc_code}}</td> -->
+                        <td>{{rowData.emp_code}}</td>
+                        <td>{{rowData.emp_name}}</td>
+                        <td>{{rowData.Designation}}</td>
+                        <td>{{rowData.Department}}</td>
+                        <td>{{rowData.Sh_shift}}</td>
+                        <td (click)="Open_Customer_Module(rowData)" [ngClass]="appservice.getcolor(rowData.Status)">
+                            {{rowData.Status}}</td>
+                        <td>{{rowData.am_punches}}</td>
+                        <td>{{rowData.am_intime}}</td>
+                        <td>{{rowData.am_outtime}}</td>
+                        <td>{{rowData.Hours}}:{{rowData.Minutes}}</td>
+                        <td>{{rowData.OverTime}}</td>
+
+                    </tr>
+                </ng-template>
+            </p-table>
+        </div>
+        <div class="Qfooter d-flex justify-content-between align-items-center flex-wrap px-3 py-1">
+            <span>Total Items : {{appservice.length_of(dt)}}</span>
+            <div class="d-flex flex-wrap align-items-center">
+                <span *ngFor="let data of Summary_Row" class="px-2 py-1 m-1 rounded"
+                    [ngClass]="appservice.getcolor(data.Status)">
+                    <span>{{data.Status}} :</span> <span> {{data.Qty}}</span>
+                </span>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="modal fade" id="Manual" role="dialog" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered" role="document">
+        <div class="modal-content">
+            <div class="modal-header" style="background-color: rgb(6, 100, 6);">
+                <h5 class="modal-title" style="color: white;">Manual Attendance Entry</h5>
+                <button type="button" data-dismiss="modal" aria-label="Close" class="close"
+                    style="color: rgb(255, 255, 255);" (click)="Close_Customer_Module()">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body" style="background-color:rgb(238, 255, 238);">
+                <div class="row">
+                    <div class="col-sm-12">
+                        <div class="form-table table-responsive">
+                            <table class="table table-bordered">
+                                <tbody>
+                                    <tr>
+                                        <td>Code<span class="text-danger"></span></td>
+                                        <td> <input class="form-control" type="text" required
+                                                [(ngModel)]="add.dl_userid" name="dl_userid" #dl_userid="ngModel"
+                                                readonly>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>Employee Name<span class="text-danger"></span></td>
+                                        <td> <input class="form-control" type="text" required [(ngModel)]="add.Name"
+                                                name="Name" #Name="ngModel" readonly>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>Leave Type<span class="text-danger"></span></td>
+                                        <td> <select class="form-control" type="text" required
+                                                [(ngModel)]="add.Leave_Type" name="Leave_Type" #Leave_Type="ngModel">
+                                                <option *ngFor="let data of appservice.get_ref('Leave_Type') "
+                                                    value="{{data.label}}">
+                                                    {{data.label}}</option>
+                                            </select>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>Intime<span class="text-danger"></span></td>
+                                        <td> <input class="form-control" type="time" required [(ngModel)]="add.Intime"
+                                                name="Intime" #Intime="ngModel" aria-hidden="true">
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>OutTime<span class="text-danger"></span></td>
+                                        <td> <input class="form-control" type="time" required [(ngModel)]="add.Outtime"
+                                                name="Outtime" #Outtime="ngModel" aria-hidden="true">
+                                        </td>
+                                    </tr>
+
+                                    <tr>
+                                        <td>Night Shift</td>
+                                        <td>
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="checkbox"
+                                                    [(ngModel)]="add.nightshift" name="nightshift" id="nightshift">
+
+                                                <label class="form-check-label" for="nightshift">
+                                                    Night Shift
+                                                </label>
+                                            </div>
+                                        </td>
+                                    </tr>
+
+                                </tbody>
+                            </table>
+                            <div class="invoice-btn-box text-right " style="padding-bottom:20px">
+                                <button class="btn btn-info rounded-pil" (click)="Save_Manual_Rec()"
+                                    [disabled]="btndisable" type="button">
+                                    <span *ngIf="btndisable==true" class="spinner-border spinner-border-sm"
+                                        role="status" aria-hidden="true"></span>
+                                    <i *ngIf="btndisable==false" class='bx bx-paper-plane'></i>
+                                    Save</button> &nbsp;&nbsp;
+                                <button type="button" class="btn btn-secondary"
+                                    (click)="Close_Customer_Module()">Cancel</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>

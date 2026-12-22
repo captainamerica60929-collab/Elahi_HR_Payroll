@@ -1,0 +1,50 @@
+.upload-actions {
+	display: inline-flex;
+	gap: 8px;
+	align-items: center;
+	flex-wrap: wrap;
+}
+
+.upload-body {
+	overflow: auto;
+}
+
+.upload-card {
+	background: linear-gradient(135deg, #ffffff 0%, #f8fbff 100%);
+	border: 1px solid #dbe7f5;
+	border-radius: 10px;
+	padding: 16px;
+	margin-bottom: 14px;
+}
+
+.upload-card-title {
+	font-size: 16px;
+	font-weight: 600;
+	margin-bottom: 6px;
+}
+
+.upload-card-text {
+	color: #65758b;
+	font-size: 13px;
+}
+
+.upload-meta {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 12px;
+	margin-bottom: 12px;
+	font-size: 13px;
+}
+
+.row-valid {
+	background-color: #f4fff4;
+}
+
+.row-invalid {
+	background-color: #fff5f5;
+}
+
+.error-cell {
+	color: #b42318;
+	white-space: normal;
+}

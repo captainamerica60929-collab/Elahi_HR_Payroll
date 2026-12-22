@@ -1,0 +1,37 @@
+.tfoot
+{
+    position: sticky;
+    bottom: 0px;
+    z-index: 99;
+ 
+color: rgb(22, 22, 24);
+    background-color: #edf0f7;
+        border: 1px solid #c8c8c8;
+      
+}
+.upload-actions {
+	display: inline-flex;
+	gap: 8px;
+	align-items: center;
+	flex-wrap: wrap;
+}
+
+.td_
+{
+    text-align: right;
+    padding-right: 20px;
+    border: 1px solid #c8c8c8;
+}
+
+.f_color
+{
+    background-color: #f4f4f4!important;
+}
+
+
+th[frozen="true"], td[frozen="true"] {
+    background: #f8f9fa;
+    position: sticky;
+    left: 0;
+    z-index: 2;
+}

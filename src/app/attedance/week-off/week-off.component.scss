@@ -1,0 +1,27 @@
+.in
+{
+    width: 100%;
+    min-width: 40px;
+    text-align: center;
+    border: none;
+    background-color: transparent;
+    max-width: 100px;
+}
+
+
+.green_
+{
+    background-color: rgb(177, 242, 177);
+}
+
+.red_
+{
+    background-color: rgb(255, 163, 163);
+}
+
+th[frozen="true"], td[frozen="true"] {
+    background: #f8f9fa;
+    position: sticky;
+    left: 0;
+    z-index: 2;
+}

@@ -1,0 +1,25 @@
+# Contract Labour Attendance Test Results
+
+**Target Database:** `CHE_CA_PHOROTECH_HR_TEST`  
+**Execution Time:** `2026-11-24 15:12:19`  
+**Total Scenarios:** 17 | **Passed:** 16 | **Failed:** 1  
+
+| # | Scenario | Emp Code | Shift ID / Code | Punches Given | am_date | am_intime | am_outtime | Work Min | OT Min | OT Hours | Status | Result | Notes |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | Day Shift standard: IN 07:00, OUT 19:00 | `990001` | `13 / Migrant A` | `IN 07:00, OUT 19:00` | `2026-11-20` | `07:00` | `19:00` | 720 | 0 | 0.00 | `P` | **PASS** | Correctly resolved Shift 13 (Migrant A) with 720 min work and 0 OT |
+| 2 | Early IN, Late OUT: IN 06:50, OUT 19:10 | `990002` | `13 / Migrant A` | `IN 06:50, OUT 19:10` | `2026-11-20` | `06:50` | `19:10` | 740 | 20 | 0.33 | `P` | **PASS** | Correctly resolved Shift 13, 740 min work, 20 min OT (0.33 hrs) |
+| 3 | Boundary Test: IN 12:59 (Migrant A upper boundary) | `990003` | `13 / Migrant A` | `IN 12:59, OUT 20:00` | `2026-11-20` | `12:59` | `20:00` | 421 | 0 | 0.00 | `P` | **PASS** | IN 12:59 correctly resolved to Shift 13 (Migrant A) because gap to 07:00 is 359m vs to 19:00 is 361m |
+| 4 | Boundary Test: IN 13:00 (Migrant-B lower boundary) | `990004` | `13 / Migrant A` | `IN 13:00, OUT 21:00` | `2026-11-20` | `13:00` | `21:00` | 480 | 0 | 0.00 | `P` | **FAIL** | Failed boundary resolution |
+| 5 | Night Shift: IN 19:05, OUT next day 07:10 | `990005` | `14 / Migrant-B` | `IN 2026-11-20 19:05, OUT 2026-11-21 07:10` | `2026-11-20` | `19:05` | `07:10` | 725 | 5 | 0.08 | `P` | **PASS** | Night shift bound to IN date (2026-11-20); no row created on OUT date (2026-11-21) |
+| 6 | Night Shift: IN 18:30, OUT next day 07:00 | `990006` | `14 / Migrant-B` | `IN 2026-11-20 18:30, OUT 2026-11-21 07:00` | `2026-11-20` | `18:30` | `07:00` | 750 | 30 | 0.50 | `P` | **PASS** | Early night IN (18:30) correctly attributed to Shift 14, 750 min work, 30 min OT |
+| 7 | Late Night / Early Morning IN: 00:30 after midnight | `990007` | `14 / Migrant-B` | `IN 2026-11-21 00:30, OUT 2026-11-21 07:00` | `2026-11-21` | `00:30` | `07:00` | 390 | 0 | 0.00 | `P` | **PASS** | 00:30 resolves to Shift 14 (closer to 19:00 than 07:00 on 24h clock); am_date = 2026-11-21 |
+| 8 | Duplicate taps: 3x IN within 2m, 2x OUT within 2m | `990008` | `13 / Migrant A` | `IN 07:00, 07:01, 07:02; OUT 19:00, 19:01:30` | `2026-11-20` | `07:00` | `19:00` | 720 | 0 | 0.00 | `P` | **PASS** | Duplicates collapsed cleanly into single Attendance_Master row with primary IN punch |
+| 9 | Idempotency: multiple Attandance_Update calls | `990009` | `13 / Migrant A` | `IN 07:00, OUT 19:00 (updated 3x)` | `2026-11-20` | `07:00` | `19:00` | 720 | 0 | 0.00 | `P` | **PASS** | Idempotency verified: re-running Attandance_Update replaces record without duplicating |
+| 10 | Single Punch: Only IN punch | `990010` | `13 / Migrant A` | `IN 07:00 only` | `2026-11-20` | `07:00` | `` | 0 | 0 | 0.00 | `P` | **PASS** | Handled single IN punch gracefully: outtime empty and work minutes 0 |
+| 11 | Single Punch: Only OUT punch | `990011` | `N/A` | `OUT 19:00 only` | `` | `` | `` | 0 | 0 | 0.00 | `` | **PASS** | Confirmed behavior: With no matching IN punch on shift date, existing record is cleared and no row created |
+| 12 | Consecutive Day Shifts: 2 consecutive days | `990012` | `13 / Migrant A` | `Day1: 07:00-19:00, Day2: 07:00-19:00` | `2026-11-20, 2026-11-21` | `07:00, 07:00` | `19:00, 19:00` | 720 | 0 | 0.00 | `P` | **PASS** | Consecutive day shifts created two independent records without overlap or collision |
+| 13 | Consecutive Night Shifts: IN 19:00 D, OUT 07:00 D+1, IN 19:00 D+1, OUT 07:00 D+2 | `990013` | `14 / Migrant-B` | `D1: IN 19:00, OUT 07:00 D2; D2: IN 19:00, OUT 07:00 D3` | `2026-11-20, 2026-11-21` | `19:00, 19:00` | `07:00, 07:00` | 720 | 0 | 0.00 | `P` | **PASS** | Consecutive night shifts cleanly attributed to start dates D and D+1 without phantom rows on morning OUTs |
+| 14 | 6-digit code detection (emp_type is 'Staff', not 'CL') | `990014` | `13 / Migrant A` | `IN 07:00, OUT 19:00` | `2026-11-20` | `07:00` | `19:00` | 720 | 0 | 0.00 | `P` | **PASS** | Regex ^\d{6}$ correctly classified non-CL typed employee as contract labour and assigned Shift 13 |
+| 15 | Regular Staff (alphanumeric code, non-contract path) | `TSTREG01` | `1 / G` | `IN 08:30, OUT 17:00` | `2026-11-20` | `08:30` | `17:00` | 510 | 30 | 0.50 | `P` | **PASS** | Standard regular employee workflow preserved; shift id is 1 (G) |
+| 16 | Error Handling: Contract shifts 13/14 inactive in Shift_Master | `990016` | `N/A` | `IN 07:00 with shifts 13 & 14 set to 'I'` | `` | `` | `` | 0 | 0 | 0.00 | `` | **PASS** | Safety validation verified: throws InvalidOperationException when required contract shifts are inactive, then restored |
+| 17 | Database Trigger & Queue Worker Integration (Device_Logs -> Queue -> Attendance_Master) | `990017` | `13 / Migrant A` | `Direct INSERT into Device_Logs: IN 07:00` | `2026-11-20` | `07:00` | `` | 0 | 0 | 0.00 | `P` | **PASS** | End-to-end trigger and queue worker verified: Device_Logs -> Attendance_Process_Queue -> Attendance_Master |

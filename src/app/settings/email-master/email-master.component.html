@@ -1,0 +1,126 @@
+<div class="row">
+    <div class="Qlayout">
+        <div class="Qhead">
+            <div class="left_text">
+                <span (click)="appservice.back()" class="bx bx-left-arrow-alt arrow mshow"> </span>
+                <span>Email Master</span>
+            </div>
+            <div class="right_text ">
+                <a (click)="appservice.back()" class="x mhide"> <b>X</b>
+                </a>
+            </div>
+        </div>
+
+        <div class="Qbody">
+            <div class="col-md-12 ">
+                <div class="content_body">
+
+                    <form #addForm="ngForm" (ngSubmit)="addData(addForm)" (keydown.enter)="$event.preventDefault()"
+                        novalidate autocomplete="off">
+
+                        <div class="row">
+                            <div class="col-sm-6">
+
+                                <div class="form-table table-responsive">
+                                    <table class="table table-bordered">
+                                        <tbody>
+                                            <tr class="hidden">
+                                                <td>ID <span class="text-danger">*</span></td>
+                                                <td><input class="form-control" type="text" [(ngModel)]="add.em_id"
+                                                        name="em_id" #em_id="ngModel"></td>
+                                            </tr>
+
+                                            <tr>
+                                                <td>Email ID <span class="text-danger">*</span></td>
+                                                <td><input class="form-control" type="email" [(ngModel)]="add.em_mailid"
+                                                        name="em_mailid" #em_mailid="ngModel" required
+                                                        autocomplete="off"></td>
+                                            </tr>
+                                            <tr>
+                                                <td>Password <span class="text-danger">*</span></td>
+                                                <td><input class="form-control" type="password"
+                                                        [(ngModel)]="add.em_password" name="em_password"
+                                                        #em_password="ngModel" required autocomplete="new-password">
+                                                </td>
+                                            </tr>
+                                            <!-- <tr>
+                                                <td>Branch <span class="text-danger">*</span></td>
+                                                <td>
+                                                    <select class="form-control" [(ngModel)]="add.em_branch"
+                                                        name="em_branch" #em_branch="ngModel">
+                                                        <option value="0">All</option>
+                                                        <option *ngFor="let b of appservice.branch_Rows"
+                                                            [value]="b.branch_id">{{b.branch_name}}</option>
+                                                    </select>
+                                                </td>
+                                            </tr> -->
+
+                                        </tbody>
+                                    </table>
+
+
+                                    <div class="invoice-btn-box text-right " style="padding-bottom:20px">
+
+                                        <button class="btn btn-info rounded-pil" [disabled]="btndisable" type="submit">
+
+
+                                            <span *ngIf="btndisable==true" class="spinner-border spinner-border-sm"
+                                                role="status" aria-hidden="true"></span>
+                                            <i *ngIf="btndisable==false" class='bx bx-paper-plane'></i>
+                                            Save </button> &nbsp;&nbsp;
+                                        <button class="btn btn-secondary rounded-pil " type="button"
+                                            (click)="appservice.back()">Cancel</button> &nbsp;&nbsp;
+                                    </div>
+
+
+                                </div>
+                            </div>
+
+
+                            <p-table #dt class="table " [value]="Email_Master_Rows" scrollHeight="calc(100vh - 260px)"
+                                style="white-space: pre;" selectionMode="single">
+                                <ng-template pTemplate="header">
+                                    <tr style="position: sticky !important;; ">
+                                        <th>#</th>
+                                        <th [pSortableColumn]="'em_mailid'">Email ID</th>
+                                        <th [pSortableColumn]="'em_branch'">Branch</th>
+                                        <th [pSortableColumn]="'em_created_date'">Created Date</th>
+                                        <th></th>
+
+                                    </tr>
+                                </ng-template>
+                                <ng-template pTemplate="body" let-rowData let-rowIndex="rowIndex">
+                                    <tr>
+                                        <td>{{rowIndex+1}}</td>
+                                        <td>{{rowData.em_mailid}}</td>
+                                        <td>{{rowData.em_branch}}</td>
+                                        <td>{{rowData.em_created_date | date:'dd-MMM-yyyy'}}</td>
+
+                                        <td class="text-right" style="white-space: pre">
+
+
+                                            <a href="javascript:" style="font-size: 18px;padding: 5px" title="Edit"
+                                                (click)="onEdit(rowData)"><i class="bx bxs-pencil m-r-5"></i>
+
+                                            </a>
+                                            <a title="Delete" style="font-size: 18px;padding: 5px;color: firebrick"
+                                                (click)="onDelete(rowData)"><i class="bx bxs-trash m-r-5"></i>
+                                            </a>
+                                        </td>
+
+
+                                    </tr>
+                                </ng-template>
+                            </p-table>
+
+                        </div>
+                    </form>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>

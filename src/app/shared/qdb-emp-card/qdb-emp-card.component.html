@@ -1,0 +1,23 @@
+<div class="profile-card" [ngStyle]="{ 'max-width': cardWidth }">
+    <div class="photo">
+      <img [src]="photoUrl" alt="Employee Photo">
+    </div>
+    <div class="profile-info">
+      <h2 class="name">
+        <i class="bx bx-user"></i> {{ name }} <!-- Updated icon -->
+      </h2>
+      <div class="info-item">
+        <i class="bx bx-phone"></i>
+        <a [href]="'tel:' + phone" class="phone">{{ phone }}</a> <!-- Updated icon -->
+      </div>
+      <div class="info-item">
+        <i class="bx bx-building-house"></i>
+        <p class="department">{{ department }}</p> <!-- Updated icon -->
+      </div>
+      <div class="info-item">
+        <i class="bx bx-briefcase"></i>
+        <p class="designation">{{ designation }}</p> <!-- Updated icon -->
+      </div>
+    </div>
+  </div>
+  

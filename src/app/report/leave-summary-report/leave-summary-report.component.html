@@ -1,0 +1,333 @@
+<div class="row">
+  <div class="Qlayout_1">
+
+    <!-- Header -->
+    <div class="Qhead">
+      <div class="left_text">
+        <span (click)="appservice.back()" class="bx bx-left-arrow-alt arrow mshow"></span>
+        <span>Leave Summary Report</span>
+      </div>
+      <div class="right_text">
+        <div class="dropdown" style="display: inline-flex;">
+          <input type="text" (input)="onGlobalFilter($event.target.value)" class="G_Search"
+                 placeholder="Search Code, Name, Dept...">
+        </div>
+      </div>
+    </div>
+
+    <!-- Filter Form Panel -->
+    <div class="filter-panel px-3 py-2 border-bottom bg-light">
+      
+      <!-- Row 1: Dates & Primary Filters -->
+      <div class="form-row align-items-end">
+
+        <!-- From Date -->
+        <div class="col-lg-2 col-md-4 col-sm-6 form-group mb-2">
+          <label class="font-weight-bold filter-label mb-1">From Date <span class="text-danger">*</span></label>
+          <input type="date" class="form-control form-control-sm" [(ngModel)]="From_Date" name="From_Date">
+        </div>
+
+        <!-- To Date -->
+        <div class="col-lg-2 col-md-4 col-sm-6 form-group mb-2">
+          <label class="font-weight-bold filter-label mb-1">To Date <span class="text-danger">*</span></label>
+          <input type="date" class="form-control form-control-sm" [(ngModel)]="To_Date" name="To_Date">
+        </div>
+
+        <!-- Branch -->
+        <div class="col-lg-2 col-md-4 col-sm-6 form-group mb-2">
+          <label class="font-weight-bold filter-label mb-1">Branch</label>
+          <select class="form-control form-control-sm" [(ngModel)]="selectedBranch" (change)="onBranchChange()">
+            <option value="0">All Branches</option>
+            <option *ngFor="let b of appservice.branch_Rows" [value]="b.value">{{b.label}}</option>
+          </select>
+        </div>
+
+        <!-- Department -->
+        <div class="col-lg-3 col-md-6 col-sm-6 form-group mb-2">
+          <label class="font-weight-bold filter-label mb-1">Department</label>
+          <select class="form-control form-control-sm" [(ngModel)]="selectedDepartment" (change)="onDepartmentChange()">
+            <option value="">All Departments</option>
+            <option *ngFor="let d of appservice.get_ref('Department')" [value]="d.label">{{d.label}}</option>
+          </select>
+        </div>
+
+        <!-- Employee -->
+        <div class="col-lg-3 col-md-6 col-sm-12 form-group mb-2">
+          <label class="font-weight-bold filter-label mb-1">Employee</label>
+          <select class="form-control form-control-sm" [(ngModel)]="selectedEmployee">
+            <option *ngFor="let emp of Employee_Details_Row" [value]="emp.value">{{emp.label}}</option>
+          </select>
+        </div>
+
+      </div>
+
+      <!-- Row 2: Secondary Filters & Actions -->
+      <div class="form-row align-items-end">
+
+        <!-- Category -->
+        <div class="col-lg-2 col-md-4 col-sm-6 form-group mb-2">
+          <label class="font-weight-bold filter-label mb-1">Category</label>
+          <select class="form-control form-control-sm" [(ngModel)]="selectedCategory">
+            <option *ngFor="let opt of categoryOptions" [value]="opt.value">{{opt.label}}</option>
+          </select>
+        </div>
+
+        <!-- Employee Type -->
+        <div class="col-lg-2 col-md-4 col-sm-6 form-group mb-2">
+          <label class="font-weight-bold filter-label mb-1">Employee Type</label>
+          <select class="form-control form-control-sm" [(ngModel)]="selectedEmpType">
+            <option *ngFor="let opt of empTypeOptions" [value]="opt.value">{{opt.label}}</option>
+          </select>
+        </div>
+
+        <!-- Leave Type -->
+        <div class="col-lg-2 col-md-4 col-sm-6 form-group mb-2">
+          <label class="font-weight-bold filter-label mb-1">Leave Type</label>
+          <select class="form-control form-control-sm" [(ngModel)]="selectedLeaveType">
+            <option *ngFor="let opt of leaveTypeOptions" [value]="opt.value">{{opt.label}}</option>
+          </select>
+        </div>
+
+        <!-- Employee Status -->
+        <div class="col-lg-2 col-md-4 col-sm-6 form-group mb-2">
+          <label class="font-weight-bold filter-label mb-1">Employee Status</label>
+          <select class="form-control form-control-sm" [(ngModel)]="selectedEmpStatus">
+            <option *ngFor="let opt of empStatusOptions" [value]="opt.value">{{opt.label}}</option>
+          </select>
+        </div>
+
+        <!-- Zero Leave Checkbox -->
+        <div class="col-lg-2 col-md-4 col-sm-6 form-group mb-2 d-flex align-items-center" style="height: 31px;">
+          <div class="custom-control custom-checkbox">
+            <input type="checkbox" class="custom-control-input" id="chkZero" [(ngModel)]="includeZero">
+            <label class="custom-control-label small font-weight-bold cursor-pointer" for="chkZero">
+              Show 0 Leave
+            </label>
+          </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="col-lg-2 col-md-4 col-sm-6 form-group mb-2 text-right">
+          <button (click)="searchReport()" class="btn btn-info btn-sm" title="Search">
+            <i class='bx bx-search'></i> Search
+          </button>
+          <button (click)="resetFilters()" class="btn btn-secondary btn-sm ml-1" title="Reset Filters">
+            <i class='bx bx-reset'></i> Reset
+          </button>
+          <button (click)="exportExcel()" class="btn btn-success btn-sm ml-1" title="Export Excel" [disabled]="summaryRows.length === 0">
+            <i class='bx bx-download'></i> Excel
+          </button>
+        </div>
+
+      </div>
+
+      <!-- Validation Error Banner -->
+      <div *ngIf="validationError" class="alert alert-danger py-1 px-2 mt-1 mb-0 small">
+        <i class="bx bx-error-circle mr-1"></i> {{validationError}}
+      </div>
+    </div>
+
+    <!-- Results Table -->
+    <div class="Qbody" style="height: calc(100vh - 275px); overflow-y: auto;">
+      
+      <!-- Loading Indicator -->
+      <div *ngIf="appservice.isload" class="w-100 text-center py-5">
+        <div class="spinner-border text-info" role="status">
+          <span class="sr-only">Loading...</span>
+        </div>
+        <p class="text-muted mt-2">Loading Leave Summary...</p>
+      </div>
+
+      <!-- Empty State -->
+      <div *ngIf="!appservice.isload && hasSearched && summaryRows.length === 0" class="w-100 text-center py-5">
+        <i class="bx bx-folder-open text-muted" style="font-size: 3rem;"></i>
+        <p class="text-muted mt-2">No leave records found matching the selected filters.</p>
+      </div>
+
+      <!-- PrimeNG Table with Row Expansion -->
+      <p-table *ngIf="!appservice.isload && summaryRows.length > 0" #dt [value]="summaryRows"
+               dataKey="emp_id" [rowExpandMode]="'multiple'"
+               [globalFilterFields]="globalFilterFields"
+               class="table table-striped table-bordered custom-table w-100" selectionMode="single">
+        
+        <ng-template pTemplate="header">
+          <tr class="thead-dark text-center" style="font-size: 12px; position: sticky; top: 0; z-index: 1;">
+            <th style="width: 35px;"></th>
+            <th style="width: 40px;">#</th>
+            <th [pSortableColumn]="'emp_code'">Code <p-sortIcon field="emp_code"></p-sortIcon></th>
+            <th [pSortableColumn]="'emp_name'">Name <p-sortIcon field="emp_name"></p-sortIcon></th>
+            <th [pSortableColumn]="'emp_department'">Department <p-sortIcon field="emp_department"></p-sortIcon></th>
+            <th [pSortableColumn]="'emp_designation'">Designation</th>
+            <th>Branch</th>
+            <th>Category</th>
+            <th>Type</th>
+
+            <!-- Genuine Leave Columns -->
+            <th style="color: #ffc107;" [pSortableColumn]="'CL'">CL</th>
+            <th style="color: #17a2b8;" [pSortableColumn]="'EL'">EL</th>
+            <th style="background-color: #218838; color: white;" [pSortableColumn]="'Total_Leave'">Total Leave</th>
+
+            <!-- Informational Columns -->
+            <th style="color: #dc3545;" [pSortableColumn]="'LOP'">LOP</th>
+            <th style="color: #28a745;" [pSortableColumn]="'OD'">OD</th>
+            <th style="color: #6f42c1;" [pSortableColumn]="'COF'">COF</th>
+            <th style="color: #e83e8c;" [pSortableColumn]="'PL'">PL</th>
+
+            <!-- Balance Columns -->
+            <th style="background-color: #e9ecef; color: #495057;">CL Open</th>
+            <th style="background-color: #e9ecef; color: #495057;">CL Close</th>
+            <th style="background-color: #e9ecef; color: #495057;">EL Open</th>
+            <th style="background-color: #e9ecef; color: #495057;">EL Close</th>
+          </tr>
+        </ng-template>
+
+        <ng-template pTemplate="body" let-r let-expanded="expanded" let-rowIndex="rowIndex">
+          <tr style="font-size: 12px;">
+            
+            <!-- Expand / Collapse Button -->
+            <td class="text-center" style="cursor: pointer; width: 35px;">
+              <button type="button" pButton [pRowToggler]="r"
+                      class="btn btn-sm btn-link p-0 text-success"
+                      [title]="expanded ? 'Collapse Details' : 'Expand Details'">
+                <i [ngClass]="expanded ? 'bx bx-chevron-down' : 'bx bx-chevron-right'" style="font-size: 1.3rem;"></i>
+              </button>
+            </td>
+
+            <td class="text-center">{{rowIndex + 1}}</td>
+            <td><strong>{{r.emp_code}}</strong></td>
+            <td>{{r.emp_name}}</td>
+            <td>{{r.emp_department}}</td>
+            <td>{{r.emp_designation}}</td>
+            <td>{{r.branch}}</td>
+            <td>{{r.emp_category}}</td>
+            <td>{{r.emp_type}}</td>
+
+            <!-- Genuine Leave Counts -->
+            <td class="text-right font-weight-bold" [ngClass]="{'text-warning': r.CL > 0}">{{r.CL | number:'1.2-2'}}</td>
+            <td class="text-right font-weight-bold" [ngClass]="{'text-info': r.EL > 0}">{{r.EL | number:'1.2-2'}}</td>
+            <td class="text-right font-weight-bold bg-light" style="font-size: 13px; color: #218838;">
+              {{r.Total_Leave | number:'1.2-2'}}
+            </td>
+
+            <!-- Informational Columns -->
+            <td class="text-right font-weight-bold" [ngClass]="{'text-danger': r.LOP > 0}">{{r.LOP | number:'1.2-2'}}</td>
+            <td class="text-right font-weight-bold" [ngClass]="{'text-success': r.OD > 0}">{{r.OD | number:'1.2-2'}}</td>
+            <td class="text-right font-weight-bold" [ngClass]="{'text-primary': r.COF > 0}">{{r.COF | number:'1.2-2'}}</td>
+            <td class="text-right text-muted">{{r.PL | number:'1.2-2'}}</td>
+
+            <!-- Balances -->
+            <td class="text-right text-muted">{{r.CL_Opening | number:'1.2-2'}}</td>
+            <td class="text-right" [ngClass]="{'text-danger font-weight-bold': r.CL_Closing < 0}">{{r.CL_Closing | number:'1.2-2'}}</td>
+            <td class="text-right text-muted">{{r.EL_Opening | number:'1.2-2'}}</td>
+            <td class="text-right" [ngClass]="{'text-danger font-weight-bold': r.EL_Closing < 0}">{{r.EL_Closing | number:'1.2-2'}}</td>
+          </tr>
+        </ng-template>
+
+        <!-- Row Expansion: Detailed Leave Dates for Employee -->
+        <ng-template pTemplate="rowexpansion" let-r>
+          <tr>
+            <td colspan="18" style="background-color: #f7fafc; padding: 10px 20px;">
+              <div class="card shadow-sm border-0">
+                <div class="card-header bg-success text-white py-1 px-3 d-flex justify-content-between align-items-center">
+                  <span class="font-weight-bold small">
+                    <i class="bx bx-calendar-event mr-1"></i>
+                    Leave & Attendance History: {{r.emp_code}} - {{r.emp_name}} ({{r.emp_department}})
+                  </span>
+                  <span class="badge badge-light text-dark">
+                    Total Genuine Leave: {{r.Total_Leave | number:'1.2-2'}} Days
+                  </span>
+                </div>
+                <div class="card-body p-0 table-responsive">
+                  
+                  <div *ngIf="getEmployeeDetails(r.emp_id).length === 0" class="text-muted text-center py-2 small">
+                    No individual leave or missing attendance dates recorded in this range.
+                  </div>
+
+                  <table *ngIf="getEmployeeDetails(r.emp_id).length > 0" class="table table-sm table-hover mb-0" style="font-size: 11px;">
+                    <thead class="bg-light">
+                      <tr>
+                        <th class="text-center" style="width: 40px;">#</th>
+                        <th>Date</th>
+                        <th>Day</th>
+                        <th class="text-center">Status / Leave Type</th>
+                        <th class="text-right">Days</th>
+                        <th>Duration</th>
+                        <th>Punches</th>
+                        <th>Source</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr *ngFor="let d of getEmployeeDetails(r.emp_id); let idx = index">
+                        <td class="text-center text-muted">{{idx + 1}}</td>
+                        <td><strong>{{d.Formatted_Date}}</strong></td>
+                        <td>{{d.Day_Name}}</td>
+                        <td class="text-center">
+                          <span class="badge px-2 py-1"
+                                [ngClass]="{
+                                  'badge-warning': d.Leave_Type === 'CL',
+                                  'badge-info': d.Leave_Type === 'EL',
+                                  'badge-danger': d.Leave_Type === 'LOP',
+                                  'badge-success': d.Leave_Type === 'OD',
+                                  'badge-primary': d.Leave_Type === 'COF'
+                                }">
+                            {{d.Leave_Type}}
+                          </span>
+                        </td>
+                        <td class="text-right font-weight-bold">{{d.Days | number:'1.2-2'}}</td>
+                        <td>
+                          <span class="badge" [ngClass]="d.Duration === 'Half Day' ? 'badge-secondary' : 'badge-light'">
+                            {{d.Duration}}
+                          </span>
+                        </td>
+                        <td class="text-muted">{{d.Punches}}</td>
+                        <td><small class="text-muted">{{d.Updated_By}}</small></td>
+                      </tr>
+                    </tbody>
+                  </table>
+
+                </div>
+              </div>
+            </td>
+          </tr>
+        </ng-template>
+
+        <!-- Grand Total Footer -->
+        <ng-template pTemplate="footer">
+          <tr class="table-dark font-weight-bold" style="font-size: 12px;">
+            <td colspan="9" class="text-right">
+              Grand Total ({{totalEmployees}} Employees):
+            </td>
+            <td class="text-right text-warning">{{totalCL | number:'1.2-2'}}</td>
+            <td class="text-right text-info">{{totalEL | number:'1.2-2'}}</td>
+            <td class="text-right text-white bg-success font-weight-bold" style="font-size: 13px;">
+              {{grandTotalLeave | number:'1.2-2'}}
+            </td>
+            <td class="text-right text-danger">{{totalLOP | number:'1.2-2'}}</td>
+            <td class="text-right text-success">{{totalOD | number:'1.2-2'}}</td>
+            <td class="text-right text-primary">{{totalCOF | number:'1.2-2'}}</td>
+            <td class="text-right">{{totalPL | number:'1.2-2'}}</td>
+            <td colspan="4"></td>
+          </tr>
+        </ng-template>
+
+      </p-table>
+
+    </div>
+
+    <!-- Footer Bar -->
+    <div class="Qfooter d-flex justify-content-between align-items-center">
+      <div>
+        <span>Total Employees: <strong>{{totalEmployees}}</strong></span>
+        <span class="ml-3">Total Leaves (CL+EL): <strong class="text-success">{{grandTotalLeave | number:'1.2-2'}} Days</strong></span>
+      </div>
+      <div>
+        <span class="badge badge-warning mr-2">CL: {{totalCL | number:'1.2-2'}}</span>
+        <span class="badge badge-info mr-2">EL: {{totalEL | number:'1.2-2'}}</span>
+        <span class="badge badge-danger mr-2">LOP: {{totalLOP | number:'1.2-2'}}</span>
+        <span class="badge badge-success mr-2">OD: {{totalOD | number:'1.2-2'}}</span>
+        <span class="badge badge-primary">COF: {{totalCOF | number:'1.2-2'}}</span>
+      </div>
+    </div>
+
+  </div>
+</div>

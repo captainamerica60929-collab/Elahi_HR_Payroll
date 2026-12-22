@@ -1,0 +1,353 @@
+<div class="row">
+    <div class="Qlayout_1">
+        <div class="Qhead">
+            <div class="left_text">
+                <span (click)="appservice.back()" class="bx bx-left-arrow-alt arrow mshow"> </span>
+                <span>Leave Management</span>
+            </div>
+            <div class="right_text ">
+                <div class="dropdown" style="display: inline-flex;">
+                    <input type="text" (input)="dt.filterGlobal($event.target.value, 'contains')" class="G_Search"
+                        placeholder="Search...">
+
+                    <button class="dropdown-toggle" type="button" data-toggle="dropdown" title="more"
+                        aria-haspopup="true" aria-expanded="false">
+                        <i class='bx bx-filter m_white'></i>
+                    </button>
+                    <div class="dropdown-menu Search_Panel " style="width: 325px;">
+                        <div class="Filter_Bar">
+                            &nbsp;&nbsp;Search</div>
+                        <table>
+
+                            <tr>
+                                <td style="width: 80px;">Date </td>
+                                <td>
+                                    <p-calendar [defaultDate]="T_Date" [(ngModel)]="T_Date" view="month"
+                                        dateFormat="mm/yy" [readonlyInput]="true"></p-calendar>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td style="width: 80px;">Type</td>
+                                <td><select class="area form-control form-control-sm" [(ngModel)]="Type" name="Type"
+                                        style="margin-right: 10px;">
+                                        <option value="0">All</option>
+                                        <option *ngFor="let type of Typelist" [value]="type.label">{{type.label}}
+                                        </option>
+                                    </select></td>
+
+                            </tr>
+                            <tr>
+                                <td style="width: 80px;">Branch</td>
+                                <td>
+                                    <select type="date" class="area form-control form-control-sm"
+                                        [(ngModel)]="appservice.filter_branch" name="filter_branch"
+                                        #filter_branch="ngModel">
+                                        <option value="0">All</option>
+                                        <option *ngFor="let data of appservice.branch_Rows" [value]="data.value">
+                                            {{data.label}}</option>
+                                    </select>
+                                </td>
+                            </tr>
+
+
+                            <!-- <tr>
+                                <td style="width: 80px;">Department</td>
+                                <td>
+                                    <select type="date" class="area form-control form-control-sm"
+                                        [(ngModel)]="appservice.S_Department" name="Department" #Department="ngModel">
+                                        <option value="All">All</option>
+                                        <option *ngFor="let data of appservice.get_ref('Department') "
+                                            value="data.value">
+                                            {{data.label}}</option>
+                                    </select>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td style="width: 80px;">Shift</td>
+                                <td>
+                                    <select type="date" class="area form-control form-control-sm"
+                                        [(ngModel)]="appservice.Shift" name="Shift" #Shift="ngModel">
+                                        <option value="All">All</option>
+                                        <option *ngFor="let data of appservice.get_ref('Shift') " value="data.value">
+                                            {{data.label}}</option>
+                                    </select>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td style="width: 80px;">Type</td>
+                                <td>
+                                    <select type="date" class="area form-control form-control-sm"
+                                        [(ngModel)]="appservice.Attedance_Type" name="Attedance_Type" #Shift="ngModel">
+                                        <option value="All">All</option>
+                                        <option *ngFor="let data of appservice.get_ref('Attedance_Type') "
+                                            value="data.value">
+                                            {{data.label}}</option>
+                                    </select>
+                                </td>
+                            </tr> -->
+                            <tr>
+                                <td> </td>
+                                <td><button type="button" (click)="get_Week_Off_Details()"
+                                        class="btn btn-info btn-sm">Search</button>&nbsp;
+                                    <button type="button" (click)="export_excel()"
+                                        class="btn btn-info btn-sm">Excel</button>
+                                </td>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="Qbody" style="height: calc(100vh - 160px);">
+
+            <div class="spin_block" *ngIf="appservice.isload">
+                <div class="d-flex justify-content-center">
+                    <div class="spinner-border text-primary" role="status">
+                        <span class="sr-only">Loading...</span>
+                    </div>
+                </div>
+            </div>
+
+            <p-table #dt class="table table-striped custom-table" scrollHeight="calc(92vh - 150px)"
+                [value]="Week_Off_Rows" style="white-space: pre;" selectionMode="single"
+                [globalFilterFields]="Week_Off_GF">
+                <ng-template pTemplate="header">
+                    <tr style="position: sticky; top: 0px;white-space: pre;">
+                        <th frozen="true">#</th>
+                        <th [pSortableColumn]="'Code'" frozen="true">Code</th>
+                        <th [pSortableColumn]="'Name'" frozen="true">Name</th>
+                        <th>Designation</th>
+
+                        <th>T</th>
+                        <!-- <th >P</th>
+                        <th >A</th>
+                        <th >L</th> -->
+
+                        <th>01</th>
+                        <th>02</th>
+                        <th>03</th>
+                        <th>04</th>
+                        <th>05</th>
+                        <th>06</th>
+                        <th>07</th>
+                        <th>08</th>
+                        <th>09</th>
+                        <th>10</th>
+                        <th>11</th>
+                        <th>12</th>
+                        <th>13</th>
+                        <th>14</th>
+                        <th>15</th>
+                        <th>16</th>
+                        <th>17</th>
+                        <th>18</th>
+                        <th>19</th>
+                        <th>20</th>
+                        <th>21</th>
+                        <th>22</th>
+                        <th>23</th>
+                        <th>24</th>
+                        <th>25</th>
+                        <th>26</th>
+                        <th>27</th>
+                        <th>28</th>
+                        <th>29</th>
+                        <th>30</th>
+                        <th>31</th>
+
+
+
+
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="body" let-rowData let-rowIndex="rowIndex">
+                    <tr>
+                        <td style="background-color: aliceblue;" frozen="true">{{rowIndex+1}}</td>
+                        <td style="background-color: aliceblue;" frozen="true">{{rowData.Code}}</td>
+                        <td style="background-color: aliceblue;" frozen="true">{{rowData.Name}}</td>
+                        <td>{{rowData.Designation}}</td>
+
+                        <td>{{rowData.T}}</td>
+                        <!-- <td >{{rowData.P}}</td>
+                        <td >{{rowData.A}}</td>
+                        <td >{{rowData.L}}</td> -->
+
+                        <td [ngClass]="appservice.getcolor(rowData['01'])">
+                            <input type="text" style="width: 100%;" class="in" [disabled]="appservice.Textdisable"
+                                [(ngModel)]="rowData['01']" name="D01" #D01="ngModel"
+                                (focusout)="Update_Week_Off(rowData.empid,rowData.Code,'01',rowData['01'])">
+                        </td>
+                        <td [ngClass]="appservice.getcolor(rowData['02'])">
+                            <input type="text" style="width: 100%;" class="in" [disabled]="appservice.Textdisable"
+                                [(ngModel)]="rowData['02']" name="D02" #D02="ngModel"
+                                (focusout)="Update_Week_Off(rowData.empid,rowData.Code,'02',rowData['02'])">
+                        </td>
+                        <td [ngClass]="appservice.getcolor(rowData['03'])">
+                            <input type="text" style="width: 100%;" class="in" [disabled]="appservice.Textdisable"
+                                [(ngModel)]="rowData['03']" name="D03" #D03="ngModel"
+                                (focusout)="Update_Week_Off(rowData.empid,rowData.Code,'03',rowData['03'])">
+                        </td>
+                        <td [ngClass]="appservice.getcolor(rowData['04'])">
+                            <input type="text" style="width: 100%;" class="in" [disabled]="appservice.Textdisable"
+                                [(ngModel)]="rowData['04']" name="D04" #D04="ngModel"
+                                (focusout)="Update_Week_Off(rowData.empid,rowData.Code,'04',rowData['04'])">
+                        </td>
+                        <td [ngClass]="appservice.getcolor(rowData['05'])">
+                            <input type="text" style="width: 100%;" class="in" [disabled]="appservice.Textdisable"
+                                [(ngModel)]="rowData['05']" name="D05" #D05="ngModel"
+                                (focusout)="Update_Week_Off(rowData.empid,rowData.Code,'05',rowData['05'])">
+                        </td>
+
+                        <td [ngClass]="appservice.getcolor(rowData['06'])">
+                            <input type="text" style="width: 100%;" class="in" [disabled]="appservice.Textdisable"
+                                [(ngModel)]="rowData['06']" name="D06" #D06="ngModel"
+                                (focusout)="Update_Week_Off(rowData.empid,rowData.Code,'06',rowData['06'])">
+                        </td>
+                        <td [ngClass]="appservice.getcolor(rowData['07'])">
+                            <input type="text" style="width: 100%;" class="in" [disabled]="appservice.Textdisable"
+                                [(ngModel)]="rowData['07']" name="D07" #D07="ngModel"
+                                (focusout)="Update_Week_Off(rowData.empid,rowData.Code,'07',rowData['07'])">
+                        </td>
+                        <td [ngClass]="appservice.getcolor(rowData['08'])">
+                            <input type="text" style="width: 100%;" class="in" [disabled]="appservice.Textdisable"
+                                [(ngModel)]="rowData['08']" name="D08" #D08="ngModel"
+                                (focusout)="Update_Week_Off(rowData.empid,rowData.Code,'08',rowData['08'])">
+                        </td>
+                        <td [ngClass]="appservice.getcolor(rowData['09'])">
+                            <input type="text" style="width: 100%;" class="in" [disabled]="appservice.Textdisable"
+                                [(ngModel)]="rowData['09']" name="D09" #D09="ngModel"
+                                (focusout)="Update_Week_Off(rowData.empid,rowData.Code,'09',rowData['09'])">
+                        </td>
+                        <td [ngClass]="appservice.getcolor(rowData['10'])">
+                            <input type="text" style="width: 100%;" class="in" [disabled]="appservice.Textdisable"
+                                [(ngModel)]="rowData['10']" name="D10" #D10="ngModel"
+                                (focusout)="Update_Week_Off(rowData.empid, rowData.Code,'10',rowData['10'])">
+                        </td>
+                        <td [ngClass]="appservice.getcolor(rowData['11'])">
+                            <input type="text" style="width: 100%;" class="in" [disabled]="appservice.Textdisable"
+                                [(ngModel)]="rowData['11']" name="D11" #D11="ngModel"
+                                (focusout)="Update_Week_Off(rowData.empid, rowData.Code,'11',rowData['11'])">
+                        </td>
+                        <td [ngClass]="appservice.getcolor(rowData['12'])">
+                            <input type="text" style="width: 100%;" class="in" [disabled]="appservice.Textdisable"
+                                [(ngModel)]="rowData['12']" name="D12" #D12="ngModel"
+                                (focusout)="Update_Week_Off(rowData.empid, rowData.Code,'12',rowData['12'])">
+                        </td>
+                        <td [ngClass]="appservice.getcolor(rowData['13'])">
+                            <input type="text" style="width: 100%;" class="in" [disabled]="appservice.Textdisable"
+                                [(ngModel)]="rowData['13']" name="D13" #D13="ngModel"
+                                (focusout)="Update_Week_Off(rowData.empid, rowData.Code,'13',rowData['13'])">
+                        </td>
+                        <td [ngClass]="appservice.getcolor(rowData['14'])">
+                            <input type="text" style="width: 100%;" class="in" [disabled]="appservice.Textdisable"
+                                [(ngModel)]="rowData['14']" name="D14" #D14="ngModel"
+                                (focusout)="Update_Week_Off(rowData.empid, rowData.Code,'14',rowData['14'])">
+                        </td>
+                        <td [ngClass]="appservice.getcolor(rowData['15'])">
+                            <input type="text" style="width: 100%;" class="in" [disabled]="appservice.Textdisable"
+                                [(ngModel)]="rowData['15']" name="D15" #D15="ngModel"
+                                (focusout)="Update_Week_Off(rowData.empid, rowData.Code,'15',rowData['15'])">
+                        </td>
+
+                        <td [ngClass]="appservice.getcolor(rowData['16'])">
+                            <input type="text" style="width: 100%;" class="in" [disabled]="appservice.Textdisable"
+                                [(ngModel)]="rowData['16']" name="D16" #D16="ngModel"
+                                (focusout)="Update_Week_Off(rowData.empid, rowData.Code,'16',rowData['16'])">
+                        </td>
+                        <td [ngClass]="appservice.getcolor(rowData['17'])">
+                            <input type="text" style="width: 100%;" class="in" [disabled]="appservice.Textdisable"
+                                [(ngModel)]="rowData['17']" name="D17" #D17="ngModel"
+                                (focusout)="Update_Week_Off(rowData.empid, rowData.Code,'17',rowData['17'])">
+                        </td>
+                        <td [ngClass]="appservice.getcolor(rowData['18'])">
+                            <input type="text" style="width: 100%;" class="in" [disabled]="appservice.Textdisable"
+                                [(ngModel)]="rowData['18']" name="D18" #D18="ngModel"
+                                (focusout)="Update_Week_Off(rowData.empid, rowData.Code,'18',rowData['18'])">
+                        </td>
+                        <td [ngClass]="appservice.getcolor(rowData['19'])">
+                            <input type="text" style="width: 100%;" class="in" [disabled]="appservice.Textdisable"
+                                [(ngModel)]="rowData['19']" name="D19" #D19="ngModel"
+                                (focusout)="Update_Week_Off(rowData.empid, rowData.Code,'19',rowData['19'])">
+                        </td>
+                        <td [ngClass]="appservice.getcolor(rowData['20'])">
+                            <input type="text" style="width: 100%;" class="in" [disabled]="appservice.Textdisable"
+                                [(ngModel)]="rowData['20']" name="D20" #D20="ngModel"
+                                (focusout)="Update_Week_Off(rowData.empid, rowData.Code,'20',rowData['20'])">
+                        </td>
+
+                        <td [ngClass]="appservice.getcolor(rowData['21'])">
+                            <input type="text" style="width: 100%;" class="in" [disabled]="appservice.Textdisable"
+                                [(ngModel)]="rowData['21']" name="D21" #D21="ngModel"
+                                (focusout)="Update_Week_Off(rowData.empid, rowData.Code,'21',rowData['21'])">
+                        </td>
+                        <td [ngClass]="appservice.getcolor(rowData['22'])">
+                            <input type="text" style="width: 100%;" class="in" [disabled]="appservice.Textdisable"
+                                [(ngModel)]="rowData['22']" name="D22" #D22="ngModel"
+                                (focusout)="Update_Week_Off(rowData.empid, rowData.Code,'22',rowData['22'])">
+                        </td>
+                        <td [ngClass]="appservice.getcolor(rowData['23'])">
+                            <input type="text" style="width: 100%;" class="in" [disabled]="appservice.Textdisable"
+                                [(ngModel)]="rowData['23']" name="D23" #D23="ngModel"
+                                (focusout)="Update_Week_Off(rowData.empid, rowData.Code,'23',rowData['23'])">
+                        </td>
+                        <td [ngClass]="appservice.getcolor(rowData['24'])">
+                            <input type="text" style="width: 100%;" class="in" [disabled]="appservice.Textdisable"
+                                [(ngModel)]="rowData['24']" name="D24" #D24="ngModel"
+                                (focusout)="Update_Week_Off(rowData.empid, rowData.Code,'24',rowData['24'])">
+                        </td>
+                        <td [ngClass]="appservice.getcolor(rowData['25'])">
+                            <input type="text" style="width: 100%;" class="in" [disabled]="appservice.Textdisable"
+                                [(ngModel)]="rowData['25']" name="D25" #D25="ngModel"
+                                (focusout)="Update_Week_Off(rowData.empid, rowData.Code,'25',rowData['25'])">
+                        </td>
+                        <td [ngClass]="appservice.getcolor(rowData['26'])">
+                            <input type="text" style="width: 100%;" class="in" [disabled]="appservice.Textdisable"
+                                [(ngModel)]="rowData['26']" name="D26" #D26="ngModel"
+                                (focusout)="Update_Week_Off(rowData.empid, rowData.Code,'26',rowData['26'])">
+                        </td>
+                        <td [ngClass]="appservice.getcolor(rowData['27'])">
+                            <input type="text" style="width: 100%;" class="in" [disabled]="appservice.Textdisable"
+                                [(ngModel)]="rowData['27']" name="D27" #D27="ngModel"
+                                (focusout)="Update_Week_Off(rowData.empid, rowData.Code,'27',rowData['27'])">
+                        </td>
+                        <td [ngClass]="appservice.getcolor(rowData['28'])">
+                            <input type="text" style="width: 100%;" class="in" [disabled]="appservice.Textdisable"
+                                [(ngModel)]="rowData['28']" name="D28" #D28="ngModel"
+                                (focusout)="Update_Week_Off(rowData.empid, rowData.Code,'28',rowData['28'])">
+                        </td>
+                        <td [ngClass]="appservice.getcolor(rowData['29'])">
+                            <input type="text" style="width: 100%;" class="in" [disabled]="appservice.Textdisable"
+                                [(ngModel)]="rowData['29']" name="D29" #D29="ngModel"
+                                (focusout)="Update_Week_Off(rowData.empid, rowData.Code,'29',rowData['29'])">
+                        </td>
+                        <td [ngClass]="appservice.getcolor(rowData['30'])">
+                            <input type="text" style="width: 100%;" class="in" [disabled]="appservice.Textdisable"
+                                [(ngModel)]="rowData['30']" name="D30" #D30="ngModel"
+                                (focusout)="Update_Week_Off(rowData.empid, rowData.Code,'30',rowData['30'])">
+                        </td>
+                        <td [ngClass]="appservice.getcolor(rowData['31'])">
+                            <input type="text" style="width: 100%;" class="in" [disabled]="appservice.Textdisable"
+                                [(ngModel)]="rowData['31']" name="D31" #D31="ngModel"
+                                (focusout)="Update_Week_Off(rowData.empid, rowData.Code,'31',rowData['31'])">
+                        </td>
+                    </tr>
+                </ng-template>
+            </p-table>
+        </div>
+        <div class="Qfooter">
+            Total Items : {{appservice.length_of(dt)}}
+            <div style="position: absolute;
+            right: 10px;
+            top: 8px;">
+
+                <td style="padding-left: 10px; padding-right: 10px;">
+                    <span> <p-inputSwitch [disabled]="Reminder_Req_disable" [(ngModel)]="Reminder_Req"
+                            name="Reminder_Req_" (onChange)="appservice.Text_Edit(Reminder_Req)"
+                            #Reminder_Req_="ngModel"></p-inputSwitch></span>
+                </td>
+            </div>
+
+        </div>
+    </div>
+</div>

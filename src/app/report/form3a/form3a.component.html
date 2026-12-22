@@ -1,0 +1,89 @@
+<div class="row" style="background-color: white;">
+    <div class="Qlayout_1">
+        <div class="Qhead" style="padding: 0px;">
+            <div class="tabs-header border-bottom" style="margin-top: 10px;">
+                <ul>
+                    <li *ngFor="let data of appservice.EPF_Records_Menu"
+                        [className]="appservice.URL_Location == data.Link ? 'active' : ''" class="">
+                        <a (click)="appservice.load_page(data.Link)">{{data.Menu}}</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="content_body">
+            <div class="row" style="padding: 5px;">
+                <div class="col-sm-6">
+                    <tr>
+                        <td>
+                            Search
+                            <input type="text" (input)="dt.filterGlobal($event.target.value, 'contains')"
+                                class="form-control" placeholder="Search...">
+                        </td>&nbsp;
+                        <td>
+                            <div>Month </div>
+                            <input type="month" class="form-control " [(ngModel)]="appservice.SelectedMonth"
+                                name="SelectedMonth" #SelectedMonth="ngModel">
+                        </td>&nbsp;
+                        <td>
+                            <div>.</div>
+                            <button type="button" (click)="getMonthlySalaryDetails()"
+                                class="btn btn-info">Search</button>
+                        </td>&nbsp;
+                        <td><div>.</div>
+                            <button type="button" (click)="exportExcel()" class="btn btn-success">Excel</button>
+                        </td>
+                    </tr>
+                </div>
+            </div>
+        </div>
+
+        <div class="Qbody" style="height: calc(100vh - 230px);">
+            <p-table #dt class="table table-striped custom-table" [value]="monthlySalaryDetails" sortMode="multiple"
+                scrollHeight="calc(100vh - 230px)" [scrollable]="true" style="white-space: pre;"
+                [globalFilterFields]="form3aFields">
+                <ng-template pTemplate="header">
+                    <tr style="position: sticky; top: 0px;white-space: pre;">
+                        <th>#</th>
+                        <th [pSortableColumn]="'Emp_Code'">Employee Code</th>
+                        <th [pSortableColumn]="'Emp_Name'">Employee Name</th>
+                        <th [pSortableColumn]="'Emp_Department'">Department</th>
+                        <th [pSortableColumn]="'Emp_Designation'">Designation</th>
+                        <th [pSortableColumn]="'F_Basic'">Basic Salary</th>
+                        <th [pSortableColumn]="'F_HRA'">HRA</th>
+                        <th [pSortableColumn]="'F_PF'">PF Contribution</th>
+                        <th [pSortableColumn]="'D_PF'">PF Deduction</th>
+                        <th [pSortableColumn]="'D_ESI'">ESI Deduction</th>
+                        <th [pSortableColumn]="'Take_Home'">Take Home Salary</th>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="body" let-rowData let-rowIndex="rowIndex">
+                    <tr>
+                        <td>{{rowIndex + 1}}</td>
+                        <td>{{rowData.Emp_Code}}</td>
+                        <td>{{rowData.Emp_Name}}</td>
+                        <td>{{rowData.Emp_Department}}</td>
+                        <td>{{rowData.Emp_Designation}}</td>
+                        <td class="text-right">{{rowData.F_Basic | number:'1.2-2'}}</td>
+                        <td class="text-right">{{rowData.F_HRA | number:'1.2-2'}}</td>
+                        <td class="text-right">{{rowData.F_PF | number:'1.2-2'}}</td>
+                        <td class="text-right">{{rowData.D_PF | number:'1.2-2'}}</td>
+                        <td class="text-right">{{rowData.D_ESI | number:'1.2-2'}}</td>
+                        <td class="text-right">{{rowData.Take_Home | number:'1.2-2'}}</td>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="footer">
+                    <tr class="tfoot" style="font-weight: bold;">
+                        <td colspan="5" style="text-align: right;">Total</td>
+                        <td class="text-right">{{totals.F_Basic | number:'1.2-2'}}</td>
+                        <td class="text-right">{{totals.F_HRA | number:'1.2-2'}}</td>
+                        <td class="text-right">{{totals.F_PF | number:'1.2-2'}}</td>
+                        <td class="text-right">{{totals.D_PF | number:'1.2-2'}}</td>
+                        <td class="text-right">{{totals.D_ESI | number:'1.2-2'}}</td>
+                        <td class="text-right">{{totals.Take_Home | number:'1.2-2'}}</td>
+                    </tr>
+                </ng-template>
+            </p-table>
+        </div>
+    </div>
+</div>

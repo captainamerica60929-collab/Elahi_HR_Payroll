@@ -1,0 +1,88 @@
+<div class="row" style="background-color: white;">
+    <div class="Qlayout_1">
+        <div class="Qhead" style="padding: 0px;">
+            <div class="tabs-header border-bottom" style="margin-top: 10px;">
+                <ul>
+                    <li *ngFor="let data of appservice.ESI_Records_Menu"
+                        [className]="appservice.URL_Location == data.Link ? 'active' : ''" class="">
+                        <a (click)="appservice.load_page(data.Link)">{{data.Menu}}</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="content_body">
+            <div class="row" style="padding: 5px;">
+                <div class="col-sm-6">
+                    <tr>
+                        <td>
+                            Search
+                            <input type="text" (input)="dt.filterGlobal($event.target.value, 'contains')"
+                                class="form-control" placeholder="Search...">
+                        </td>&nbsp;
+                        <td>
+                            <div>From Month </div>
+                            <input type="month" class="form-control" [(ngModel)]="fromMonth" name="FromMonth">
+                        </td>&nbsp;
+                        <td>
+                            <div>To Month </div>
+                            <input type="month" class="form-control" [(ngModel)]="toMonth" name="ToMonth">
+                        </td>&nbsp;
+                        <td>
+                            <div>.</div>
+                            <button type="button" (click)="getESIChallanDetails()" class="btn btn-info">Search</button>
+                        </td>&nbsp;
+                        <td>
+                            <div>.</div>
+                            <button type="button" (click)="exportExcel()" class="btn btn-success">Excel</button>
+                        </td>
+                    </tr>
+                </div>
+            </div>
+        </div>
+
+        <div class="Qbody" style="height: calc(100vh - 230px);">
+            <p-table #dt class="table table-striped custom-table" [value]="esiChallanDetails"
+            sortMode="multiple" scrollHeight="calc(100vh - 230px)" [scrollable]="true" style="white-space: pre;"
+            [globalFilterFields]="esiChallanFields">
+            <ng-template pTemplate="header">
+              <tr style="position: sticky; top: 0px;white-space: pre;">
+                <th>#</th>
+                <th [pSortableColumn]="'Emp_Code'">Employee Code</th>
+                <th [pSortableColumn]="'Name'">Employee Name</th>
+                <th [pSortableColumn]="'ESI_No'">ESI Number</th>
+                <th [pSortableColumn]="'Total_Wages'">Total Wages</th>
+                <th [pSortableColumn]="'Employee_Contribution'">Employee Contribution</th>
+                <th [pSortableColumn]="'Employer_Contribution'">Employer Contribution</th>
+                <th [pSortableColumn]="'Total_Contribution'">Total Contribution</th>
+              </tr>
+            </ng-template>
+            <ng-template pTemplate="body" let-rowData let-rowIndex="rowIndex">
+              <tr>
+                <td>{{rowIndex + 1}}</td>
+                <td>{{rowData.Emp_Code}}</td>
+                <td>{{rowData.Emp_Name}}</td>
+                <td>{{rowData.ESI_No}}</td>
+                <td class="text-right">{{rowData.Total_Wages | number:'1.2-2'}}</td>
+                <td class="text-right">{{rowData.Employee_Contribution | number:'1.2-2'}}</td>
+                <td class="text-right">{{rowData.Employer_Contribution | number:'1.2-2'}}</td>
+                <td class="text-right">{{rowData.Total_Contribution | number:'1.2-2'}}</td>
+              </tr>
+            </ng-template>
+            <ng-template pTemplate="footer">
+              <tr class="tfoot" style="font-weight: bold;">
+                <td colspan="4" style="text-align: right;">Total</td>
+                <td class="text-right">{{totals.Total_Wages | number:'1.2-2'}}</td>
+                <td class="text-right">{{totals.Employee_Contribution | number:'1.2-2'}}</td>
+                <td class="text-right">{{totals.Employer_Contribution | number:'1.2-2'}}</td>
+                <td class="text-right">{{totals.Total_Contribution | number:'1.2-2'}}</td>
+              </tr>
+            </ng-template>
+          </p-table>
+          
+          
+   
+        
+        </div>
+    </div>
+</div>

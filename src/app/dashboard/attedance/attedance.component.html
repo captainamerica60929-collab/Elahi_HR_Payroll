@@ -1,0 +1,248 @@
+<div class="row">
+    <div class="d_header">
+        <div class="d_head_text">Dashboard</div>
+        <div class="Right_Area">
+            <select class="date-search" [(ngModel)]="appservice.branch_id" name="branch" (change)="All_Dashboard()"
+                style="margin-right: 10px;">
+                <option value="0">Select Branch</option>
+                <option *ngFor="let branch of appservice.branch_Rows" [value]="branch.value">{{branch.label}}</option>
+            </select>
+            <select class="date-search" [(ngModel)]="appservice.S_Type" name="Type" (change)="All_Dashboard()"
+                style="margin-right: 10px;">
+                <option value="0">Select Type</option>
+                <option *ngFor="let type of appservice.get_ref('Emp_Type')" [value]="type.label">{{type.label}}</option>
+            </select>
+            <input type="date" class="date-search" [(ngModel)]="appservice.T_Date" name="From_" #From_="ngModel"
+                (change)="All_Dashboard()">
+            <a style="padding-left: 10px; padding-right: 10px;" class="refresh-link" (click)="All_Dashboard()"
+                data-toggle="tooltip" data-placement="bottom" title="Refresh">
+                <i class='bx bx-rotate-left'></i>
+            </a>
+        </div>
+    </div>
+</div>
+
+
+
+<div class="row">
+    <div class="col-md-3 col-sm-6 qcard">
+        <!-- card -->
+        <div class="card card-animate">
+            <div class="lable_txt">Total Employee</div>
+            <div class="Nos_txt">{{data.Total}} Nos</div>
+            <div class="btn_icon blue_IC"><span class="bx bx-user-circle"></span></div>
+            <div class="View_txt" (click)="Veiw_Emp_Attendance('All')">View Details</div>
+        </div><!-- end card -->
+    </div><!-- end col -->
+
+
+    <div class="col-md-3  col-sm-6 qcard">
+        <!-- card -->
+        <div class="card card-animate">
+            <div class="lable_txt">Present</div>
+            <div class="Nos_txt">{{data.Present}} Nos</div>
+            <div class="btn_icon green_IC "><span class="bx bx-user-circle"></span></div>
+            <div class="View_txt" (click)="Veiw_Emp_Attendance('P')">View Details</div>
+        </div><!-- end card -->
+    </div><!-- end col -->
+
+
+    <div class="col-md-3  col-sm-6 qcard">
+        <!-- card -->
+        <div class="card card-animate">
+            <div class="lable_txt">Absent</div>
+            <div class="Nos_txt">{{data.Absent}} Nos</div>
+            <div class="btn_icon red_IC"><span class="bx bx-user-circle"></span></div>
+            <div class="View_txt" (click)="Veiw_Emp_Attendance('A')">View Details</div>
+        </div><!-- end card -->
+    </div><!-- end col -->
+
+
+    <div class="col-md-3   col-sm-6 qcard">
+        <!-- card -->
+        <div class="card card-animate">
+            <div class="lable_txt">leave</div>
+            <div class="Nos_txt">{{data.Leave}} Nos</div>
+            <div class="btn_icon cyan_IC"><span class="bx bx-user-circle"></span></div>
+            <div class="View_txt" (click)="Veiw_Emp_Attendance('L')">View Details</div>
+        </div><!-- end card -->
+    </div><!-- end col -->
+    <div class="col-md-3   col-sm-6 qcard">
+        <!-- card -->
+        <div class="card card-animate">
+            <div class="lable_txt">OD</div>
+            <div class="Nos_txt">{{data.OD}} Nos</div>
+            <div class="btn_icon red_IC"><span class="bx bx-user-circle"></span></div>
+            <div class="View_txt" (click)="Veiw_Emp_Attendance('OD')">View Details</div>
+        </div><!-- end card -->
+    </div><!-- end col -->
+    <div class="col-md-3   col-sm-6 qcard">
+        <!-- card -->
+        <div class="card card-animate">
+            <div class="lable_txt">Late Comers</div>
+            <div class="Nos_txt">{{data.Late_Comers}} Nos</div>
+            <div class="btn_icon green_IC"><span class="bx bx-user-circle"></span></div>
+            <div class="View_txt" (click)="Veiw_Emp_Attendance('Late_Comers')">View Details</div>
+        </div><!-- end card -->
+    </div><!-- end col -->
+    <div class="col-md-3   col-sm-6 qcard">
+        <!-- card -->
+        <div class="card card-animate">
+            <div class="lable_txt">Early Going</div>
+            <div class="Nos_txt">{{data.Early_go}} Nos</div>
+            <div class="btn_icon cyan_IC"><span class="bx bx-user-circle"></span></div>
+            <div class="View_txt" (click)="Veiw_Emp_Attendance('Early_Go')">View Details</div>
+        </div><!-- end card -->
+    </div><!-- end col -->
+    <div class="col-md-3   col-sm-6 qcard">
+        <!-- card -->
+        <div class="card card-animate">
+            <div class="lable_txt">Week Off</div>
+            <div class="Nos_txt">{{data.WeekOff}} Nos</div>
+            <div class="btn_icon cyan_IC"><span class="bx bx-user-circle"></span></div>
+            <div class="View_txt" (click)="Veiw_Emp_Attendance('WeekOff')">View Details</div>
+        </div><!-- end card -->
+    </div>
+    <div class="col-md-3   col-sm-6 qcard">
+        <!-- card -->
+        <div class="card card-animate">
+            <div class="lable_txt">Single Punch</div>
+            <div class="Nos_txt">{{data.Single_Punch || 0}} Nos</div>
+            <div class="btn_icon red_IC"><span class="bx bx-user-circle"></span></div>
+            <div class="View_txt" (click)="Veiw_Emp_Attendance('Single_Punch')">View Details</div>
+        </div><!-- end card -->
+    </div>
+    <div class="col-md-3   col-sm-6 qcard">
+        <!-- card -->
+        <div class="card card-animate">
+            <div class="lable_txt">Overtime</div>
+            <div class="Nos_txt">{{data.Overtime || 0}} Nos</div>
+            <div class="btn_icon green_IC"><span class="bx bx-time-five"></span></div>
+            <div class="View_txt" (click)="Veiw_Emp_Attendance('Overtime')">View Details</div>
+        </div><!-- end card -->
+    </div>
+</div>
+
+
+
+<div class="row m_top-15">
+    <div class="col-md-6 qcard ">
+        <label style="font-weight: 700;
+    font-size: 16px;">Departmentwise Details </label>
+        <div class="table-responsive">
+        <table class="table   " style="background-color: white;">
+
+
+            <tr>
+                <th>#</th>
+                <th>Department</th>
+                <th>Total</th>
+                <th>Present</th>
+                <th>Absent</th>
+                <th>Leave</th>
+            </tr>
+            <tr *ngFor="let data_ of Dept_Rows;let i=index">
+                <td>{{(i+1)}}</td>
+                <td>{{data_.Department}}</td>
+                <td>{{data_.Total}}</td>
+                <td>{{data_.Present}}</td>
+                <td>{{data_.Absent}}</td>
+                <td>{{data_.Leave}}</td>
+            </tr>
+        </table>
+        </div>
+        <label *ngIf="New_Emp_Rows_Count>0" style="font-weight: 700;
+    font-size: 16px;">New Employee Details </label>
+        <div *ngIf="New_Emp_Rows_Count>0" class="table-responsive">
+        <table class="table   " style="background-color: white;">
+
+
+            <tr>
+                <th>#</th>
+                <th>Code</th>
+                <th>Name</th>
+                <th>Contact No</th>
+                <th>Department</th>
+                <th>Designation</th>
+            </tr>
+            <tr *ngFor="let data of New_Emp_Rows;let i=index">
+                <td>{{(i+1)}}</td>
+                <td>{{data.emp_code}}</td>
+                <td>{{data.emp_name}}</td>
+                <td>{{data.emp_contact_no}}</td>
+                <td>{{data.emp_department}}</td>
+                <td>{{data.emp_designation}}</td>
+            </tr>
+        </table>
+        </div>
+
+    </div><!-- end col -->
+
+
+    <div class="col-md-6 qcard">
+
+        <div class="card mb-30">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <h3>Attendance Details </h3>
+
+
+            </div>
+            <div class="card-body">
+                <div id="apex-simple-pie-chart1"></div>
+                <br>
+                <br>
+                <br>
+                <br>
+                <div *ngIf="Status_Rows_Count==0" style="text-align: center;" class="col-sm-12 ">
+                    <img src="../../../assets/img/chart.png" style="max-width: 100%; height: auto;"><br><br>
+                    <div class="chart-empty-text" style="font-size: x-large;color: darkblue;"> <span
+                            style="color: rgb(204, 18, 33);font-style: italic;"> </span> </div>
+
+                </div>
+            </div>
+        </div>
+
+    </div><!-- end col -->
+
+
+
+
+</div>
+
+<div class="row m_top-15">
+    <div class="col-md-12 qcard">
+        <label style="font-weight: 700; font-size: 16px;">Today History</label>
+        <p-table [value]="Daily_Attedance_Details_Rows" [paginator]="true" [rows]="10" [showCurrentPageReport]="true"
+            [rowsPerPageOptions]="[10,25,50]"
+            currentPageReportTemplate="Showing {first} to {last} of {totalRecords} entries"
+            styleClass="p-datatable-gridlines" responsiveLayout="scroll">
+            <ng-template pTemplate="header">
+                <tr style="position: sticky; top: 0px;white-space: pre;">
+                    <th>#</th>
+                    <th [pSortableColumn]="'Code'">Code</th>
+                    <th [pSortableColumn]="'Name'">Name</th>
+                    <th [pSortableColumn]="'Department'">Department</th>
+                    <th [pSortableColumn]="'Intime'">In Time</th>
+                    <th [pSortableColumn]="'Outtime'">Out Time</th>
+                    <th [pSortableColumn]="'WorkMin'">Work Hours</th>
+                    <th [pSortableColumn]="'WorkMin'">Punches</th>
+                    <th [pSortableColumn]="'Status'">Status</th>
+                </tr>
+            </ng-template>
+            <ng-template pTemplate="body" let-rowData let-rowIndex="rowIndex">
+                <tr
+                    [ngStyle]="{'background-color': rowData.Status === 'A' ? '#800000' : '', 'color': rowData.Status === 'A' ? 'white' : ''}">
+                    <td>{{rowIndex+1}}</td>
+                    <td>{{rowData.Code}}</td>
+                    <td>{{rowData.Name}}</td>
+                    <td>{{rowData.Department}}</td>
+                    <td>{{rowData.Intime}}</td>
+                    <td>{{rowData.Outtime}}</td>
+                    <td>{{rowData.WorkMin}}</td>
+                    <td>{{rowData.Punches}}</td>
+                    <td>{{rowData.Status}}</td>
+                </tr>
+            </ng-template>
+        </p-table>
+    </div>
+</div>

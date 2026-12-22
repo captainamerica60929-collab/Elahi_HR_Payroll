@@ -1,0 +1,101 @@
+<div class="row" style="background-color: white;">
+    <div class="Qlayout_1">
+        <div class="Qhead" style="padding: 0px;">
+            <div class="tabs-header border-bottom" style="margin-top: 10px;">
+                <ul>
+                    <li *ngFor="let data of appservice.EPF_Records_Menu"
+                        [className]="appservice.URL_Location == data.Link ? 'active' : ''" class="">
+                        <a (click)="appservice.load_page(data.Link)">{{data.Menu}}</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="content_body">
+            <div class="row" style="padding: 5px;">
+                <div class="col-sm-6">
+                    <table>
+                        <tr>
+                            <td>
+                                Search
+                                <input type="text" (input)="dt.filterGlobal($event.target.value, 'contains')"
+                                    class="form-control" placeholder="Search...">
+                            </td>&nbsp;
+                            <td>
+                                <div>Month </div>
+                                <input type="month" class="form-control " [(ngModel)]="appservice.SelectedMonth"
+                                    name="SelectedMonth" #SelectedMonth="ngModel">
+                            </td>&nbsp;
+                            <td>
+                                <div>.</div>
+                                <button type="button" (click)="getMonthlySalaryDetails()"
+                                    class="btn btn-info">Search</button>
+                            </td>&nbsp;
+                            <td>
+                                <div>.</div>
+                                <button type="button" (click)="exportExcel()" class="btn btn-success">Excel</button>
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div class="Qbody" style="height: calc(100vh - 230px);">
+            <p-table #dt class="table table-striped custom-table" [value]="monthlySalaryDetails" sortMode="multiple"
+                scrollHeight="calc(100vh - 230px)" [scrollable]="true" style="white-space: pre;"
+                [globalFilterFields]="form12Fields">
+                <ng-template pTemplate="header">
+                    <tr style="position: sticky; top: 0px;white-space: pre;">
+                        <th>#</th>
+                        <th [pSortableColumn]="'EmployeeCode'">Employee Code</th>
+                        <th [pSortableColumn]="'EmployeeName'">Employee Name</th>
+                        <th [pSortableColumn]="'PFNumber'">PF Number</th>
+                        <th [pSortableColumn]="'ESINumber'">ESI Number</th>
+                        <th [pSortableColumn]="'UANNumber'">UAN Number</th>
+                        <th [pSortableColumn]="'WageMonth'">Wage Month</th>
+                        <th [pSortableColumn]="'GrossWages'">Gross Wages</th>
+                        <th [pSortableColumn]="'EmployeePFContribution'">Employee PF Contribution</th>
+                        <th [pSortableColumn]="'EmployerPFContribution'">Employer PF Contribution</th>
+                        <th [pSortableColumn]="'TotalContributions'">Total Contributions</th>
+                        <th [pSortableColumn]="'DateOfPayment'">Date of Payment</th>
+                        <th [pSortableColumn]="'Department'">Department</th>
+                        <th [pSortableColumn]="'Designation'">Designation</th>
+                        <th [pSortableColumn]="'BankName'">Bank Name</th>
+                        <th [pSortableColumn]="'BankAccountNumber'">Bank Account Number</th>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="body" let-rowData let-rowIndex="rowIndex">
+                    <tr>
+                        <td>{{rowIndex + 1}}</td>
+                        <td>{{rowData.EmployeeCode}}</td>
+                        <td>{{rowData.EmployeeName}}</td>
+                        <td>{{rowData.PFNumber}}</td>
+                        <td>{{rowData.ESINumber}}</td>
+                        <td>{{rowData.UANNumber}}</td>
+                        <td>{{rowData.WageMonth}}</td>
+                        <td class="text-right">{{rowData.GrossWages | number:'1.2-2'}}</td>
+                        <td class="text-right">{{rowData.EmployeePFContribution | number:'1.2-2'}}</td>
+                        <td class="text-right">{{rowData.EmployerPFContribution | number:'1.2-2'}}</td>
+                        <td class="text-right">{{rowData.TotalContributions | number:'1.2-2'}}</td>
+                        <td>{{rowData.DateOfPayment | date:'shortDate'}}</td>
+                        <td>{{rowData.Department}}</td>
+                        <td>{{rowData.Designation}}</td>
+                        <td>{{rowData.BankName}}</td>
+                        <td>{{rowData.BankAccountNumber}}</td>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="footer">
+                    <tr class="tfoot" style="font-weight: bold;">
+                        <td colspan="7" style="text-align: right;">Total</td>
+                        <td class="text-right">{{totals.GrossWages | number:'1.2-2'}}</td>
+                        <td class="text-right">{{totals.EmployeePFContribution | number:'1.2-2'}}</td>
+                        <td class="text-right">{{totals.EmployerPFContribution | number:'1.2-2'}}</td>
+                        <td class="text-right">{{totals.TotalContributions | number:'1.2-2'}}</td>
+                        <td colspan="5"></td>
+                    </tr>
+                </ng-template>
+            </p-table>
+        </div>
+    </div>
+</div>

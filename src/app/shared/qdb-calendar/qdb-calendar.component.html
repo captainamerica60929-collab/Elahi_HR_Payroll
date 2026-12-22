@@ -1,0 +1,25 @@
+<div class="qb-container">
+    <div class="qb-header">
+        <h1 id="qb-header-title">Calendar</h1>
+    </div>
+
+    <div class="qb-calendar" id="qb-calendar">
+        <div class="qb-day-header" *ngFor="let day of daysOfWeek">{{ day }}</div>
+        <div *ngFor="let day of calendarDays" class="qb-day" [class.empty]="!day.date">
+            <span *ngIf="day.date">{{ day.date }}</span>
+            <div *ngIf="day.status" class="qb-status" [ngClass]="{'qb-present': day.status === 'P', 'qb-absent': day.status === 'A'}"></div>
+        </div>
+    </div>
+
+    <div class="legend">
+        <div class="legend-item">
+            <div class="status qb-present"></div>
+            <span>Present: ({{ presentCount }})</span>
+        </div>
+        <div class="legend-item">
+            <div class="status qb-absent"></div>
+            <span>Absent: ({{ absentCount }})</span>
+        </div>
+    </div>
+    
+</div>

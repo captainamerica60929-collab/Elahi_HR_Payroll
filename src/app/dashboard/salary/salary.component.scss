@@ -1,0 +1,265 @@
+.qdb_Box {
+
+    border: 1px solid rgb(211, 206, 206);
+    padding: 15px;
+    background-color: white;
+    border-radius: 20px;
+    width: 100%;
+    margin-bottom: 10px;
+
+    .b_knob {
+        position: absolute;
+        right: 10px;
+        margin-top: 10px;
+    }
+
+    .purple_box {
+        background-color: #f3eefe;
+    }
+
+
+    .blue_box {
+        background-color: #eef4fe;
+    }
+
+    .orange_box {
+        background-color: #f3eefe;
+        padding-right: 10x;
+    }
+
+
+
+    .qbox {
+        //background-color: #f3eefe;
+
+        border-radius: 15px;
+
+
+        .box-head {
+            text-transform: uppercase;
+            font-size: 15px;
+            font-weight: 600;
+            padding: 15px;
+        }
+
+        .box-value {
+            text-transform: uppercase;
+            font-size: 20px;
+            font-weight: 800;
+            margin-top: -10px;
+            padding: 15px;
+        }
+    }
+
+
+
+    .pr-0 {
+        padding-right: 0px;
+    }
+}
+
+
+.qbox_dark {
+    background-color: #135cca;
+    border-radius: 15px;
+    padding: 15px;
+
+    width: 100%;
+    overflow-x: auto;
+
+    &::-webkit-scrollbar-thumb {
+        background: #135cca;
+        border-radius: 10px !important;
+    }
+
+    &::-webkit-scrollbar-thumb:hover {
+        background: #135cca;
+    }
+
+    &::-webkit-scrollbar-track {
+        background: #135cca;
+        border-left: 1px solid transparent;
+        border-radius: 15px !important;
+    }
+
+    &::-webkit-scrollbar {
+        width: 2px;
+    }
+
+    .qhead_text {
+        color: white;
+        font-weight: 600;
+        font-size: 15px;
+        margin-top: -10px;
+        line-height: 40px;
+        position: absolute;
+
+
+    }
+
+    .qbox_cell {
+        display: table-cell;
+
+        padding-top: 30px;
+
+        .birth_box {
+
+            min-width: 165px;
+
+            margin-right: 10px;
+            background-color: white;
+            border-radius: 20px;
+            padding: 15px;
+
+            text-align: center;
+
+            .img {
+                width: 80px;
+                border-radius: 50%;
+            }
+
+            .B_desgnation {
+                color: #2a2a2a;
+                font-size: 10px;
+                margin-bottom: 15px;
+            }
+
+            .B_name {
+                color: black;
+                font-weight: 700;
+                margin-top: 10px;
+            }
+
+            .B_text {
+                text-transform: uppercase;
+
+            }
+
+            .B_age {
+                color: green;
+                font-size: 10px;
+
+            }
+        }
+
+    }
+}
+
+
+.qpanel {
+
+    // .qhead {}
+
+    .qp_body {
+        width: 100%;
+        padding: 10px;
+        background-color: #eef4fe;
+        border-radius: 10px;
+
+        display: inline-flex;
+
+        .left_text {
+            line-height: 35px;
+        }
+
+
+        .right_text {
+
+            padding-left: 20px;
+            .vertical-line{
+              width: 3px;
+               margin-left: -10px;
+               height: 35px;
+               background-color: #135cca;
+               
+                position: absolute;
+              }
+
+
+            .txt_head {
+
+                font-weight: 700px;
+                color: #0f0e0e;
+            }
+
+            .txt_Mute {
+                font-weight: 500px;
+                color: #302e2e;
+                font-size: 12px;
+            }
+        }
+    }
+}
+
+
+
+.qtable_Panel {
+    background-color: #f4f5f7;
+    border-radius: 10px;
+    margin-top: 10px;
+    width: 100%;
+    overflow-x: auto;
+
+    .qt_head {
+        color: #2f3237;
+        font-weight: 600;
+        font-size: 15px;
+        
+        line-height: 35px;
+        
+
+
+    }
+
+}
+
+
+
+.nomargin {
+    margin-right: 0px !important;
+    margin-left: 0px !important;
+}
+
+
+@media(width<=720px) {
+
+    .qdb_Box {
+        border: none;
+        padding: 10px !important;
+        border-radius: 0px;
+
+        .box-green {
+            border-radius: 10px;
+        }
+
+        .pr-0 {
+            padding-right: 15px !important;
+            margin-bottom: 10px;
+        }
+
+        .mpr-10 {
+            padding-right: 15px !important;
+        }
+
+        .b_knob {
+            right: 20px;
+        }
+    }
+
+    .pr-0 {
+        padding-right: 15px !important;
+        margin-bottom: 10px;
+    }
+
+
+
+
+    .mnopad {
+        padding: 0px;
+    }
+
+    .mr-pad-10 {
+        padding-right: 10px !important;
+    }
+
+}

@@ -1,0 +1,38 @@
+
+<div class="row">
+    <div class="d_header">
+        <div class="d_head_text">Profile</div>
+        <div class="Right_Area">
+          <input type="month" class="date-search" [(ngModel)]="appservice.SelectedMonth"
+                                  name="SelectedMonth" #SelectedMonth="ngModel"(change)="get_Emp_Calender_Details()">
+           
+            <a style="padding-left: 10px; padding-right: 10px;" 
+               class="refresh-link" (click)="get_Emp_Calender_Details()"
+               data-toggle="tooltip" 
+               data-placement="bottom" 
+               title="Refresh">
+                <i class='bx bx-rotate-left'></i>
+            </a>
+        </div>
+    </div>
+  </div>
+  <div *ngIf="Employee_Card_Rows.length > 0">
+      <qdb-emp-card
+        *ngFor="let employee of Employee_Card_Rows"
+        [name]="employee.name"
+        [phone]="employee.phone"
+        [department]="employee.department"
+        [designation]="employee.designation"
+        [photoUrl]="employee.photoUrl"
+        [cardWidth]="employee.cardWidth">
+      </qdb-emp-card>
+    </div>
+    
+  
+  
+  <app-qdb-calendar [inputData]="Employee_Calender_Rows"  [cardWidth]="'400px'"></app-qdb-calendar>
+  
+  
+  
+  
+  

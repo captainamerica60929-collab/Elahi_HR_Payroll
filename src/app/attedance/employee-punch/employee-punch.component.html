@@ -1,0 +1,153 @@
+<div class="row" style="background-color: white;padding: 10px;">
+    <div class="Qlayout_1">
+        <div class="Qhead">
+            <div class="left_text">
+                <span (click)="appservice.back()" class="bx bx-left-arrow-alt arrow mshow"> </span>
+                <span> Employee Punch Details</span>
+            </div>
+            <div class="right_text ">
+                <a (click)="appservice.back()" class="x mhide"> <b>X</b>
+                </a>
+            </div>
+        </div>
+
+        <div class="col-md-12 " style="padding: 5px; background-color: white;">
+            <div class="content_body">
+                <tr>
+                     <td>
+  <div>Branch</div>
+  <select class="form-control" 
+          style="width:100%; height:38px;" 
+          [(ngModel)]="appservice.filter_branch" 
+          name="filter_branch" #filter_branch="ngModel"(change)="get_Employee_Details()">
+    <option value="0">All</option>
+    <option *ngFor="let data of appservice.branch_Rows" [value]="data.value">
+      {{data.label}}
+    </option>
+  </select>
+</td>
+ <td>
+                        Department 
+                        <p-dropdown [options]="appservice.get_ref('Department')"
+                            [(ngModel)]="Department" (onChange)="get_Employee_Details_on_Department_Change()" [style]="{'width':'100%'}" name="Emp_Code"
+                             filter="true" placeholder="Choose Department" 
+    >
+                            <ng-template let-item pTemplate="selectedItem">
+                                <span>{{item.label}}</span>
+                            </ng-template>
+                            <ng-template let-car pTemplate="item">
+                                <div class="ui-helper-clearfix" style="position: relative;height: 25px;">
+                                    <div>{{car.label}}</div>
+                                </div>
+                            </ng-template>
+
+                        </p-dropdown>
+
+                    </td>&nbsp;
+
+                    <td>
+                        Employee Name
+                        <p-dropdown [options]="Employee_Details_Row"
+                            [(ngModel)]="appservice.S_Employee_Code" [style]="{'width':'100%'}" name="Emp_Code"
+                            #Emp_Code="ngModel" filter="true" placeholder="Choose Employee Name">
+                            <ng-template let-item pTemplate="selectedItem">
+                                <span>{{item.label}}</span>
+                            </ng-template>
+                            <ng-template let-car pTemplate="item">
+                                <div class="ui-helper-clearfix" style="position: relative;height: 25px;">
+                                    <div>{{car.label}}</div>
+                                </div>
+                            </ng-template>
+
+                        </p-dropdown>
+
+                    </td>&nbsp;
+
+
+
+                    <td>
+
+                        <div>Month </div>
+                        <p-calendar [defaultDate]="T_Date" [(ngModel)]="T_Date" view="month" dateFormat="mm/yy"
+                            [readonlyInput]="true"></p-calendar>
+                    </td>
+              &nbsp;
+
+                    <td>
+                        <div>&nbsp; </div>
+                        <button style="height: 40px;" (click)="get_Emp_Punch_Details()"
+                            class="btn btn-success  rounded-pill">
+                            <i class='bx bx-search'></i>
+                            Search </button>
+                    </td>
+                    <td>
+                        <div>&nbsp; </div>
+                        <button style="height: 40px;" (click)="Print_PDF()"
+                            class="btn btn-danger  rounded-pill">
+                            <i class='bx bx-printer'></i>
+                            Print PDF-1 </button>
+                    </td>
+                    <td>
+                        <div>&nbsp; </div>
+                        <button style="height: 40px;" (click)="Print_Monthly_Slip()"
+                            class="btn btn-danger  rounded-pill">
+                            <i class='bx bx-printer'></i>
+                            Print PDF-2 </button>
+                    </td>&nbsp;
+
+                </tr>
+
+
+            </div>
+        </div>
+        <div class="Qbody" style="height: calc(100vh - 260px);">
+
+            <p-table #dt class="table " [value]="Employee_Punch_Rows" 
+                style="white-space: pre;" selectionMode="single">
+                <ng-template pTemplate="header">
+                    <tr >
+                        <th>#</th>
+                        <th [pSortableColumn]="'Date'">Date</th>
+                        <th [pSortableColumn]="'Punches'">Punches</th>
+                        <th [pSortableColumn]="'WorkMin'">Work Hours</th>
+                        <th [pSortableColumn]="'am_intime'">In Time</th>
+                        <th [pSortableColumn]="'am_outtime'">Out Time</th>
+                        <th [pSortableColumn]="'Status'">Status</th>
+
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="body" let-rowData let-rowIndex="rowIndex">
+                    <tr>
+                        <td>{{rowIndex+1}}</td>
+                        <td>{{rowData.Date}}</td>
+                        <td>{{rowData.Punches}}</td>
+                        <td>{{rowData.Hours}}:{{rowData.Minutes}}</td>
+                        <td>{{rowData.am_intime}}</td>
+                        <td>{{rowData.am_outtime}}</td>
+                        <td [ngClass]="appservice.getcolor(rowData.Status)"
+                        >{{rowData.Status}}</td>
+
+                    </tr>
+                </ng-template>
+            </p-table>
+
+
+
+
+        </div>
+        <div class="Qfooter">
+            Total Items : {{appservice.length_of(dt)}}
+            <div style="position: absolute;
+            right: 10px;
+            top: 8px;">
+
+                <td let *ngFor="let data of Summary_Row" style="padding-left: 10px; padding-right: 10px;"  [ngClass]="appservice.getcolor(data.Status)">
+                   <span  >{{data.Status}} :</span> <span> {{data.Qty}}</span>
+                </td>
+            </div>
+        </div>
+
+    </div>
+
+
+</div>

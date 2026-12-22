@@ -1,0 +1,116 @@
+<div class="row">
+    <div class="col-md-12 nopad">
+        <div class="col-md-12 nopad mobile_hide">
+            <div class="w_79" style="position: fixed;z-index: 99; ">
+                <div class="tabs-header border-bottom">
+                    <ul>
+                        <li *ngFor="let data of appservice.Labour_Records_Menu"
+                            [className]="appservice.URL_Location==data.Link ? 'active' : ''" class=""> <a
+                                (click)="appservice.load_page(data.Link)">{{data.Menu}}</a></li>
+                    </ul>
+                </div>
+                <div class="right-corner">
+                    <div class="dropdown" style="display: inline-flex;">
+                        <a class="dropdown-toggle  serch_icon   mshow" data-toggle="tooltip" data-placement="bottom"
+                            title="search">
+                            <i style="font-size: 20px;" class='bx bx-search'></i>
+                        </a>
+                        <button class="dropdown-toggle" type="button" data-toggle="dropdown" title="more"
+                            aria-haspopup="true" aria-expanded="false">
+                            <i class='bx bx-filter'></i>
+                        </button>
+                        <div class="dropdown-menu" style="width: 325px;">
+                            <div style="background-color: teal; color: white; width: 100%; ">
+                                &nbsp;&nbsp;Search</div>
+                            <table>
+                                <tr>
+                                    <td style="width: 80px;">From </td>
+                                    <td>
+                                        <input type="date" class="form-control form-control-sm"
+                                            [(ngModel)]="appservice.S_From" name="From_" #From_="ngModel">
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td style="width: 80px;">To </td>
+                                    <td>
+                                        <input type="date" class="area form-control form-control-sm"
+                                            [(ngModel)]="appservice.S_To" name="To_" #To_="ngModel">
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td> </td>
+                                    <td><button type="button" (click)="get_Daily_Attedance_Details()"
+                                            class="btn btn-info btn-sm">Search</button> &nbsp;
+                                        <button type="button" (click)="export_excel()"
+                                            class="btn btn-info btn-sm">Excel</button>
+                                    </td>
+                                </tr>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-12 nopad">
+            <div class="spin_block" *ngIf="appservice.isload">
+                <div class="d-flex justify-content-center">
+                    <div class="spinner-border text-primary" role="status">
+                        <span class="sr-only">Loading...</span>
+                    </div>
+                </div>
+            </div>
+            <div class="search-bar_Ext mhide  show_bar " style="right: 50px;">
+                <li class="bx bx-left-arrow-alt mshow  search_back"></li>
+                <input type="text" (input)="dt.filterGlobal($event.target.value, 'contains')"
+                    class="search-form-control text" placeholder="Search...">
+            </div>
+            <div class="scrl" style="overflow: auto; height: calc(100vh - 150px); margin-top:45px;white-space: pre;">
+                <p-table #dt class="table table-striped custom-table" [value]="Daily_Attedance_Details_Rows"
+                    style="white-space: pre;" selectionMode="single" [globalFilterFields]="Daily_Attedance_Details_GF">
+                    <ng-template pTemplate="header">
+                        <tr style="position: sticky; top: 0px;white-space: pre;">
+                            <th>#</th>
+                            <th [pSortableColumn]="'Code'">Code</th>
+                            <th [pSortableColumn]="'Name'">Name</th>
+                            <th [pSortableColumn]="'Department'">Department</th>
+                            <th [pSortableColumn]="'Intime'">In Time</th>
+                            <th [pSortableColumn]="'Outtime'">Out Time</th>
+                            <th [pSortableColumn]="'WorkMin'">Work Hours</th>
+                            <th [pSortableColumn]="'WorkMin'">Punches</th>
+                            <th [pSortableColumn]="'Status'">Status</th>
+                        </tr>
+                    </ng-template>
+                    <ng-template pTemplate="body" let-rowData let-rowIndex="rowIndex">
+                        <tr>
+                            <td>{{rowIndex+1}}</td>
+                            <td>{{rowData.Code}}</td>
+                            <td>{{rowData.Name}}</td>
+                            <td>{{rowData.Department}}</td>
+                            <td>{{rowData.Intime}}</td>
+                            <td>{{rowData.Outtime}}</td>
+                            <td>{{rowData.WorkMin}}</td>
+                            <td>{{rowData.Punches}}</td>
+                            <td>{{rowData.Status}}</td>
+                        </tr>
+                    </ng-template>
+                </p-table>
+            </div>
+        </div>
+        <div class="col-md-12 nopad">
+            <div class="w_79" style="  bottom: 0;
+                  font-weight: 700;
+                  color: #333333;
+                  background-color: #f4f4f4;
+                  padding: 0.571em 0.857em;
+                  position: fixed;
+                  bottom: 0;                                
+                  border: 1px solid #c8c8c8;">
+                <table style="width: 100%;">
+                    <tr>
+                        <td style="color: darkslategray;">Total Visitor : {{appservice.length_of(dt)}} </td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>

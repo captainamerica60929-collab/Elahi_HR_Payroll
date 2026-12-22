@@ -1,0 +1,155 @@
+<div class="row">
+    <div class="Qlayout_1">
+        <div class="Qhead">
+            <div class="left_text">
+                <span (click)="appservice.back()" class="bx bx-left-arrow-alt arrow mshow"> </span>
+                <span>Daily Attendance Details</span>
+            </div>
+            <div class="right_text ">
+                <div class="dropdown" style="display: inline-flex;">
+                    <input type="text" (input)="dt.filterGlobal($event.target.value, 'contains')" class="G_Search"
+                        placeholder="Search...">
+
+                    <button class="dropdown-toggle" type="button" data-toggle="dropdown" title="more"
+                        aria-haspopup="true" aria-expanded="false">
+                        <i class='bx bx-filter m_white'></i>
+                    </button>
+                    <div class="dropdown-menu Search_Panel " style="width: 325px;">
+                        <div class="Filter_Bar">
+                            &nbsp;&nbsp;Search</div>
+                        <table>
+                            <tr>
+                                <td style="width: 80px;">Date </td>
+                                <td>
+                                    <input type="date" class="form-control form-control-sm"
+                                        [(ngModel)]="appservice.T_Date" name="From_" #From_="ngModel">
+                                </td>
+                            </tr>
+                            <tr>
+                                <td style="width: 80px;">Type</td>
+                                <td>
+                                    <select type="text" class="area form-control form-control-sm"
+                                        [(ngModel)]="appservice.S_Type" name="Type" #Type="ngModel">
+                                        <option value="0">All</option>
+                                        <option *ngFor="let data of appservice.get_ref('Emp_Type') "
+                                            [value]="data.label">
+                                            {{data.label}}</option>
+                                    </select>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td style="width: 80px;">Branch</td>
+                                <td>
+                                    <select type="date" class="area form-control form-control-sm"
+                                        [(ngModel)]="appservice.filter_branch" name="filter_branch"
+                                        #filter_branch="ngModel">
+                                        <option value="0">All</option>
+                                        <option *ngFor="let data of appservice.branch_Rows" [value]="data.value">
+                                            {{data.label}}</option>
+                                    </select>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td style="width: 80px;">Department</td>
+                                <td>
+                                    <select type="date" class="area form-control form-control-sm"
+                                        [(ngModel)]="appservice.S_Department" name="Department" #Department="ngModel">
+                                        <option value="All">All</option>
+                                        <option *ngFor="let data of appservice.get_ref('Department') "
+                                            [value]="data.value">
+                                            {{data.label}}</option>
+                                    </select>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td style="width: 80px;">Shift</td>
+                                <td>
+                                    <select type="date" class="area form-control form-control-sm"
+                                        [(ngModel)]="appservice.Shift" name="Shift" #Shift="ngModel">
+                                        <option value="All">All</option>
+                                        <option *ngFor="let data of appservice.get_ref('Shift') " [value]="data.value">
+                                            {{data.label}}</option>
+                                    </select>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td> </td>
+                                <td><button type="button" (click)="get_Daily_Attedance_Details()"
+                                        class="btn btn-info btn-sm">Search</button>&nbsp;
+                                    <button type="button" (click)="export_excel_()"
+                                        class="btn btn-info btn-sm">Excel</button>
+                                </td>
+                            </tr>
+                        </table>
+                        <div class="search_Footer border-top" style="color: green;">
+                            <div (click)="export_excel(dt)" class="buttons">
+                                <span>
+                                    <li class="bx bx-download"></li>
+                                </span>
+                                <span> Export Excel</span>
+
+                            </div>
+
+
+                            <div (click)="export_pdf(dt)" class="buttons " style="color: red;">
+                                <span>
+                                    <li class="bx bx-download"></li>
+                                </span>
+                                <span> Export PDF</span>
+
+                            </div>
+
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="Qbody">
+            <div class="spin_block" *ngIf="appservice.isload">
+                <div class="d-flex justify-content-center">
+                    <div class="spinner-border text-primary" role="status">
+                        <span class="sr-only">Loading...</span>
+                    </div>
+                </div>
+            </div>
+            <p-table #dt class="table table-striped custom-table" [value]="Daily_Attedance_Details_Rows"
+                style="white-space: pre;" selectionMode="single" [globalFilterFields]="Daily_Attedance_Details_GF">
+                <ng-template pTemplate="header">
+                    <tr style="position: sticky; top: 0px;white-space: pre;">
+                        <th>#</th>
+                        <th [pSortableColumn]="'Code'">Code</th>
+                        <th [pSortableColumn]="'Name'">Name</th>
+                        <th [pSortableColumn]="'Department'">Department</th>
+
+                        <th [pSortableColumn]="'Intime'">In Time</th>
+                        <th [pSortableColumn]="'Outtime'">Out Time</th>
+                        <th [pSortableColumn]="'WorkMin'">Work Hours</th>
+                        <th [pSortableColumn]="'WorkMin'">Punches</th>
+                        <th [pSortableColumn]="'Status'">Status</th>
+
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="body" let-rowData let-rowIndex="rowIndex">
+                    <tr>
+                        <td>{{rowIndex+1}}</td>
+                        <td>{{rowData.Code}}</td>
+                        <td>{{rowData.Name}}</td>
+                        <td>{{rowData.Department}}</td>
+                        <td>{{rowData.Intime}}</td>
+                        <td>{{rowData.Outtime}}</td>
+                        <td>{{rowData.WorkMin}}</td>
+                        <td>{{rowData.Punches}}</td>
+
+
+                        <td [ngClass]="appservice.getcolor(rowData.Status)">{{rowData.Status}}</td>
+
+                    </tr>
+                </ng-template>
+            </p-table>
+        </div>
+        <div class="Qfooter">
+            Total Items : {{appservice.length_of(dt)}}
+        </div>
+    </div>
+</div>

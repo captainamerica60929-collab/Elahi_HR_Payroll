@@ -1,0 +1,287 @@
+<div class="row">
+  <div class="Qlayout_1">
+    <div class="Qhead">
+      <div class="left_text">
+        <span (click)="appservice.back()" class="bx bx-left-arrow-alt arrow mshow"></span>
+        <span>Employee Yearly Report</span>
+      </div>
+      <div class="right_text no-print">
+        <a (click)="appservice.back()" class="x mhide"><b>X</b></a>
+      </div>
+    </div>
+
+    <!-- Filter Bar -->
+    <div class="filter-panel px-3 py-2 border-bottom bg-light no-print">
+      <div class="form-row align-items-end">
+        <div class="col-lg-2 col-md-3 col-sm-6 form-group mb-2">
+          <label class="filter-label mb-1">Branch</label>
+          <select class="form-control form-control-sm" [(ngModel)]="selectedBranch" name="selectedBranch"
+                  (change)="applyEmployeeFilters()">
+            <option value="0">All Branches</option>
+            <option *ngFor="let b of appservice.branch_Rows" [value]="b.value">{{b.label}}</option>
+          </select>
+        </div>
+
+        <div class="col-lg-2 col-md-3 col-sm-6 form-group mb-2">
+          <label class="filter-label mb-1">Employee Type</label>
+          <select class="form-control form-control-sm" [(ngModel)]="selectedEmpType" name="selectedEmpType"
+                  (change)="applyEmployeeFilters()">
+            <option *ngFor="let opt of empTypeOptions" [value]="opt.value">{{opt.label}}</option>
+          </select>
+        </div>
+
+        <div class="col-lg-3 col-md-4 col-sm-12 form-group mb-2">
+          <label class="filter-label mb-1">Employee <span class="text-danger">*</span></label>
+          <p-dropdown [options]="Employee_Details_Row" [(ngModel)]="selectedEmployee"
+                      (onChange)="onEmployeeChange()" [style]="{'width':'100%'}" filter="true"
+                      placeholder="Search Employee Code or Name">
+          </p-dropdown>
+        </div>
+
+        <div class="col-lg-1 col-md-2 col-sm-6 form-group mb-2">
+          <label class="filter-label mb-1">Year <span class="text-danger">*</span></label>
+          <select class="form-control form-control-sm" [(ngModel)]="selectedYear" name="selectedYear">
+            <option *ngFor="let y of yearOptions" [value]="y.value">{{y.label}}</option>
+          </select>
+        </div>
+
+        <div class="col-lg-4 col-md-12 col-sm-6 form-group mb-2 d-flex flex-wrap align-items-end justify-content-lg-end">
+          <button type="button" (click)="searchReport()" class="btn btn-info btn-sm mr-1 mb-1">
+            <i class="bx bx-search"></i> Search
+          </button>
+          <button type="button" (click)="resetFilters()" class="btn btn-secondary btn-sm mr-1 mb-1">
+            <i class="bx bx-reset"></i> Reset
+          </button>
+          <button type="button" (click)="exportExcel()" class="btn btn-success btn-sm mr-1 mb-1" [disabled]="!headerInfo">
+            <i class="bx bx-download"></i> Excel
+          </button>
+          <button type="button" (click)="exportWithDailyDetails()" class="btn btn-primary btn-sm mr-1 mb-1"
+                  [disabled]="!headerInfo || exportingDaily">
+            <span *ngIf="exportingDaily" class="spinner-border spinner-border-sm mr-1"></span>
+            <i *ngIf="!exportingDaily" class="bx bx-spreadsheet"></i> Daily Excel
+          </button>
+          <button type="button" (click)="printReport()" class="btn btn-outline-dark btn-sm mb-1" [disabled]="!headerInfo">
+            <i class="bx bx-printer"></i> Print
+          </button>
+        </div>
+      </div>
+
+      <div *ngIf="validationError" class="alert alert-danger py-1 px-2 mt-1 mb-0 small">
+        <i class="bx bx-error-circle mr-1"></i> {{validationError}}
+      </div>
+    </div>
+
+    <!-- Body -->
+    <div class="Qbody p-3" style="height: calc(100vh - 195px); overflow-y: auto; display: block;">
+      <div class="d-none d-print-block mb-2 border-bottom pb-1">
+        <h5 class="mb-0 font-weight-bold">Employee Yearly Attendance Report - {{selectedYear}}</h5>
+      </div>
+
+      <!-- Loading -->
+      <div *ngIf="appservice.isload" class="text-center py-5">
+        <div class="spinner-border text-info" role="status"></div>
+        <p class="text-muted mt-2">Loading Yearly Summary...</p>
+      </div>
+
+      <!-- Initial Prompt -->
+      <div *ngIf="!appservice.isload && !hasSearched" class="text-center py-5 text-muted">
+        <i class="bx bx-calendar" style="font-size: 3rem;"></i>
+        <p class="mt-2">Select an employee and year, then click <strong>Search</strong>.</p>
+      </div>
+
+      <ng-container *ngIf="!appservice.isload && headerInfo">
+        <!-- Employee Header Card -->
+        <div class="card shadow-sm mb-3">
+          <div class="card-body py-2 px-3">
+            <div class="row small">
+              <div class="col-md-3 col-sm-6 mb-1"><strong>Code:</strong> {{headerInfo.emp_code}}</div>
+              <div class="col-md-3 col-sm-6 mb-1"><strong>Name:</strong> {{headerInfo.emp_name}}</div>
+              <div class="col-md-3 col-sm-6 mb-1"><strong>Department:</strong> {{headerInfo.emp_department}}</div>
+              <div class="col-md-3 col-sm-6 mb-1"><strong>Designation:</strong> {{headerInfo.emp_designation}}</div>
+              <div class="col-md-3 col-sm-6 mb-1"><strong>Branch:</strong> {{headerInfo.branch}}</div>
+              <div class="col-md-3 col-sm-6 mb-1"><strong>Category / Type:</strong> {{headerInfo.emp_category}} / {{headerInfo.emp_type}}</div>
+              <div class="col-md-3 col-sm-6 mb-1"><strong>Joining Date:</strong> {{headerInfo.joining_date}}</div>
+              <div class="col-md-3 col-sm-6 mb-1">
+                <strong>Status:</strong>
+                <span class="badge ml-1" [ngClass]="headerInfo.emp_status === 'Active' ? 'badge-success' : 'badge-secondary'">
+                  {{headerInfo.emp_status}}
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- No Attendance Notice -->
+        <div *ngIf="headerInfo.has_attendance === false || headerInfo.has_attendance === 0" class="alert alert-warning py-2 small">
+          <i class="bx bx-info-circle mr-1"></i> No attendance records found for <strong>{{headerInfo.emp_name}}</strong> in <strong>{{selectedYear}}</strong>.
+        </div>
+
+        <!-- Month-wise Summary Table -->
+        <div class="table-responsive mb-3">
+          <table class="table table-sm table-bordered table-hover custom-table mb-0">
+            <thead class="thead-dark text-center">
+              <tr>
+                <th>Month</th>
+                <th>Work Days</th>
+                <th>Present</th>
+                <th>Absent</th>
+                <th>CL</th>
+                <th>EL</th>
+                <th>LOP</th>
+                <th>OD</th>
+                <th>COF</th>
+                <th>Other</th>
+                <th>Holidays</th>
+                <th>Week-Offs</th>
+                <th>Late (Days / Mins)</th>
+                <th>Early-Go Mins</th>
+                <th>Work Hours</th>
+                <th>OT Hours</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let r of monthRows"
+                  (click)="onMonthClick(r)"
+                  [class.clickable-row]="r.IsFuture === 0"
+                  [class.table-active]="selectedMonthNo === r.MonthNo"
+                  [class.text-muted]="r.IsFuture === 1">
+                <td>
+                  <strong>{{r.MonthName}}</strong>
+                  <i *ngIf="r.IsFuture === 0" class="bx bx-chevron-right small ml-1 no-print"></i>
+                </td>
+                <ng-container *ngIf="r.IsFuture === 1">
+                  <td colspan="15" class="text-center text-muted small">-</td>
+                </ng-container>
+                <ng-container *ngIf="r.IsFuture === 0">
+                  <td class="text-right">{{r.Working_Days}}</td>
+                  <td class="text-right font-weight-bold text-success">{{r.Present | number:'1.1-2'}}</td>
+                  <td class="text-right" [ngClass]="{'text-danger font-weight-bold': r.Absent > 0}">{{r.Absent | number:'1.1-2'}}</td>
+                  <td class="text-right">{{r.CL | number:'1.1-2'}}</td>
+                  <td class="text-right">{{r.EL | number:'1.1-2'}}</td>
+                  <td class="text-right">{{r.LOP | number:'1.1-2'}}</td>
+                  <td class="text-right">{{r.OD | number:'1.1-2'}}</td>
+                  <td class="text-right">{{r.COF | number:'1.1-2'}}</td>
+                  <td class="text-right">{{r.Other_Leave | number:'1.1-2'}}</td>
+                  <td class="text-right">{{r.Holidays}}</td>
+                  <td class="text-right">{{r.Week_Offs}}</td>
+                  <td class="text-right">{{r.Late_Days}} / {{r.Late_Minutes}}</td>
+                  <td class="text-right">{{r.Early_Go_Minutes}}</td>
+                  <td class="text-right">{{formatWorkHours(r.Total_Work_Min)}}</td>
+                  <td class="text-right font-weight-bold text-primary">{{r.OT_Hours | number:'1.2-2'}}</td>
+                </ng-container>
+              </tr>
+            </tbody>
+            <tfoot>
+              <tr class="table-secondary font-weight-bold">
+                <td>Total</td>
+                <td class="text-right">{{totals.Working_Days}}</td>
+                <td class="text-right text-success">{{totals.Present | number:'1.1-2'}}</td>
+                <td class="text-right text-danger">{{totals.Absent | number:'1.1-2'}}</td>
+                <td class="text-right">{{totals.CL | number:'1.1-2'}}</td>
+                <td class="text-right">{{totals.EL | number:'1.1-2'}}</td>
+                <td class="text-right">{{totals.LOP | number:'1.1-2'}}</td>
+                <td class="text-right">{{totals.OD | number:'1.1-2'}}</td>
+                <td class="text-right">{{totals.COF | number:'1.1-2'}}</td>
+                <td class="text-right">{{totals.Other_Leave | number:'1.1-2'}}</td>
+                <td class="text-right">{{totals.Holidays}}</td>
+                <td class="text-right">{{totals.Week_Offs}}</td>
+                <td class="text-right">{{totals.Late_Days}} / {{totals.Late_Minutes}}</td>
+                <td class="text-right">{{totals.Early_Go_Minutes}}</td>
+                <td class="text-right">{{formatWorkHours(totals.Total_Work_Min)}}</td>
+                <td class="text-right text-primary">{{totals.OT_Hours | number:'1.2-2'}}</td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+
+        <!-- Leave Balance Block -->
+        <div *ngIf="balanceInfo" class="card shadow-sm mb-3" style="max-width: 480px;">
+          <div class="card-header py-1 px-3 bg-light font-weight-bold small">
+            Leave Balance ({{selectedYear}})
+          </div>
+          <div class="card-body p-0">
+            <table class="table table-sm table-bordered mb-0 small text-right">
+              <thead class="bg-light text-center">
+                <tr>
+                  <th class="text-left">Leave Type</th>
+                  <th>Allowed</th>
+                  <th>Taken</th>
+                  <th>Balance</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="text-left font-weight-bold">CL</td>
+                  <td>{{balanceInfo.CL_Allowed | number:'1.2-2'}}</td>
+                  <td>{{balanceInfo.CL_Taken | number:'1.2-2'}}</td>
+                  <td class="font-weight-bold" [ngClass]="{'text-danger': balanceInfo.CL_Balance < 0}">
+                    {{balanceInfo.CL_Balance | number:'1.2-2'}}
+                  </td>
+                </tr>
+                <tr>
+                  <td class="text-left font-weight-bold">EL</td>
+                  <td>{{balanceInfo.EL_Allowed | number:'1.2-2'}}</td>
+                  <td>{{balanceInfo.EL_Taken | number:'1.2-2'}}</td>
+                  <td class="font-weight-bold" [ngClass]="{'text-danger': balanceInfo.EL_Balance < 0}">
+                    {{balanceInfo.EL_Balance | number:'1.2-2'}}
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Optional Daily Drill-Down for Selected Month -->
+        <div *ngIf="selectedMonthNo !== null" class="card shadow-sm mb-3">
+          <div class="card-header bg-info text-white py-1 px-3 d-flex justify-content-between align-items-center">
+            <span class="font-weight-bold small">
+              Daily Attendance - {{selectedMonthName}} {{selectedYear}}
+            </span>
+            <button type="button" class="btn btn-sm btn-light py-0 px-2 no-print" (click)="selectedMonthNo = null">Close</button>
+          </div>
+          <div class="card-body p-0">
+            <div *ngIf="loadingDaily" class="text-center py-3">
+              <div class="spinner-border spinner-border-sm text-info"></div> Loading daily records...
+            </div>
+            <div *ngIf="!loadingDaily && dailyRows.length === 0" class="text-center py-3 text-muted small">
+              No attendance rows recorded for {{selectedMonthName}} {{selectedYear}}.
+            </div>
+            <div *ngIf="!loadingDaily && dailyRows.length > 0" class="table-responsive">
+              <table class="table table-sm table-striped table-bordered mb-0 custom-table">
+                <thead class="bg-light text-center">
+                  <tr>
+                    <th>Date</th>
+                    <th>Day</th>
+                    <th>Shift</th>
+                    <th>In</th>
+                    <th>Out</th>
+                    <th>Status</th>
+                    <th>Late (min)</th>
+                    <th>Early (min)</th>
+                    <th>Work Hours</th>
+                    <th>OT Hours</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr *ngFor="let d of dailyRows">
+                    <td>{{d.Formatted_Date}}</td>
+                    <td>{{d.Day_Name}}</td>
+                    <td>{{d.Shift_Name}}</td>
+                    <td>{{d.In_Time}}</td>
+                    <td>{{d.Out_Time}}</td>
+                    <td class="text-center"><strong>{{d.Status}}</strong></td>
+                    <td class="text-right">{{d.Late_Min}}</td>
+                    <td class="text-right">{{d.Early_Min}}</td>
+                    <td class="text-right">{{d.Work_Hours}}</td>
+                    <td class="text-right">{{d.OT_Hours | number:'1.2-2'}}</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </ng-container>
+
+    </div>
+  </div>
+</div>

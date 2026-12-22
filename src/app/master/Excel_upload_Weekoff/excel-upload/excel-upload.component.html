@@ -1,0 +1,94 @@
+<div class="row">
+	<div class="Qlayout_1">
+		<div class="Qhead">
+			<div class="left_text">
+				<span (click)="appservice.back()" class="bx bx-left-arrow-alt arrow mshow"> </span>
+				<span>Week Off Excel Upload</span>
+			</div>
+			<div class="right_text upload-actions">
+				<input #fileInput type="file" accept=".xlsx,.xls" class="d-none" (change)="onFileChange($event)">
+				<button type="button" class="btn btn-info btn-sm" (click)="openFilePicker()">
+					Choose File
+				</button>
+				<button type="button" class="btn btn-success btn-sm" (click)="uploadToApi()"
+					[disabled]="!weekOffRows.length || uploadInProgress">
+					{{ uploadInProgress ? 'Posting...' : 'Post To API' }}
+				</button>
+				<button type="button" class="btn btn-secondary btn-sm" (click)="clearFile()"
+					[disabled]="!selectedFileName && !weekOffRows.length">
+					Clear
+				</button>
+				<button type="button" class="btn btn-warning btn-sm" (click)="exportExcel()"
+					>
+					Format Download
+				</button>
+			</div>
+		</div>
+
+		<div class="Qbody upload-body" style="height: calc(100vh - 160px);">
+			<div class="upload-card" *ngIf="!selectedFileName && !weekOffRows.length">
+				<div class="upload-card-title">Upload a week-off workbook</div>
+				<div class="upload-card-text">
+    The first sheet should include these columns: Employee Code, Employee Name, Shift, Week Off, From Date, To Date.
+</div>
+			</div>
+
+			<div class="upload-meta" *ngIf="selectedFileName">
+				<div><strong>File:</strong> {{ selectedFileName }}</div>
+				<div *ngIf="parseMessage"><strong>Note:</strong> {{ parseMessage }}</div>
+			</div>
+
+			<p-table
+				*ngIf="weekOffRows.length"
+				#dt
+				class="table table-striped custom-table"
+				[value]="weekOffRows"
+				[globalFilterFields]="['employeeCode', 'employeeName', 'shift', 'weekOff' ]"
+				selectionMode="single"
+			>
+				<ng-template pTemplate="header">
+					<tr style="position: sticky; top: 0;">
+						<th>#</th>
+						<th>Employee Code</th>
+						<th>Employee Name</th>
+						<th>Shift</th>
+						<th>Week Off</th>
+						
+						<th>From Date</th>
+            			<th>To Date</th>
+						<th>Status</th>
+						<th>Validation Errors</th>
+					</tr>
+				</ng-template>
+
+				<ng-template pTemplate="body" let-rowData let-rowIndex="rowIndex">
+					<tr [ngClass]="rowData.isValid ? 'row-valid' : 'row-invalid'">
+						<td>{{ rowIndex + 1 }}</td>
+						<td>{{ rowData.employeeCode }}</td>
+						<td>{{ rowData.employeeName }}</td>
+						<td>{{ rowData.shift }}</td>
+						<td>{{ rowData.weekOff }}</td>
+						
+						<td>{{ rowData.fromDate }}</td>
+            <td>{{ rowData.toDate }}</td>
+						<td>
+							<span [ngClass]="rowData.isValid ? 'text-success' : 'text-danger'">
+								{{ rowData.isValid ? 'Valid' : 'Invalid' }}
+							</span>
+						</td>
+						<td class="error-cell">
+							<span *ngIf="rowData.errors.length; else noErrors">
+								{{ rowData.errors.join(', ') }}
+							</span>
+							<ng-template #noErrors> - </ng-template>
+						</td>
+					</tr>
+				</ng-template>
+			</p-table>
+		</div>
+
+		<div class="Qfooter">
+			Total Rows : {{ weekOffRows.length }} | Valid Rows : {{ validRowsCount }} | Invalid Rows : {{ invalidRowsCount }}
+		</div>
+	</div>
+</div>

@@ -1,0 +1,97 @@
+<div class="row">
+    <div class="Qlayout">
+        <div class="Qhead">
+            <div class="left_text">
+                <span (click)="appservice.back()" class="bx bx-left-arrow-alt arrow mshow"> </span>
+                <span>Evaluation Entry</span>
+            </div>
+            <div class="right_text">
+                <a (click)="appservice.back()" class="x mhide"> <b>X</b>
+                </a>
+            </div>
+        </div>
+        <div class="Qbody mt-1">
+            <div class="col-md-12">
+                <form #addForm="ngForm" (ngSubmit)="addData(addForm)" (keydown.enter)="$event.preventDefault()"
+                    novalidate>
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div class="d-flex mt-2" style="white-space: pre;">
+                                <span style="font-weight: bold;">Employee Name:</span>&nbsp;&nbsp;
+                                <span>{{appservice.Edit_Row.emp_name}}</span>&nbsp;&nbsp;&nbsp;&nbsp;
+                                <span style="font-weight: bold;">Employee Code:</span>&nbsp;&nbsp;
+                                <span>{{appservice.Edit_Row.emp_code}}</span>&nbsp;&nbsp;&nbsp;&nbsp;
+                                <span style="font-weight: bold;">Designation:</span>&nbsp;&nbsp;
+                                <span>{{appservice.Edit_Row.emp_designation}}</span>
+                            </div>
+                            <div class="mt-1">
+                                <table #dt class="table custom-table" scrollHeight="calc(100vh - 160px)"
+                                    selectionMode="single">
+                                    <tbody>
+                                        <tr *ngFor="let Data of Question_Details_Rows;let i=index">
+                                            <div class="Question">
+                                                <div class="Que_head">Q {{i+1}}. {{Data.Question_Name}}
+                                                </div>
+                                                <div *ngIf="Data.Answer_Type=='Text'">
+                                                    <input style="border-radius: 10px;"
+                                                        class="select2-option form-control" aria-hidden="true"
+                                                        [(ngModel)]="Data.Answer1" name="Answer"
+                                                        #Data.Answer1="ngModel" />
+
+                                                </div>
+                                                <div *ngIf="Data.Answer_Type=='Yes / No'">
+                                                    <input type="radio" id="{{Data.Option1}}"
+                                                        (click)="Data.Answer1=Data.Option1" name="option{{Data.ID}}"
+                                                        value="Yes">&nbsp;
+                                                    <label for="{{Data.Option1}}">Yes</label>&nbsp;&nbsp;
+                                                    <input type="radio" id="{{Data.Option2}}" name="option{{Data.ID}}"
+                                                        (click)="Data.Answer1=Data.Option2" value="No">&nbsp;
+                                                    <label for="{{Data.Option2}}">No</label>
+
+                                                </div>
+                                                <div *ngIf="Data.Answer_Type=='Radio'">
+                                                    <input type="radio" name="option{{Data.ID}}" id="{{Data.Option1}}"
+                                                        (click)="Data.Answer1=Data.Option1">&nbsp;
+                                                    <label class="form-check-label"
+                                                        for="{{Data.Option1}}">{{Data.Option1}}</label>&nbsp;&nbsp;
+
+                                                    <input type="radio" name="option{{Data.ID}}" id="{{Data.Option2}}"
+                                                        (click)="Data.Answer1=Data.Option2">&nbsp;
+                                                    <label class="form-check-label"
+                                                        for="{{Data.Option2}}">{{Data.Option2}}</label>&nbsp;&nbsp;
+                                                    <input type="radio" name="option{{Data.ID}}" id="{{Data.Option3}}"
+                                                        (click)="Data.Answer1=Data.Option3">&nbsp;
+                                                    <label class="form-check-label"
+                                                        for="{{Data.Option3}}">{{Data.Option3}}</label>
+                                                </div>
+                                                <div *ngIf="Data.Answer_Type=='OK / Not OK'">
+                                                    <input type="radio" id="Option1{{Data.ID}}"
+                                                        (click)="Data.Answer1=Data.Option1"
+                                                        name="option{{Data.ID}}">&nbsp;
+                                                    <label for="Option1{{Data.ID}}">OK</label>&nbsp;&nbsp;
+                                                    <input type="radio" id="Option2{{Data.ID}}" name="option{{Data.ID}}"
+                                                        (click)="Data.Answer1=Data.Option2">&nbsp;
+                                                    <label for="Option2{{Data.ID}}">Not OK</label>
+
+                                                </div>
+                                            </div>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <div class="invoice-btn-box text-center" style="padding-bottom:20px">
+                                <button class="btn btn-info rounded-pil" [disabled]="btndisable" type="submit">
+                                    <span *ngIf="btndisable==true" class="spinner-border spinner-border-sm"
+                                        role="status" aria-hidden="true"></span>
+                                    <i *ngIf="btndisable==false" class='bx bx-paper-plane'></i>
+                                    Save </button> &nbsp;&nbsp;
+                                <button class="btn btn-secondary rounded-pil" type="button"
+                                    (click)="appservice.back()">Cancel</button> &nbsp;&nbsp;
+                            </div>
+
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>

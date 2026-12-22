@@ -1,0 +1,173 @@
+<div class="row">
+    <div class="col-md-12 nopad">
+        <div class="card content">
+            <div class="Head">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <h3>Employee Leave Balance</h3>
+                    <div class="dropdown">
+                         <button class="dropdown-toggle  abutton" type="button" (click)="navigateto_Excelupload()" title="CL-EL upload"
+              style="margin-top: 0px !important;">
+              <i style="font-size: 19px;" class='bx bx-list-plus'></i>
+              <span>Excel Upload</span>
+            </button>
+             
+             &nbsp;
+                        <a (click)="appservice.back()" class="x">
+                            <b>X</b>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="content_body">
+                <form #addForm="ngForm" (ngSubmit)="addData(addForm)" novalidate>
+                    <div class="row">
+                        <div class="col-sm-6">
+                            <div class="form-table table-responsive">
+                                <table class="table table-bordered">
+                                    <tbody>
+                                        <tr>
+                                            <td class="mhide">Employee Name<span class="text-danger">*</span></td>
+                                            <td>
+                                                <span class="mshow">Employee Name</span>
+
+<!-- <p-dropdown [options]="Employee_Details_Rows" [(ngModel)]="add.Emp_Code"
+                                                    [style]="{'width':'100%'}" name="Emp_Code" #Emp_Code="ngModel"
+                                                    filter="true" placeholder="Choose Employee Name"
+                                                    (onChange)="get_Advance_Details()">
+                                                    <ng-template let-item pTemplate="selectedItem">
+                                                        <span>{{item.label}}</span>
+                                                    </ng-template>
+                                                    <ng-template let-car pTemplate="item">
+                                                        <div class="ui-helper-clearfix"
+                                                            style="position: relative;height: 25px;">
+                                                            <div>{{car.label}}</div>
+                                                        </div>
+                                                    </ng-template>
+                                                </p-dropdown> -->
+
+                                                <p-dropdown [options]="Employee_Details_Rows"
+                                                    [(ngModel)]="add.EB_employee_id"
+                                                    [style]="{'width':'100%'}"
+                                                    #EB_employee_id="ngModel"
+                                                    name="EB_employee_id"
+                                                    filter="true"
+                                                    placeholder="Choose Employee"
+                                                    (onChange)="onEmployeeChange()">
+                                                    <ng-template let-item pTemplate="selectedItem">
+                                                        <span>{{item.label}}</span>
+                                                    </ng-template>
+                                                    <ng-template let-car pTemplate="item">
+                                                        <div class="ui-helper-clearfix" style="position: relative;height: 25px;">
+                                                            <div>{{car.label}}</div>
+                                                        </div>
+                                                    </ng-template>
+                                                </p-dropdown>
+                                                <div *ngIf="formSubmitted && (!add.EB_employee_id || add.EB_employee_id === '')" class="invalid-feedback d-block">
+                                                    <div class="error">Employee Name Should Not Empty</div>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td>Leave Year<span class="text-danger">*</span></td>
+                                            <td>
+                                                <p-calendar [(ngModel)]="leaveYearDate"
+                                                    name="EB_leave_year"
+                                                    view="year"
+                                                    dateFormat="yy"
+                                                    [showIcon]="true"
+                                                    [appendTo]="'body'"
+                                                    placeholder="Select Year"></p-calendar>
+                                                <div *ngIf="formSubmitted && !leaveYearDate" class="invalid-feedback d-block">
+                                                    <div class="error">Year Should Not Empty</div>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td>CL<span class="text-danger">*</span></td>
+                                            <td>
+                                                <input class="form-control" type="number" min="0" [(ngModel)]="add.EB_CL_allowed" name="EB_CL_allowed" #EB_CL_allowed="ngModel" required>
+                                                <div *ngIf="formSubmitted && EB_CL_allowed.invalid" class="invalid-feedback d-block">
+                                                    <div class="error">CL Should Not Empty</div>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td>EL<span class="text-danger">*</span></td>
+                                            <td>
+                                                <input class="form-control" type="number" min="0" [(ngModel)]="add.EB_EL_allowed" name="EB_EL_allowed" #EB_EL_allowed="ngModel" required>
+                                                <div *ngIf="formSubmitted && EB_EL_allowed.invalid" class="invalid-feedback d-block">
+                                                    <div class="error">EL Should Not Empty</div>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                        <!-- <tr>
+                                            <td>PH<span class="text-danger">*</span></td>
+                                            <td>
+                                                <input class="form-control" type="number" min="0" [(ngModel)]="add.EB_PH_allowed" name="EB_PH_allowed" #EB_PH_allowed="ngModel" required>
+                                                <div *ngIf="formSubmitted && EB_PH_allowed.invalid" class="invalid-feedback d-block">
+                                                    <div class="error">PH Should Not Empty</div>
+                                                </div>
+                                            </td>
+                                        </tr> -->
+                                    </tbody>
+                                </table>
+                                <div class="invoice-btn-box text-right" style="padding-bottom:20px">
+                                    <button class="btn btn-info rounded-pil" [disabled]="btndisable" type="submit">
+                                        <span *ngIf="btndisable==true" class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>
+                                        <i *ngIf="btndisable==false" class='bx bx-paper-plane'></i>
+                                        {{ isEditing ? 'Update' : 'Save' }}
+                                    </button>
+                                    <button class="btn btn-secondary rounded-pil" type="button" (click)="resetForm()">Reset</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <div style="width:100%;overflow:auto;max-height:calc(100vh - 385px)">
+            <p-table #dt class="table table-striped custom-table" [value]="Leave_Balance_Rows" selectionMode="single">
+                <ng-template pTemplate="header">
+                    <tr style="position: sticky; top:330;">
+                        <th>#</th>
+                        <th>Employee Name</th>
+                        <th>Year</th>
+                        <th>CL</th>
+                        <th>Remaining CL</th>
+                        <th>EL</th>
+                        <th>Remaining EL</th>
+                        <!-- <th>PH</th> -->
+                        <th>Created Date</th>
+                        <th>Action</th>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="body" let-rowData let-rowIndex="rowIndex">
+                    <tr [pSelectableRow]="rowData">
+                        <td>{{rowIndex + 1}}</td>
+                        <td>{{rowData.EB_employee_name}}</td>
+                        <td>{{rowData.EB_leave_year}}</td>
+                        <td>{{rowData.EB_CL_allowed}}</td>
+                        <td>{{rowData.CL_REMAINING}}</td>
+                        <td>{{rowData.EB_EL_allowed}}</td>
+                        <td>{{rowData.EL_REMAINING}}</td>
+                        <!-- <td>{{rowData.EB_PH_allowed}}</td> -->
+                        <td>{{rowData.EB_created_date | date}}</td>
+                        <td class="text-right">
+                            <a title="Edit" style="font-size: 18px;padding: 5px" (click)="onEdit(rowData)">
+                                <i class="bx bxs-pencil m-r-5"></i>
+                            </a>
+                            <a title="Delete" style="font-size: 18px;padding: 5px;color: firebrick" (click)="onDelete(rowData)">
+                                <i class="bx bxs-trash"></i>
+                            </a>
+                        </td>
+                    </tr>
+                </ng-template>
+            </p-table>
+        </div>
+        <div class="Qfooter">
+            Total Rows : {{appservice.length_of(dt)}}
+        </div>
+    </div>
+</div>
